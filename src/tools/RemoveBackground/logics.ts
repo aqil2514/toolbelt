@@ -1,36 +1,56 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import {
+  PackageIcon,
+  PaintBucketIcon,
+  SignalHighIcon,
+  SignalLowIcon,
+  SignalMediumIcon,
+  UserRoundIcon,
+} from "lucide-react";
 
 export type Rgb = [number, number, number];
 
-export const BACKGROUNDS: { value: string; label: string; color: Rgb | null }[] =
-  [
-    { value: "red", label: "Merah", color: [219, 21, 20] },
-    { value: "blue", label: "Biru", color: [0, 144, 255] },
-    { value: "white", label: "Putih", color: [255, 255, 255] },
-    { value: "transparent", label: "Transparan", color: null },
-  ];
+export const TRANSPARENT = "transparent";
+
+export const SWATCHES = [
+  { value: "#db1514", label: "Merah" },
+  { value: "#0090ff", label: "Biru" },
+  { value: "#ffffff", label: "Putih" },
+  { value: TRANSPARENT, label: "Transparan" },
+];
 
 export const MODES = [
-  { value: "portrait", label: "Foto orang" },
-  { value: "general", label: "Objek umum" },
-  { value: "solid", label: "Latar polos" },
+  { value: "portrait", label: "Foto orang", icon: UserRoundIcon },
+  { value: "general", label: "Objek umum", icon: PackageIcon },
+  { value: "solid", label: "Latar polos", icon: PaintBucketIcon },
 ];
 
 export const TOLERANCES = [
-  { value: "10", label: "Rendah" },
-  { value: "25", label: "Sedang" },
-  { value: "45", label: "Tinggi" },
+  { value: "10", label: "Rendah", icon: SignalLowIcon },
+  { value: "25", label: "Sedang", icon: SignalMediumIcon },
+  { value: "45", label: "Tinggi", icon: SignalHighIcon },
 ];
+
+function toRgb(hex: string): Rgb {
+  const channel = (start: number) => parseInt(hex.slice(start, start + 2), 16);
+  return [channel(1), channel(3), channel(5)];
+}
+
+/** Akhiran nama file, mis. "merah", "transparan", atau "1a2b3c". */
+function suffixOf(background: string) {
+  const swatch = SWATCHES.find((s) => s.value === background);
+  return swatch ? swatch.label.toLowerCase() : background.slice(1);
+}
 
 export function useRemoveBackground() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState(MODES[0].value);
   const [tolerance, setTolerance] = useState(TOLERANCES[1].value);
-  const [background, setBackground] = useState(BACKGROUNDS[0].value);
+  const [background, setBackground] = useState(SWATCHES[0].value);
   const [result, setResult] = useState<{
     path: string;
-    background: string;
+    suffix: string;
     color: Rgb | null;
   } | null>(null);
   const [error, setError] = useState("");
@@ -46,7 +66,7 @@ export function useRemoveBackground() {
     setResult(null);
     setError("");
 
-    const color = BACKGROUNDS.find((b) => b.value === background)!.color;
+    const color = background === TRANSPARENT ? null : toRgb(background);
 
     setBusy(true);
     try {
@@ -56,7 +76,7 @@ export function useRemoveBackground() {
         mode,
         tolerance: Number(tolerance),
       });
-      setResult({ path, background, color });
+      setResult({ path, suffix: suffixOf(background), color });
     } catch (e) {
       setError(String(e));
     } finally {

@@ -16,7 +16,6 @@ type Props = {
 
 /** Memilih gambar lewat dialog, seret-lepas, atau Ctrl+V, lengkap dengan preview. */
 export function ImageField({ value, onChange, disabled }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
 
@@ -26,9 +25,8 @@ export function ImageField({ value, onChange, disabled }: Props) {
     latest.current = { onChange, disabled };
   });
 
-  /** Semua tool tetap terpasang; hanya yang terlihat yang boleh bereaksi. */
   function active() {
-    return !latest.current.disabled && ref.current?.offsetParent != null;
+    return !latest.current.disabled;
   }
 
   async function select(path: string) {
@@ -88,7 +86,7 @@ export function ImageField({ value, onChange, disabled }: Props) {
   }, []);
 
   return (
-    <div ref={ref} className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <div
         className={cn(
           "flex min-h-40 flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-4 text-center transition-colors",

@@ -3,7 +3,8 @@ import { ImageSkeleton } from "@/components/image-skeleton";
 import { ResultPreview } from "@/components/result-preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useUpscale } from "./logics";
+import type { ToolState } from "@/components/layout";
+import { useOutletContext } from "react-router-dom";
 import { ModelSelect } from "./model-select";
 import { invoke } from "@tauri-apps/api/core";
 
@@ -18,7 +19,7 @@ export default function Upscaler() {
     upscale,
     input,
     model,
-  } = useUpscale();
+  } = useOutletContext<ToolState>().upscaler;
 
   return (
     <Card className="mx-auto w-full max-w-xl">
