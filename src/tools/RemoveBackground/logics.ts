@@ -7,6 +7,7 @@ import {
   SignalHighIcon,
   SignalLowIcon,
   SignalMediumIcon,
+  SparklesIcon,
   UserRoundIcon,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ export const SWATCHES = [
 export const MODES = [
   { value: "portrait", label: "Foto orang", icon: UserRoundIcon },
   { value: "general", label: "Objek umum", icon: PackageIcon },
+  { value: "anime", label: "Anime", icon: SparklesIcon },
   { value: "solid", label: "Latar polos", icon: PaintBucketIcon },
 ];
 
@@ -58,9 +60,10 @@ export function useRemoveBackground() {
   const [busy, setBusy] = useState(false);
   const modnet = useModel("modnet");
   const isnet = useModel("isnet");
+  const isnetAnime = useModel("isnet-anime");
   // Latar polos dihitung dari warna, tanpa model.
   const weights =
-    mode === "portrait" ? modnet : mode === "general" ? isnet : null;
+    { portrait: modnet, general: isnet, anime: isnetAnime }[mode] ?? null;
 
   function selectInput(path: string) {
     setInput(path);

@@ -12,6 +12,12 @@ import type { ToolState } from "@/components/layout";
 import { ModelDownload } from "@/components/model-download";
 import { useOutletContext } from "react-router-dom";
 
+const MODEL_NAMES: Record<string, string> = {
+  portrait: "Model foto orang (±26 MB)",
+  general: "Model objek umum (±180 MB)",
+  anime: "Model anime (±180 MB)",
+};
+
 export default function RemoveBackground() {
   const {
     weights,
@@ -74,11 +80,7 @@ export default function RemoveBackground() {
         <ModelDownload
           key={mode}
           model={weights}
-          name={
-            mode === "portrait"
-              ? "Model foto orang (±26 MB)"
-              : "Model objek umum (±180 MB)"
-          }
+          name={MODEL_NAMES[mode]}
         />
       )}
       <Button

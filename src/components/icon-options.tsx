@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 
 type Props = {
   label: string;
@@ -28,7 +29,11 @@ export function IconOptions({
         // Klik ulang pada pilihan aktif mengirim "", jadi diabaikan.
         onValueChange={(next) => next && onChange(next)}
         disabled={disabled}
-        className="grid w-full grid-cols-3"
+        // Empat pilihan disusun 2x2 supaya namanya tidak berdesakan.
+        className={cn(
+          "grid w-full",
+          options.length === 4 ? "grid-cols-2" : "grid-cols-3",
+        )}
       >
         {options.map(({ value, label, icon: Icon }) => (
           <ToggleGroupItem

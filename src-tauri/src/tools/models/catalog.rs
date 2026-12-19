@@ -49,6 +49,14 @@ pub const ISNET: Model = Model {
     sha256: "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a",
 };
 
+pub const ISNET_ANIME: Model = Model {
+    id: "isnet-anime",
+    kind: Kind::File("isnet-anime.onnx"),
+    url: "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx",
+    size: 176_069_933,
+    sha256: "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99",
+};
+
 pub const REALESRGAN: Model = Model {
     id: "realesrgan",
     kind: Kind::Zip("realesrgan"),
@@ -57,7 +65,7 @@ pub const REALESRGAN: Model = Model {
     sha256: "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
 };
 
-const ALL: [&Model; 4] = [&WHISPER, &MODNET, &ISNET, &REALESRGAN];
+const ALL: [&Model; 5] = [&WHISPER, &MODNET, &ISNET, &ISNET_ANIME, &REALESRGAN];
 
 pub fn find(id: &str) -> Result<&'static Model, String> {
     ALL.into_iter()

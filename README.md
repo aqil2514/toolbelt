@@ -6,7 +6,7 @@ Aplikasi desktop berisi kumpulan alat bantu, dibuat dengan Tauri, React, dan Typ
 
 ### Upscaler gambar
 
-Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN). Hapus latar (ganti warna atau transparan) untuk foto orang memakai [MODNet](https://github.com/ZHKKKe/MODNet), objek umum memakai [ISNet](https://github.com/xuebinqin/DIS), atau latar polos berdasarkan warna.
+Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN). Hapus latar (ganti warna atau transparan) untuk foto orang memakai [MODNet](https://github.com/ZHKKKe/MODNet), objek umum memakai [ISNet](https://github.com/xuebinqin/DIS), karakter anime memakai ISNet-anime, atau latar polos berdasarkan warna.
 
 - Pilihan model untuk foto, ilustrasi, dan anime
 - Progress bar dan tombol batal
@@ -26,7 +26,7 @@ Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://git
 
 Program Real-ESRGAN dan whisper.cpp **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`; installer yang dihasilkan sudah menyertakannya.
 
-**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, transkrip ±490 MB. Lisensinya ada di `src-tauri/licenses/`.
+**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 

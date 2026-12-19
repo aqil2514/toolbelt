@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 
-export type ModelId = "whisper" | "modnet" | "isnet" | "realesrgan";
+export type ModelId = "whisper" | "modnet" | "isnet" | "isnet-anime" | "realesrgan";
 
 /** Status satu model: sudah ada atau belum, serta unduhannya. */
 export function useModel(id: ModelId) {
