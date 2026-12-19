@@ -44,7 +44,12 @@ fn run(
     let matte = GrayImage::from_raw(w, h, matte).ok_or("Ukuran matte tidak sesuai")?;
     let matte = imageops::resize(&matte, width, height, imageops::FilterType::Triangle);
 
-    composite::composite(&original, &matte, color)
+    let mut result = DynamicImage::ImageRgba8(composite::composite(&original, &matte, color));
+    // JPEG tidak mendukung alpha; dengan latar berwarna alpha memang tidak perlu.
+    if color.is_some() {
+        result = result.into_rgb8().into();
+    }
+    result
         .save(&output)
         .map_err(|e| format!("Gagal menyimpan gambar: {e}"))?;
     Ok(output)

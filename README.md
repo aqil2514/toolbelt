@@ -6,7 +6,7 @@ Aplikasi desktop berisi kumpulan alat bantu, dibuat dengan Tauri, React, dan Typ
 
 ### Upscaler gambar
 
-Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN).
+Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN). Hapus latar foto (ganti warna atau transparan) memakai [MODNet](https://github.com/ZHKKKe/MODNet).
 
 - Pilihan model untuk foto, ilustrasi, dan anime
 - Progress bar dan tombol batal
@@ -20,7 +20,7 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - GPU yang mendukung Vulkan
 - Windows 64-bit dan PowerShell 7 (`pwsh`)
 
-File Real-ESRGAN dan model MODNet (hapus latar, belum ada tampilannya) **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
+File Real-ESRGAN dan model MODNet (hapus latar) **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 

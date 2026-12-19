@@ -1,13 +1,17 @@
-use ort::{session::Session, value::Tensor};
-use std::path::Path;
+use ort::{environment::Environment, session::Session, value::Tensor};
+use std::{path::Path, sync::LazyLock};
+
+// ONNX Runtime hanya mengizinkan satu environment per proses.
+static ENV: LazyLock<Result<Environment, String>> =
+    LazyLock::new(|| ort::init().build().map_err(|e| e.to_string()));
 
 /// Menjalankan MODNet. Hasilnya matte berukuran w x h, nilai 0.0 - 1.0.
 pub fn infer(model: &Path, tensor: Vec<f32>, w: u32, h: u32) -> Result<Vec<f32>, String> {
     let error = |e: &dyn std::fmt::Display| format!("Gagal menjalankan model: {e}");
 
     // Model dimuat setiap kali dipanggil. Nanti bisa disimpan di State.
-    let env = ort::init().build().map_err(|e| error(&e))?;
-    let mut session = Session::builder(&env)
+    let env = ENV.as_ref().map_err(|e| error(&e))?;
+    let mut session = Session::builder(env)
         .map_err(|e| error(&e))?
         .commit_from_file(model)
         .map_err(|e| error(&e))?;
@@ -30,7 +34,10 @@ mod tests {
     #[test]
     fn model_returns_matte_of_input_size() {
         let model = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/models/modnet.onnx"));
-        let matte = infer(model, vec![0.0; 3 * 64 * 96], 96, 64).unwrap();
-        assert_eq!(matte.len(), 96 * 64);
+        // Dua kali: foto kedua juga harus berhasil.
+        for _ in 0..2 {
+            let matte = infer(model, vec![0.0; 3 * 64 * 96], 96, 64).unwrap();
+            assert_eq!(matte.len(), 96 * 64);
+        }
     }
 }

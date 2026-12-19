@@ -4,11 +4,11 @@ use imageops::FilterType::Triangle;
 /// Ukuran gambar yang diberikan ke MODNet.
 pub fn input_size(width: u32, height: u32) -> (u32, u32) {
     let skala = 512.0 / width.min(height) as f32;
-    let bulatkan = |sisi:u32| {
+    let bulatkan = |sisi: u32| {
         let hasil = sisi as f32 * skala;
         (hasil / 32.0).round() as u32 * 32
     };
-    
+
     (bulatkan(width), bulatkan(height))
 }
 
@@ -18,14 +18,14 @@ pub fn to_tensor(image: &RgbImage, w: u32, h: u32) -> Vec<f32> {
     let small = imageops::resize(image, w, h, Triangle);
     let mut tensor = vec![];
 
-    for color in 0..3{
-        for point in small.pixels(){
+    for color in 0..3 {
+        for point in small.pixels() {
             let v = point[color] as f32;
             tensor.push((v - 127.5) / 127.5);
         }
     }
-  
-  tensor
+
+    tensor
 }
 
 #[cfg(test)]

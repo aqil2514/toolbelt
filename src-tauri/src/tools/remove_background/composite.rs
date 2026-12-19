@@ -9,14 +9,12 @@ pub fn composite(original: &RgbImage, matte: &GrayImage, color: Option<[u8; 3]>)
         match color {
             None => image::Rgba([pixel[0], pixel[1], pixel[2], m]),
             Some(bg) => {
-                if m > 127 {
-                    image::Rgba([pixel[0], pixel[1], pixel[2], 255])
-                } else {
-                    image::Rgba([bg[0], bg[1], bg[2], 255])
-                }
+                // Campur sesuai takaran matte supaya tepinya halus.
+                let m = m as u32;
+                let mix = |i: usize| ((pixel[i] as u32 * m + bg[i] as u32 * (255 - m)) / 255) as u8;
+                image::Rgba([mix(0), mix(1), mix(2), 255])
             }
         }
-
     })
 }
 
