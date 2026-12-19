@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { refreshModels, type ModelId } from "@/components/use-model";
+import { useTab } from "@/tabs/context";
 
 const NAMES: Record<ModelId, string> = {
   realesrgan: "Upscale",
@@ -35,9 +36,11 @@ export default function Settings() {
 
   const load = () => invoke<Info>("models_info").then(setInfo);
 
+  const { active } = useTab();
   useEffect(() => {
-    load().catch((e) => setError(String(e)));
-  }, []);
+    // Model bisa bertambah dari tab lain.
+    if (active) load().catch((e) => setError(String(e)));
+  }, [active]);
 
   /** Menjalankan perubahan, lalu memuat ulang daftar dan status model. */
   async function run(label: string, action: () => Promise<unknown>) {

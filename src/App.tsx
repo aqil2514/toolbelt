@@ -1,28 +1,56 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { Layout } from "./components/layout";
+import type { ComponentType } from "react";
+import { ToolSidebar } from "./components/tool-sidebar";
 import Home from "./pages/home";
 import Settings from "./pages/settings";
-import RemoveBackground from "./tools/RemoveBackground";
-import Upscaler from "./tools/Upscaler";
-import Transcribe from "./tools/Transcribe";
+import { HOME, TabContext, TabsProvider, useTabs } from "./tabs/context";
+import { TabBar } from "./tabs/tab-bar";
 import PasFoto from "./tools/PasFoto";
+import RemoveBackground from "./tools/RemoveBackground";
+import Transcribe from "./tools/Transcribe";
+import Upscaler from "./tools/Upscaler";
+import { cn } from "./lib/utils";
 import "./App.css";
+
+const PAGES: Record<string, ComponentType> = {
+  [HOME]: Home,
+  "/upscaler": Upscaler,
+  "/remove-background": RemoveBackground,
+  "/transcribe": Transcribe,
+  "/pas-foto": PasFoto,
+  "/settings": Settings,
+};
+
+function Panels() {
+  const { tabs, activeId } = useTabs();
+
+  return tabs.map(({ id, path }) => {
+    const Page = PAGES[path];
+    const active = id === activeId;
+    return (
+      // Semua tab tetap terpasang supaya isi dan prosesnya tidak hilang.
+      <TabContext.Provider key={id} value={{ id, active }}>
+        <div
+          role="tabpanel"
+          className={cn("min-h-0 flex-1", active ? "flex" : "hidden")}
+        >
+          <main className="min-w-0 flex-1 overflow-y-auto p-6">
+            <Page />
+          </main>
+          {path !== HOME && <ToolSidebar current={path} />}
+        </div>
+      </TabContext.Provider>
+    );
+  });
+}
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="upscaler" element={<Upscaler />} />
-          <Route path="remove-background" element={<RemoveBackground />} />
-          <Route path="transcribe" element={<Transcribe />} />
-          <Route path="pas-foto" element={<PasFoto />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <TabsProvider>
+      <div className="flex h-screen flex-col">
+        <TabBar />
+        <Panels />
+      </div>
+    </TabsProvider>
   );
 }
 

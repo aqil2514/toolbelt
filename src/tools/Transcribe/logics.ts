@@ -47,12 +47,13 @@ export function useTranscribe() {
     try {
       const wav = await toWav(input);
       if (cancelled.current) return;
-      await invoke("save_audio", wav);
+      const audio = await invoke<string>("save_audio", wav);
       if (cancelled.current) return;
 
       setStatus("transcribing");
       setResult(
         await invoke("transcribe", {
+          audio,
           language,
           onProgress: progressChannel(),
         }),
@@ -66,7 +67,8 @@ export function useTranscribe() {
 
   async function cancel() {
     cancelled.current = true;
-    await invoke("cancel_transcribe");
+    // Saat masih menyiapkan audio, proses yang berjalan milik tab lain.
+    if (status === "transcribing") await invoke("cancel_transcribe");
   }
 
   /** Teks bisa dikoreksi dulu sebelum disalin atau disimpan. */

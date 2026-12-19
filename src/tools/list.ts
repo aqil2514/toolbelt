@@ -6,7 +6,7 @@ import {
   SettingsIcon,
 } from "lucide-react";
 
-/** Daftar tool untuk halaman beranda, breadcrumb, dan sidebar. */
+/** Daftar tool untuk halaman beranda, judul tab, dan sidebar. */
 export const TOOLS = [
   {
     path: "/upscaler",

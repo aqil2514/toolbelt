@@ -4,6 +4,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTab } from "@/tabs/context";
 
 const EXTENSIONS = [
   "mp3",
@@ -30,9 +31,10 @@ export function AudioField({ value, onChange, disabled }: Props) {
   const [error, setError] = useState("");
 
   // Listener di bawah dipasang sekali, jadi butuh props yang terbaru.
-  const latest = useRef({ onChange, disabled });
+  const { active: tabActive } = useTab();
+  const latest = useRef({ onChange, disabled, tabActive });
   useEffect(() => {
-    latest.current = { onChange, disabled };
+    latest.current = { onChange, disabled, tabActive };
   });
 
   async function select(path: string) {
@@ -54,7 +56,8 @@ export function AudioField({ value, onChange, disabled }: Props) {
 
   useEffect(() => {
     const unlisten = getCurrentWebview().onDragDropEvent(({ payload }) => {
-      const active = !latest.current.disabled;
+      const { tabActive, disabled } = latest.current;
+      const active = tabActive && !disabled;
       if (payload.type === "enter") setDragging(active);
       if (payload.type === "leave") setDragging(false);
       if (payload.type === "drop") {

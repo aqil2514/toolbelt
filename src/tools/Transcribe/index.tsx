@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
 import { IconOptions } from "@/components/icon-options";
-import type { ToolState } from "@/components/layout";
+import { useTabTask } from "@/tabs/context";
 import { ProgressBar } from "@/components/progress-bar";
 import { ModelDownload } from "@/components/model-download";
 import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
 import { AudioField } from "./audio-field";
-import { LANGUAGES } from "./logics";
+import { LANGUAGES, useTranscribe } from "./logics";
 
 export default function Transcribe() {
   const {
@@ -25,7 +24,8 @@ export default function Transcribe() {
     error,
     transcribe,
     cancel,
-  } = useOutletContext<ToolState>().transcriber;
+  } = useTranscribe();
+  useTabTask(busy, cancel);
   const [copied, setCopied] = useState("");
 
   async function copy(text: string) {

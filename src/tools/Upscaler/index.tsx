@@ -1,15 +1,14 @@
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
-import { useOutletContext } from "react-router-dom";
 import { CompareSlider } from "@/components/compare-slider";
 import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
-import type { ToolState } from "@/components/layout";
+import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
 import { SaveResult } from "@/components/save-result";
 import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
 import { IconOptions } from "@/components/icon-options";
-import { MODELS, SCALABLE_MODEL, SCALES } from "./logics";
+import { MODELS, SCALABLE_MODEL, SCALES, useUpscale } from "./logics";
 
 export default function Upscaler() {
   const {
@@ -25,7 +24,8 @@ export default function Upscaler() {
     upscale,
     input,
     model,
-  } = useOutletContext<ToolState>().upscaler;
+  } = useUpscale();
+  useTabTask(busy, () => invoke("cancel_upscale"));
 
   return (
     <ToolPage

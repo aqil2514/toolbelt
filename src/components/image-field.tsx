@@ -4,6 +4,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTab } from "@/tabs/context";
 
 const EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 
@@ -22,13 +23,14 @@ export function ImageField({ value, onChange, disabled, children }: Props) {
   const [error, setError] = useState("");
 
   // Listener di bawah dipasang sekali, jadi butuh props yang terbaru.
-  const latest = useRef({ onChange, disabled });
+  const { active: tabActive } = useTab();
+  const latest = useRef({ onChange, disabled, tabActive });
   useEffect(() => {
-    latest.current = { onChange, disabled };
+    latest.current = { onChange, disabled, tabActive };
   });
 
   function active() {
-    return !latest.current.disabled;
+    return latest.current.tabActive && !latest.current.disabled;
   }
 
   async function select(path: string) {

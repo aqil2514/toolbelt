@@ -1,6 +1,9 @@
 //! Speech-to-text memakai whisper.cpp.
 
-use std::path::{Path, PathBuf};
+use std::{
+    path::{Path, PathBuf},
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 use serde::Serialize;
 use tauri::{
@@ -43,7 +46,11 @@ pub async fn save_audio(app: AppHandle, request: Request<'_>) -> Result<String, 
     };
     let folder = work_folder(&app)?;
     std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
-    let path = folder.join("audio.wav");
+    let time = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?;
+    // Nama unik: tiap tab punya rekamannya sendiri.
+    let path = folder.join(format!("audio-{}.wav", time.as_nanos()));
     std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
     Ok(path.display().to_string())
 }
@@ -51,13 +58,20 @@ pub async fn save_audio(app: AppHandle, request: Request<'_>) -> Result<String, 
 #[tauri::command]
 pub async fn transcribe(
     app: AppHandle,
+    audio: String,
     language: String,
     on_progress: Channel<f32>,
     state: State<'_, Transcriber>,
 ) -> Result<Transcript, String> {
-    let folder = work_folder(&app)?;
-    let audio = folder.join("audio.wav");
-    let output = folder.join("hasil");
+    let audio = PathBuf::from(audio);
+    if audio.parent() != Some(work_folder(&app)?.as_path()) {
+        return Err("Sumber bukan file audio sementara.".into());
+    }
+    if state.process.lock().unwrap().is_some() {
+        let _ = std::fs::remove_file(&audio);
+        return Err("Transkrip lain sedang berjalan. Tunggu sampai selesai.".into());
+    }
+    let output = audio.with_extension("");
     let args = whisper::build_args(
         &models::path(&app, &models::catalog::WHISPER)?
             .display()
@@ -73,7 +87,13 @@ pub async fn transcribe(
     tauri::async_runtime::spawn_blocking(move || {
         let result = process::run(exe, args, slot, whisper::parse_progress, on_progress)
             .and_then(|()| read_transcript(&output));
-        let _ = std::fs::remove_dir_all(folder);
+        for file in [
+            &audio,
+            &output.with_extension("txt"),
+            &output.with_extension("srt"),
+        ] {
+            let _ = std::fs::remove_file(file);
+        }
         result
     })
     .await

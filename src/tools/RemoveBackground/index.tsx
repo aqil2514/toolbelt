@@ -7,10 +7,9 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { Button } from "@/components/ui/button";
 import { ColorField } from "@/components/color-field";
 import { IconOptions } from "@/components/icon-options";
-import { MODES, SWATCHES, TOLERANCES } from "./logics";
-import type { ToolState } from "@/components/layout";
+import { MODES, SWATCHES, TOLERANCES, useRemoveBackground } from "./logics";
+import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
-import { useOutletContext } from "react-router-dom";
 
 const MODEL_NAMES: Record<string, string> = {
   portrait: "Model foto orang (±26 MB)",
@@ -33,7 +32,8 @@ export default function RemoveBackground() {
     busy,
     result,
     error,
-  } = useOutletContext<ToolState>().removeBackground;
+  } = useRemoveBackground();
+  useTabTask(busy);
 
   return (
     <ToolPage

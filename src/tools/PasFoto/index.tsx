@@ -1,10 +1,9 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useOutletContext } from "react-router-dom";
 import { ColorField } from "@/components/color-field";
 import { ImageField } from "@/components/image-field";
-import type { ToolState } from "@/components/layout";
+import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
 import { ProgressBar } from "@/components/progress-bar";
 import { ToolPage } from "@/components/tool-page";
@@ -13,12 +12,13 @@ import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Cropper } from "./cropper";
 import { PAPERS, SIZES, type PaperId } from "./layout";
-import { BACKGROUNDS, ORIGINAL } from "./logics";
+import { BACKGROUNDS, ORIGINAL, usePasFoto } from "./logics";
 
 export default function PasFoto() {
-  const state = useOutletContext<ToolState>().pasFoto;
+  const state = usePasFoto();
   const { input, busy, sheets, view, page, error, saved } = state;
   const sheet = sheets[page];
+  useTabTask(busy, state.cancel);
 
   return (
     <ToolPage
