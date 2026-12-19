@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Push baru membatalkan pengecekan lama yang masih berjalan.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      # Tauri menolak dikompilasi bila sidecar dan DLL-nya belum ada.
+      - run: npm run setup
+
+      # Cek tipe sekaligus membuat dist/, yang dibutuhkan saat kompilasi Rust.
+      - run: npm run build
+
+      # test_input menjalankan upscale sungguhan dan perlu GPU, jadi dilewati.
+      - run: cargo test --locked -- --skip test_input
+        working-directory: src-tauri

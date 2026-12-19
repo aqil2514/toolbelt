@@ -63,6 +63,19 @@ Lalu jalankan dari folder `src-tauri`:
 cargo test
 ```
 
+## CI dan rilis
+
+GitHub Actions menjalankan build frontend dan test Rust (tanpa `test_input`) di setiap push ke `main` dan pull request.
+
+Untuk membuat installer, samakan `version` di `src-tauri/tauri.conf.json` dengan nama tag, lalu push tag-nya:
+
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Hasilnya berupa draf di halaman Releases, yang diterbitkan manual setelah dicoba.
+
 ## Struktur
 
 ```

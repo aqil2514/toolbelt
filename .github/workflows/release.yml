@@ -1,0 +1,48 @@
+name: Rilis
+
+# Jalan saat tag versi di-push, mis. v0.1.0.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Cocokkan tag dengan versi aplikasi
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME tidak sama dengan versi v$version di tauri.conf.json."
+          }
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run tauri build
+
+      - run: cargo test --locked -- --skip test_input
+        working-directory: src-tauri
+
+      # Dibuat sebagai draf supaya bisa dicoba dulu sebelum diterbitkan.
+      - name: Buat draf rilis
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $installer = Get-Item src-tauri/target/release/bundle/nsis/*-setup.exe
+          gh release create $env:GITHUB_REF_NAME $installer.FullName --draft --generate-notes --title "Toolbelt $env:GITHUB_REF_NAME"
