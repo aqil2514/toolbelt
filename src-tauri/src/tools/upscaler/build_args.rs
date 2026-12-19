@@ -4,7 +4,6 @@ const MODELS: [&str; 3] = [
     "realesr-animevideov3",
 ];
 
-
 pub fn build_args(input: &str, output: &str, model: &str) -> Result<Vec<String>, String> {
     if !MODELS.contains(&model) {
         return Err(format!("Model tidak dikenal: {model}"));
