@@ -22,6 +22,10 @@ pub async fn upscale(
     on_progress: Channel<f32>,
     running: State<'_, Running>,
 ) -> Result<String, String> {
+    // Dipakai juga oleh Pas Foto; hanya boleh satu proses sekaligus.
+    if running.0.lock().unwrap().is_some() {
+        return Err("Upscaler sedang dipakai. Tunggu sampai selesai.".into());
+    }
     let output = output::temp_output(&app, &input)?.display().to_string();
     let models = models::path(&app, &models::catalog::REALESRGAN)?
         .display()

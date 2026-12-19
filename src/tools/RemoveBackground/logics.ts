@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useModel } from "@/components/use-model";
+import { TRANSPARENT } from "@/components/color-field";
 import {
   PackageIcon,
   PaintBucketIcon,
@@ -12,8 +13,6 @@ import {
 } from "lucide-react";
 
 export type Rgb = [number, number, number];
-
-export const TRANSPARENT = "transparent";
 
 export const SWATCHES = [
   { value: "#db1514", label: "Merah" },

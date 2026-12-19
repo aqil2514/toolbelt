@@ -1,9 +1,18 @@
-import { PipetteIcon } from "lucide-react";
+import { PipetteIcon, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SWATCHES, TRANSPARENT } from "./logics";
+
+export const TRANSPARENT = "transparent";
+
+export type Swatch = {
+  /** Warna "#rrggbb", TRANSPARENT, atau penanda lain bila punya ikon. */
+  value: string;
+  label: string;
+  icon?: LucideIcon;
+};
 
 type Props = {
-  /** Warna "#rrggbb" atau TRANSPARENT. */
+  swatches: Swatch[];
+  /** Warna "#rrggbb" atau nilai salah satu swatch. */
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
@@ -17,14 +26,19 @@ const SWATCH =
 const SELECTED = "ring-2 ring-primary ring-offset-2 ring-offset-card";
 
 /** Warna latar: beberapa warna siap pakai plus color picker. */
-export function ColorField({ value, onChange, disabled }: Props) {
-  const custom = !SWATCHES.some((s) => s.value === value);
+export function ColorField({
+  swatches,
+  value,
+  onChange,
+  disabled,
+}: Props) {
+  const custom = !swatches.some((s) => s.value === value);
 
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm font-medium">Latar</span>
       <div className="flex flex-wrap items-center gap-3">
-        {SWATCHES.map((swatch) => (
+        {swatches.map((swatch) => (
           <button
             key={swatch.value}
             type="button"
@@ -33,12 +47,18 @@ export function ColorField({ value, onChange, disabled }: Props) {
             aria-pressed={swatch.value === value}
             onClick={() => onChange(swatch.value)}
             disabled={disabled}
-            className={cn(SWATCH, swatch.value === value && SELECTED)}
+            className={cn(
+              SWATCH,
+              swatch.icon && "flex items-center justify-center",
+              swatch.value === value && SELECTED,
+            )}
             style={{
               background:
                 swatch.value === TRANSPARENT ? CHECKERBOARD : swatch.value,
             }}
-          />
+          >
+            {swatch.icon && <swatch.icon className="size-4" />}
+          </button>
         ))}
 
         <label

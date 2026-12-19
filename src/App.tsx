@@ -4,6 +4,7 @@ import Home from "./pages/home";
 import RemoveBackground from "./tools/RemoveBackground";
 import Upscaler from "./tools/Upscaler";
 import Transcribe from "./tools/Transcribe";
+import PasFoto from "./tools/PasFoto";
 import "./App.css";
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
           <Route path="upscaler" element={<Upscaler />} />
           <Route path="remove-background" element={<RemoveBackground />} />
           <Route path="transcribe" element={<Transcribe />} />
+          <Route path="pas-foto" element={<PasFoto />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

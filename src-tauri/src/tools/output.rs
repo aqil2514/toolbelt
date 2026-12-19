@@ -4,7 +4,10 @@
 use image::DynamicImage;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
-use tauri::{AppHandle, Manager};
+use tauri::{
+    AppHandle, Manager,
+    ipc::{InvokeBody, Request},
+};
 
 fn folder(app: &AppHandle) -> Result<PathBuf, String> {
     let cache = app.path().app_cache_dir().map_err(|e| e.to_string())?;
@@ -36,6 +39,24 @@ pub fn temp_output(app: &AppHandle, input: &str) -> Result<PathBuf, String> {
     Ok(output)
 }
 
+/// Menampung JPEG yang dibuat di tampilan (lembar pas foto) sebagai hasil
+/// sementara, supaya bisa disimpan lewat `save_result`.
+#[tauri::command]
+pub async fn stage_result(app: AppHandle, request: Request<'_>) -> Result<String, String> {
+    let InvokeBody::Raw(bytes) = request.body() else {
+        return Err("Data gambar tidak ditemukan.".into());
+    };
+    let folder = folder(&app)?;
+    std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+    let time = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?;
+    let path = folder.join(format!("lembar-{}.jpg", time.as_millis()));
+    std::fs::write(&path, bytes).map_err(|e| e.to_string())?;
+
+    Ok(path.display().to_string())
+}
+
 /// Menyalin hasil sementara ke `destination`, diubah formatnya bila perlu.
 #[tauri::command]
 pub async fn save_result(
@@ -61,7 +82,15 @@ fn write(source: &Path, destination: &Path) -> image::ImageResult<()> {
         .unwrap_or_default()
         .to_ascii_lowercase();
 
+    let same_jpeg = matches!(extension.as_str(), "jpg" | "jpeg")
+        && source.extension().is_some_and(|e| e == "jpg");
+
     match extension.as_str() {
+        // Disalin apa adanya: tidak turun kualitas, informasi DPI tetap ada.
+        _ if same_jpeg => {
+            std::fs::copy(source, destination)?;
+            Ok(())
+        }
         "png" => {
             std::fs::copy(source, destination)?;
             Ok(())
@@ -90,6 +119,15 @@ mod tests {
             write(&source, &folder.join(name)).unwrap();
             assert_eq!(image::open(folder.join(name)).unwrap().width(), 4);
         }
+
+        // JPEG ke JPEG tidak dikompres ulang.
+        let jpeg = folder.join("source.jpg");
+        write(&source, &jpeg).unwrap();
+        write(&jpeg, &folder.join("salinan.jpg")).unwrap();
+        assert_eq!(
+            std::fs::read(&jpeg).unwrap(),
+            std::fs::read(folder.join("salinan.jpg")).unwrap()
+        );
 
         std::fs::remove_dir_all(folder).unwrap();
     }

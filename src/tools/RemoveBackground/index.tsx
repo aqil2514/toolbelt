@@ -5,9 +5,9 @@ import { ToolPage } from "@/components/tool-page";
 import { CompareSlider } from "@/components/compare-slider";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { Button } from "@/components/ui/button";
-import { ColorField } from "./color-field";
+import { ColorField } from "@/components/color-field";
 import { IconOptions } from "@/components/icon-options";
-import { MODES, TOLERANCES } from "./logics";
+import { MODES, SWATCHES, TOLERANCES } from "./logics";
 import type { ToolState } from "@/components/layout";
 import { ModelDownload } from "@/components/model-download";
 import { useOutletContext } from "react-router-dom";
@@ -71,6 +71,7 @@ export default function RemoveBackground() {
         />
       )}
       <ColorField
+        swatches={SWATCHES}
         value={background}
         onChange={setBackground}
         disabled={busy}

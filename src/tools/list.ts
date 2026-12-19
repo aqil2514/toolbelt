@@ -1,4 +1,9 @@
-import { AudioLinesIcon, EraserIcon, ImageUpscaleIcon } from "lucide-react";
+import {
+  AudioLinesIcon,
+  EraserIcon,
+  IdCardIcon,
+  ImageUpscaleIcon,
+} from "lucide-react";
 
 /** Daftar tool untuk halaman beranda, breadcrumb, dan sidebar. */
 export const TOOLS = [
@@ -19,5 +24,11 @@ export const TOOLS = [
     label: "Transkrip",
     icon: AudioLinesIcon,
     description: "Ubah rekaman suara menjadi teks dengan Whisper.",
+  },
+  {
+    path: "/pas-foto",
+    label: "Pas Foto",
+    icon: IdCardIcon,
+    description: "Susun foto 2×3, 3×4, dan 4×6 siap cetak.",
   },
 ];

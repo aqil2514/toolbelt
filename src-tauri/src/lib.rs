@@ -19,6 +19,7 @@ pub fn run() {
             tools::input::allow_media,
             tools::input::save_pasted,
             tools::output::save_result,
+            tools::output::stage_result,
             tools::upscaler::upscale,
             tools::upscaler::cancel_upscale,
             tools::remove_background::remove_background,

@@ -12,6 +12,10 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - Progress bar dan tombol batal
 - Format masukan: JPG, PNG, WebP
 
+### Pas Foto
+
+Memotong foto, mengganti warna latar, lalu menyusun ukuran 2×3, 3×4, dan 4×6 cm di kertas 4R atau A4 sebagai JPG 300 DPI. Cetak pada skala 100%.
+
 ### Transkrip
 
 Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Modelnya berukuran ±490 MB.
