@@ -1,4 +1,5 @@
-# Mengunduh Real-ESRGAN ke src-tauri/binaries dan src-tauri/models.
+# Mengunduh program Real-ESRGAN ke src-tauri/binaries.
+# Modelnya tidak disalin; aplikasi mengunduhnya saat pertama dipakai.
 # Jalankan sekali setelah clone: npm run setup
 $ErrorActionPreference = "Stop"
 
@@ -10,7 +11,7 @@ $temp = Join-Path ([IO.Path]::GetTempPath()) "realesrgan-$([guid]::NewGuid())"
 $zip = Join-Path $temp "realesrgan.zip"
 $unpacked = Join-Path $temp "isi"
 
-New-Item -ItemType Directory -Force $unpacked, "$tauri\binaries", "$tauri\models" | Out-Null
+New-Item -ItemType Directory -Force $unpacked, "$tauri\binaries" | Out-Null
 try {
     Write-Host "Mengunduh Real-ESRGAN..."
     Invoke-WebRequest $url -OutFile $zip
@@ -20,7 +21,6 @@ try {
     Expand-Archive $zip $unpacked
     Copy-Item "$unpacked\realesrgan-ncnn-vulkan.exe" "$tauri\binaries\realesrgan-ncnn-vulkan-x86_64-pc-windows-msvc.exe"
     Copy-Item "$unpacked\vcomp140.dll" "$tauri\binaries\"
-    Copy-Item "$unpacked\models\*" "$tauri\models\"
     Write-Host "Selesai."
 }
 finally {

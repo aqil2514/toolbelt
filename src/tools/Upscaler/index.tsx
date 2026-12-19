@@ -4,6 +4,7 @@ import { CompareSlider } from "@/components/compare-slider";
 import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
 import type { ToolState } from "@/components/layout";
+import { ModelDownload } from "@/components/model-download";
 import { SaveResult } from "@/components/save-result";
 import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ export default function Upscaler() {
     selectInput,
     progress,
     result,
+    weights,
     setModel,
     scale,
     setScale,
@@ -61,7 +63,8 @@ export default function Upscaler() {
         />
       )}
 
-      <Button onClick={upscale} disabled={busy || !input}>
+      <ModelDownload model={weights} name="Model upscale (±45 MB)" />
+      <Button onClick={upscale} disabled={busy || !input || !weights.ready}>
         {busy ? "Memproses..." : "Upscale"}
       </Button>
       {busy && (

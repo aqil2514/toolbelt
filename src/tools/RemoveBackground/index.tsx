@@ -9,10 +9,12 @@ import { ColorField } from "./color-field";
 import { IconOptions } from "@/components/icon-options";
 import { MODES, TOLERANCES } from "./logics";
 import type { ToolState } from "@/components/layout";
+import { ModelDownload } from "@/components/model-download";
 import { useOutletContext } from "react-router-dom";
 
 export default function RemoveBackground() {
   const {
+    weights,
     input,
     selectInput,
     mode,
@@ -68,7 +70,21 @@ export default function RemoveBackground() {
         disabled={busy}
       />
 
-      <Button onClick={process} disabled={busy || !input}>
+      {weights && (
+        <ModelDownload
+          key={mode}
+          model={weights}
+          name={
+            mode === "portrait"
+              ? "Model foto orang (±26 MB)"
+              : "Model objek umum (±180 MB)"
+          }
+        />
+      )}
+      <Button
+        onClick={process}
+        disabled={busy || !input || (weights !== null && !weights.ready)}
+      >
         {busy ? "Memproses..." : "Proses"}
       </Button>
 

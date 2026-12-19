@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import { GlobeIcon, LanguagesIcon, SparklesIcon } from "lucide-react";
 import { toWav } from "./audio";
+import { useModel } from "@/components/use-model";
 
 export const LANGUAGES = [
   { value: "id", label: "Indonesia", icon: LanguagesIcon },
@@ -10,12 +11,12 @@ export const LANGUAGES = [
   { value: "auto", label: "Otomatis", icon: SparklesIcon },
 ];
 
-type Status = "idle" | "downloading" | "preparing" | "transcribing";
+type Status = "idle" | "preparing" | "transcribing";
 
 export function useTranscribe() {
   const [input, setInput] = useState("");
   const [language, setLanguage] = useState(LANGUAGES[0].value);
-  const [modelReady, setModelReady] = useState(true);
+  const model = useModel("whisper");
   const [status, setStatus] = useState<Status>("idle");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<{ text: string; srt: string } | null>(
@@ -24,12 +25,6 @@ export function useTranscribe() {
   const [error, setError] = useState("");
   // Konversi audio tidak bisa dihentikan, jadi batalnya dicatat di sini.
   const cancelled = useRef(false);
-
-  useEffect(() => {
-    invoke<boolean>("model_ready")
-      .then(setModelReady)
-      .catch((e) => setError(String(e)));
-  }, []);
 
   function selectInput(path: string) {
     setInput(path);
@@ -42,20 +37,6 @@ export function useTranscribe() {
     const channel = new Channel<number>();
     channel.onmessage = setProgress;
     return channel;
-  }
-
-  async function downloadModel() {
-    setError("");
-    cancelled.current = false;
-    setStatus("downloading");
-    try {
-      await invoke("download_model", { onProgress: progressChannel() });
-      setModelReady(true);
-    } catch (e) {
-      if (!cancelled.current) setError(String(e));
-    } finally {
-      setStatus("idle");
-    }
   }
 
   async function transcribe() {
@@ -85,9 +66,7 @@ export function useTranscribe() {
 
   async function cancel() {
     cancelled.current = true;
-    await invoke(
-      status === "downloading" ? "cancel_download" : "cancel_transcribe",
-    );
+    await invoke("cancel_transcribe");
   }
 
   /** Teks bisa dikoreksi dulu sebelum disalin atau disimpan. */
@@ -116,8 +95,7 @@ export function useTranscribe() {
     selectInput,
     language,
     setLanguage,
-    modelReady,
-    downloadModel,
+    model,
     status,
     busy: status !== "idle",
     progress,

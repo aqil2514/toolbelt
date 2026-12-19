@@ -8,6 +8,7 @@ const MODELS: [&str; 3] = [
 const SCALABLE_MODEL: &str = "realesr-animevideov3";
 
 pub fn build_args(
+    models: &str,
     input: &str,
     output: &str,
     model: &str,
@@ -22,9 +23,11 @@ pub fn build_args(
     }
 
     let scale = scale.to_string();
-    Ok(["-i", input, "-o", output, "-n", model, "-s", &scale]
-        .map(String::from)
-        .to_vec())
+    Ok([
+        "-m", models, "-i", input, "-o", output, "-n", model, "-s", &scale,
+    ]
+    .map(String::from)
+    .to_vec())
 }
 
 #[cfg(test)]
@@ -33,13 +36,13 @@ mod tests {
 
     #[test]
     fn passes_the_scale() {
-        let args = build_args("a.png", "b.png", SCALABLE_MODEL, 2).unwrap();
+        let args = build_args("m", "a.png", "b.png", SCALABLE_MODEL, 2).unwrap();
         assert_eq!(args[args.len() - 2..], ["-s", "2"]);
     }
 
     #[test]
     fn rejects_unsupported_scale() {
-        assert!(build_args("a.png", "b.png", "realesrgan-x4plus", 2).is_err());
-        assert!(build_args("a.png", "b.png", SCALABLE_MODEL, 5).is_err());
+        assert!(build_args("m", "a.png", "b.png", "realesrgan-x4plus", 2).is_err());
+        assert!(build_args("m", "a.png", "b.png", SCALABLE_MODEL, 5).is_err());
     }
 }

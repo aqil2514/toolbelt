@@ -1,12 +1,6 @@
 //! Speech-to-text memakai whisper.cpp.
 
-use std::{
-    path::{Path, PathBuf},
-    sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    },
-};
+use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 use tauri::{
@@ -14,15 +8,13 @@ use tauri::{
     ipc::{Channel, InvokeBody, Request},
 };
 
-use super::process;
+use super::{models, process};
 
-mod download;
 mod whisper;
 
 #[derive(Default)]
 pub struct Transcriber {
     process: process::Slot,
-    cancel_download: Arc<AtomicBool>,
 }
 
 #[derive(Serialize)]
@@ -36,41 +28,11 @@ fn work_folder(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(cache.join("transcribe"))
 }
 
-fn model_path(app: &AppHandle) -> Result<PathBuf, String> {
-    let data = app.path().app_local_data_dir().map_err(|e| e.to_string())?;
-    Ok(data.join("models").join(download::SMALL.file))
-}
-
 /// Menghapus sisa audio dari sesi sebelumnya.
 pub fn clear(app: &AppHandle) {
     if let Ok(folder) = work_folder(app) {
         let _ = std::fs::remove_dir_all(folder);
     }
-}
-
-#[tauri::command]
-pub fn model_ready(app: AppHandle) -> Result<bool, String> {
-    Ok(model_path(&app)?.is_file())
-}
-
-#[tauri::command]
-pub async fn download_model(
-    app: AppHandle,
-    on_progress: Channel<f32>,
-    state: State<'_, Transcriber>,
-) -> Result<(), String> {
-    let path = model_path(&app)?;
-    std::fs::create_dir_all(path.parent().expect("path model punya folder"))
-        .map_err(|e| e.to_string())?;
-
-    let cancelled = state.cancel_download.clone();
-    cancelled.store(false, Ordering::Relaxed);
-    download::download(&download::SMALL, &path, &cancelled, on_progress).await
-}
-
-#[tauri::command]
-pub fn cancel_download(state: State<'_, Transcriber>) {
-    state.cancel_download.store(true, Ordering::Relaxed);
 }
 
 /// Menerima WAV 16 kHz yang sudah dikonversi di tampilan.
@@ -97,7 +59,9 @@ pub async fn transcribe(
     let audio = folder.join("audio.wav");
     let output = folder.join("hasil");
     let args = whisper::build_args(
-        &model_path(&app)?.display().to_string(),
+        &models::path(&app, &models::catalog::WHISPER)?
+            .display()
+            .to_string(),
         &audio.display().to_string(),
         &output.display().to_string(),
         &language,

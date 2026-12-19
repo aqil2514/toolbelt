@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
+import { useModel } from "@/components/use-model";
 import {
   CameraIcon,
   PaletteIcon,
@@ -28,6 +29,7 @@ export function useUpscale() {
   const [input, setInput] = useState("");
   const [model, setModel] = useState(MODELS[0].value);
   const [scale, setScale] = useState("4");
+  const weights = useModel("realesrgan");
   const [result, setResult] = useState<{ path: string; scale: number } | null>(
     null,
   );
@@ -68,6 +70,7 @@ export function useUpscale() {
   }
 
   return {
+    weights,
     setModel,
     scale,
     setScale,

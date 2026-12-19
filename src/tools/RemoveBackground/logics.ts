@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useModel } from "@/components/use-model";
 import {
   PackageIcon,
   PaintBucketIcon,
@@ -55,6 +56,11 @@ export function useRemoveBackground() {
   } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const modnet = useModel("modnet");
+  const isnet = useModel("isnet");
+  // Latar polos dihitung dari warna, tanpa model.
+  const weights =
+    mode === "portrait" ? modnet : mode === "general" ? isnet : null;
 
   function selectInput(path: string) {
     setInput(path);
@@ -85,6 +91,7 @@ export function useRemoveBackground() {
   }
 
   return {
+    weights,
     input,
     selectInput,
     mode,

@@ -4,11 +4,11 @@ mod matte;
 mod preprocess;
 mod solid;
 
-use super::output;
+use super::{models, output};
 use image::{DynamicImage, ImageDecoder, ImageReader, RgbImage};
 use matte::Mode;
 use std::path::Path;
-use tauri::{AppHandle, Manager, path::BaseDirectory};
+use tauri::AppHandle;
 
 /// `color`: warna latar baru [R, G, B]. `None` = transparan.
 /// `mode`: cara memisahkan objek dari latar.
@@ -23,10 +23,7 @@ pub async fn remove_background(
     tolerance: u8,
 ) -> Result<String, String> {
     let output = output::temp_output(&app, &input)?.display().to_string();
-    let models = app
-        .path()
-        .resolve("models", BaseDirectory::Resource)
-        .map_err(|e| e.to_string())?;
+    let models = models::folder(&app)?;
 
     tauri::async_runtime::spawn_blocking(move || {
         run(&models, &input, output, color, mode, tolerance)

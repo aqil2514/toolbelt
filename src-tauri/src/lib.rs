@@ -13,6 +13,7 @@ pub fn run() {
         })
         .manage(tools::upscaler::Running::default())
         .manage(tools::transcribe::Transcriber::default())
+        .manage(tools::models::Downloads::default())
         .invoke_handler(tauri::generate_handler![
             tools::input::allow_preview,
             tools::input::allow_media,
@@ -21,9 +22,9 @@ pub fn run() {
             tools::upscaler::upscale,
             tools::upscaler::cancel_upscale,
             tools::remove_background::remove_background,
-            tools::transcribe::model_ready,
-            tools::transcribe::download_model,
-            tools::transcribe::cancel_download,
+            tools::models::model_ready,
+            tools::models::download_model,
+            tools::models::cancel_download,
             tools::transcribe::save_audio,
             tools::transcribe::transcribe,
             tools::transcribe::cancel_transcribe,

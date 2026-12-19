@@ -36,7 +36,6 @@
     "resources": {
       "binaries/vcomp140.dll": "vcomp140.dll",
       "binaries/whisper/*.dll": "./",
-      "models/": "models/",
       "licenses/": "licenses/"
     },
     "windows": {

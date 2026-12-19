@@ -30,13 +30,16 @@ pub fn infer(model: &Path, tensor: Vec<f32>, w: u32, h: u32) -> Result<Vec<f32>,
 mod tests {
     use super::*;
 
-    // Butuh models/modnet.onnx (npm run setup).
+    // Butuh MODNet yang sudah diunduh lewat aplikasi:
+    // cargo test -- --ignored model_returns_matte
     #[test]
+    #[ignore]
     fn model_returns_matte_of_input_size() {
-        let model = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/models/modnet.onnx"));
+        let data = std::env::var("LOCALAPPDATA").expect("LOCALAPPDATA tidak ada");
+        let model = Path::new(&data).join("com.sadik.toolbelt/models/modnet.onnx");
         // Dua kali: foto kedua juga harus berhasil.
         for _ in 0..2 {
-            let matte = infer(model, vec![0.0; 3 * 64 * 96], 96, 64).unwrap();
+            let matte = infer(&model, vec![0.0; 3 * 64 * 96], 96, 64).unwrap();
             assert_eq!(matte.len(), 96 * 64);
         }
     }

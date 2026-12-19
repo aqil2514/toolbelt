@@ -30,8 +30,10 @@ mod tests {
         let output = format!("{dir}/realesrgan-output.jpg");
         let model = "realesr-animevideov3";
         let channel = tauri::ipc::Channel::new(|_| Ok(()));
+        // Folder models ada di sebelah exe yang diuji.
+        let models = std::path::Path::new(&exe).with_file_name("models");
 
-        let args = build_args(&input, &output, model, 4).unwrap();
+        let args = build_args(&models.to_string_lossy(), &input, &output, model, 4).unwrap();
 
         let result = tauri::async_runtime::block_on(run_upscale(
             exe,

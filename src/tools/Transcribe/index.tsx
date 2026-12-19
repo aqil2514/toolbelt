@@ -3,6 +3,7 @@ import { useOutletContext } from "react-router-dom";
 import { IconOptions } from "@/components/icon-options";
 import type { ToolState } from "@/components/layout";
 import { ProgressBar } from "@/components/progress-bar";
+import { ModelDownload } from "@/components/model-download";
 import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
 import { AudioField } from "./audio-field";
@@ -14,8 +15,7 @@ export default function Transcribe() {
     selectInput,
     language,
     setLanguage,
-    modelReady,
-    downloadModel,
+    model,
     status,
     busy,
     progress,
@@ -43,11 +43,10 @@ export default function Transcribe() {
           {busy && (
             <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
               <span className="text-sm font-medium" role="status">
-                {status === "downloading" && "Mengunduh model..."}
                 {status === "preparing" && "Menyiapkan audio..."}
                 {status === "transcribing" && "Mentranskripsi..."}
               </span>
-              {status !== "preparing" && <ProgressBar value={progress} />}
+              {status === "transcribing" && <ProgressBar value={progress} />}
             </div>
           )}
 
@@ -71,21 +70,10 @@ export default function Transcribe() {
         disabled={busy}
       />
 
-      {modelReady ? (
-        <Button onClick={transcribe} disabled={busy || !input}>
-          {busy ? "Memproses..." : "Transkripsi"}
-        </Button>
-      ) : (
-        <div className="flex flex-col gap-2 rounded-lg border p-3">
-          <p className="text-sm text-muted-foreground">
-            Model suara (±490 MB) perlu diunduh sekali. Setelah itu transkripsi
-            berjalan tanpa internet.
-          </p>
-          <Button onClick={downloadModel} disabled={busy}>
-            Unduh model
-          </Button>
-        </div>
-      )}
+      <ModelDownload model={model} name="Model suara (±490 MB)" />
+      <Button onClick={transcribe} disabled={busy || !input || !model.ready}>
+        {busy ? "Memproses..." : "Transkripsi"}
+      </Button>
       {busy && (
         <Button variant="outline" onClick={cancel}>
           Batal

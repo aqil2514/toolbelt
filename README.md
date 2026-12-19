@@ -14,7 +14,7 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 
 ### Transkrip
 
-Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Model (±490 MB) diunduh dari dalam aplikasi saat pertama dipakai.
+Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Modelnya berukuran ±490 MB.
 
 ## Kebutuhan
 
@@ -24,7 +24,9 @@ Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://git
 - GPU yang mendukung Vulkan
 - Windows 64-bit dan PowerShell 7 (`pwsh`)
 
-File Real-ESRGAN, whisper.cpp, dan model hapus latar **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
+Program Real-ESRGAN dan whisper.cpp **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`; installer yang dihasilkan sudah menyertakannya.
+
+**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, transkrip ±490 MB. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 

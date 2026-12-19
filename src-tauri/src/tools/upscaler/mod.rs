@@ -1,6 +1,6 @@
 use tauri::{AppHandle, State, ipc::Channel};
 
-use super::{output, process};
+use super::{models, output, process};
 
 mod build_args;
 mod parse_progress;
@@ -23,7 +23,10 @@ pub async fn upscale(
     running: State<'_, Running>,
 ) -> Result<String, String> {
     let output = output::temp_output(&app, &input)?.display().to_string();
-    let args = build_args(&input, &output, &model, scale)?;
+    let models = models::path(&app, &models::catalog::REALESRGAN)?
+        .display()
+        .to_string();
+    let args = build_args(&models, &input, &output, &model, scale)?;
 
     let exe = process::sidecar("realesrgan-ncnn-vulkan.exe")?;
     let slot = running.0.clone();
