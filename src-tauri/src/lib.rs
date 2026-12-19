@@ -8,7 +8,8 @@ pub fn run() {
         .manage(tools::upscaler::Running::default())
         .invoke_handler(tauri::generate_handler![
             tools::upscaler::upscale,
-            tools::upscaler::cancel_upscale
+            tools::upscaler::cancel_upscale,
+            tools::remove_background::remove_background
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

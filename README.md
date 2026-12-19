@@ -20,7 +20,7 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - GPU yang mendukung Vulkan
 - Windows 64-bit dan PowerShell 7 (`pwsh`)
 
-File Real-ESRGAN **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
+File Real-ESRGAN dan model MODNet (hapus latar, belum ada tampilannya) **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 
