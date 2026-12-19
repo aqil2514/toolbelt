@@ -1,6 +1,6 @@
-import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { FileField } from "@/components/file-field";
-import { ProgressBar } from "@/components/progress-bar";
+import { ImageSkeleton } from "@/components/image-skeleton";
+import { ResultPreview } from "@/components/result-preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useUpscale } from "./logics";
@@ -35,8 +35,6 @@ export default function Upscaler() {
         />
         <ModelSelect value={model} onChange={setModel} disabled={busy} />
 
-        {busy && <ProgressBar value={progress} />}
-
         <Button onClick={upscale} disabled={busy || !input}>
           {busy ? "Memproses..." : "Upscale"}
         </Button>
@@ -46,13 +44,16 @@ export default function Upscaler() {
           </Button>
         )}
 
+        {busy && <ImageSkeleton progress={progress} />}
+
         {result && (
-          <div className="flex items-center gap-3 rounded-lg bg-muted p-3 text-sm">
-            <span className="min-w-0 flex-1 break-all">Selesai: {result}</span>
-            <Button variant="outline" onClick={() => revealItemInDir(result)}>
-              Buka folder
-            </Button>
-          </div>
+          <ResultPreview
+            key={result}
+            input={input}
+            result={result}
+            suffix="-4x"
+            extensions={["png", "jpg", "webp"]}
+          />
         )}
 
         {error && (

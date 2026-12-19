@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { open, save } from "@tauri-apps/plugin-dialog";
+import { open } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 
 export type Rgb = [number, number, number];
@@ -29,7 +29,11 @@ export function useRemoveBackground() {
   const [mode, setMode] = useState(MODES[0].value);
   const [tolerance, setTolerance] = useState(TOLERANCES[1].value);
   const [background, setBackground] = useState(BACKGROUNDS[0].value);
-  const [result, setResult] = useState("");
+  const [result, setResult] = useState<{
+    path: string;
+    background: string;
+    color: Rgb | null;
+  } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -39,41 +43,26 @@ export function useRemoveBackground() {
     });
     if (path) {
       setInput(path);
-      setResult("");
+      setResult(null);
       setError("");
     }
   }
 
   async function process() {
-    setResult("");
+    setResult(null);
     setError("");
 
     const color = BACKGROUNDS.find((b) => b.value === background)!.color;
 
-    // Latar transparan hanya bisa disimpan sebagai PNG.
-    const output = await save({
-      defaultPath: input.replace(/\.[^.\\/]+$/, "") + `-${background}.png`,
-      filters: [
-        { name: "Gambar", extensions: color ? ["png", "jpg"] : ["png"] },
-      ],
-    });
-    if (!output) return;
-    if (output === input) {
-      setError("File hasil tidak boleh sama dengan file asal.");
-      return;
-    }
-
     setBusy(true);
     try {
-      setResult(
-        await invoke<string>("remove_background", {
-          input,
-          output,
-          color,
-          mode,
-          tolerance: Number(tolerance),
-        }),
-      );
+      const path = await invoke<string>("remove_background", {
+        input,
+        color,
+        mode,
+        tolerance: Number(tolerance),
+      });
+      setResult({ path, background, color });
     } catch (e) {
       setError(String(e));
     } finally {

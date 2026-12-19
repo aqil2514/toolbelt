@@ -3,7 +3,9 @@ use std::{
     sync::{Arc, Mutex},
 };
 
-use tauri::{State, ipc::Channel};
+use tauri::{AppHandle, State, ipc::Channel};
+
+use super::output;
 
 mod build_args;
 mod parse_progress;
@@ -23,14 +25,16 @@ fn bundled_exe() -> Result<String, String> {
     Ok(exe.to_string_lossy().into_owned())
 }
 
+/// Hasilnya PNG sementara; path-nya dikembalikan untuk pratinjau.
 #[tauri::command]
 pub async fn upscale(
+    app: AppHandle,
     input: String,
-    output: String,
     model: String,
     on_progress: Channel<f32>,
     running: State<'_, Running>,
 ) -> Result<String, String> {
+    let output = output::temp_output(&app, &input)?.display().to_string();
     let args = build_args(&input, &output, &model)?;
 
     let exe = bundled_exe()?;

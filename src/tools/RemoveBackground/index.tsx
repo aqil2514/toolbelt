@@ -1,5 +1,6 @@
-import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { FileField } from "@/components/file-field";
+import { ImageSkeleton } from "@/components/image-skeleton";
+import { ResultPreview } from "@/components/result-preview";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { OptionSelect } from "./option-select";
@@ -67,13 +68,17 @@ export default function RemoveBackground() {
           {busy ? "Memproses..." : "Proses"}
         </Button>
 
+        {busy && <ImageSkeleton />}
+
         {result && (
-          <div className="flex items-center gap-3 rounded-lg bg-muted p-3 text-sm">
-            <span className="min-w-0 flex-1 break-all">Selesai: {result}</span>
-            <Button variant="outline" onClick={() => revealItemInDir(result)}>
-              Buka folder
-            </Button>
-          </div>
+          <ResultPreview
+            key={result.path}
+            input={input}
+            result={result.path}
+            suffix={`-${result.background}`}
+            // JPEG tidak mendukung latar transparan.
+            extensions={result.color ? ["png", "jpg", "webp"] : ["png", "webp"]}
+          />
         )}
 
         {error && (

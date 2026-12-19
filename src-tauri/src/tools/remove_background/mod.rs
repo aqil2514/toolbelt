@@ -4,6 +4,7 @@ mod matte;
 mod preprocess;
 mod solid;
 
+use super::output;
 use image::{DynamicImage, ImageDecoder, ImageReader, RgbImage};
 use matte::Mode;
 use std::path::Path;
@@ -12,16 +13,16 @@ use tauri::{AppHandle, Manager, path::BaseDirectory};
 /// `color`: warna latar baru [R, G, B]. `None` = transparan.
 /// `mode`: cara memisahkan objek dari latar.
 /// `tolerance`: hanya untuk mode latar polos.
-/// `output` sebaiknya .png, karena JPEG tidak bisa transparan.
+/// Hasilnya PNG sementara; path-nya dikembalikan untuk pratinjau.
 #[tauri::command]
 pub async fn remove_background(
     app: AppHandle,
     input: String,
-    output: String,
     color: Option<[u8; 3]>,
     mode: Mode,
     tolerance: u8,
 ) -> Result<String, String> {
+    let output = output::temp_output(&app, &input)?.display().to_string();
     let models = app
         .path()
         .resolve("models", BaseDirectory::Resource)

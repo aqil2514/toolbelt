@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { open, save } from "@tauri-apps/plugin-dialog";
+import { open } from "@tauri-apps/plugin-dialog";
 import { Channel, invoke } from "@tauri-apps/api/core";
 
 export const MODELS = [
@@ -35,22 +35,11 @@ export function useUpscale() {
     const onProgress = new Channel<number>();
     onProgress.onmessage = setProgress;
 
-    const output = await save({
-      defaultPath: input.replace(/\.[^.\\/]+$/, "") + "-4x.png",
-      filters: [{ name: "Gambar", extensions: ["png", "jpg", "webp"] }],
-    });
-    if (!output) return;
-    if (output === input) {
-      setError("File hasil tidak boleh sama dengan file asal.");
-      return;
-    }
-
     setBusy(true);
     try {
       setResult(
         await invoke<string>("upscale", {
           input,
-          output,
           model,
           onProgress,
         }),
