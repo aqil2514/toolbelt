@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { ToolSidebar } from "@/components/tool-sidebar";
 import { cn } from "@/lib/utils";
-import { TOOLS } from "@/tools/list";
+import { SETTINGS, TOOLS } from "@/tools/list";
 import { useRemoveBackground } from "@/tools/RemoveBackground/logics";
 import { useUpscale } from "@/tools/Upscaler/logics";
 import { useTranscribe } from "@/tools/Transcribe/logics";
@@ -33,7 +33,7 @@ export function Layout() {
   };
 
   const { pathname } = useLocation();
-  const tool = TOOLS.find((t) => t.path === pathname);
+  const tool = [...TOOLS, SETTINGS].find((t) => t.path === pathname);
 
   return (
     <div className="flex min-h-screen">
@@ -42,7 +42,7 @@ export function Layout() {
           className={cn(
             "mx-auto mb-4 w-full max-w-xl",
             // Sejajar dengan kartu tool yang melebar di jendela besar.
-            tool && "lg:max-w-6xl",
+            tool && tool !== SETTINGS && "lg:max-w-6xl",
           )}
         >
           <BreadcrumbList>

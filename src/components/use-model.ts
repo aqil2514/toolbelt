@@ -62,14 +62,23 @@ async function cancel(id: ModelId) {
   await invoke("cancel_download", { id });
 }
 
+function check(id: ModelId) {
+  return invoke<boolean>("model_ready", { id })
+    .then((ready) => set(id, { ready }))
+    .catch((e) => set(id, { error: String(e) }));
+}
+
+/** Cek ulang setelah folder model diganti atau model dihapus. */
+export function refreshModels() {
+  return Promise.all([...states.keys()].map(check));
+}
+
 /** Status satu model: sudah ada atau belum, serta unduhannya. */
 export function useModel(id: ModelId) {
   const state = useSyncExternalStore(subscribe, () => get(id));
 
   useEffect(() => {
-    invoke<boolean>("model_ready", { id })
-      .then((ready) => set(id, { ready }))
-      .catch((e) => set(id, { error: String(e) }));
+    check(id);
   }, [id]);
 
   return { ...state, download: () => download(id), cancel: () => cancel(id) };

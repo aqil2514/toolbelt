@@ -3,6 +3,7 @@ import {
   EraserIcon,
   IdCardIcon,
   ImageUpscaleIcon,
+  SettingsIcon,
 } from "lucide-react";
 
 /** Daftar tool untuk halaman beranda, breadcrumb, dan sidebar. */
@@ -32,3 +33,9 @@ export const TOOLS = [
     description: "Susun foto 2×3, 3×4, dan 4×6 siap cetak.",
   },
 ];
+
+export const SETTINGS = {
+  path: "/settings",
+  label: "Pengaturan",
+  icon: SettingsIcon,
+};

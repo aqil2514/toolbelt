@@ -65,7 +65,7 @@ pub const REALESRGAN: Model = Model {
     sha256: "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
 };
 
-const ALL: [&Model; 5] = [&WHISPER, &MODNET, &ISNET, &ISNET_ANIME, &REALESRGAN];
+pub const ALL: [&Model; 5] = [&WHISPER, &MODNET, &ISNET, &ISNET_ANIME, &REALESRGAN];
 
 pub fn find(id: &str) -> Result<&'static Model, String> {
     ALL.into_iter()

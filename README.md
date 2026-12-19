@@ -30,6 +30,8 @@ Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://git
 
 Program Real-ESRGAN dan whisper.cpp **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`; installer yang dihasilkan sudah menyertakannya.
 
+Lokasi penyimpanannya bisa diganti di halaman Pengaturan.
+
 **Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan

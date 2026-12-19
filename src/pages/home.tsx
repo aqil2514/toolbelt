@@ -5,7 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { TOOLS } from "@/tools/list";
+import { Button } from "@/components/ui/button";
+import { SETTINGS, TOOLS } from "@/tools/list";
 
 export default function Home() {
   return (
@@ -20,6 +21,12 @@ export default function Home() {
           </Card>
         </Link>
       ))}
+      <Button variant="ghost" asChild className="justify-self-center sm:col-span-2">
+        <Link to={SETTINGS.path}>
+          <SETTINGS.icon />
+          {SETTINGS.label}
+        </Link>
+      </Button>
     </div>
   );
 }

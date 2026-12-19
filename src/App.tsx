@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/layout";
 import Home from "./pages/home";
+import Settings from "./pages/settings";
 import RemoveBackground from "./tools/RemoveBackground";
 import Upscaler from "./tools/Upscaler";
 import Transcribe from "./tools/Transcribe";
@@ -17,6 +18,7 @@ function App() {
           <Route path="remove-background" element={<RemoveBackground />} />
           <Route path="transcribe" element={<Transcribe />} />
           <Route path="pas-foto" element={<PasFoto />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
