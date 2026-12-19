@@ -1,12 +1,17 @@
 mod composite;
 mod infer;
+mod matte;
 mod preprocess;
+mod solid;
 
-use image::{DynamicImage, GrayImage, ImageDecoder, ImageReader, RgbImage, imageops};
+use image::{DynamicImage, ImageDecoder, ImageReader, RgbImage};
+use matte::Mode;
 use std::path::Path;
 use tauri::{AppHandle, Manager, path::BaseDirectory};
 
 /// `color`: warna latar baru [R, G, B]. `None` = transparan.
+/// `mode`: cara memisahkan objek dari latar.
+/// `tolerance`: hanya untuk mode latar polos.
 /// `output` sebaiknya .png, karena JPEG tidak bisa transparan.
 #[tauri::command]
 pub async fn remove_background(
@@ -14,35 +19,32 @@ pub async fn remove_background(
     input: String,
     output: String,
     color: Option<[u8; 3]>,
+    mode: Mode,
+    tolerance: u8,
 ) -> Result<String, String> {
-    let model = app
+    let models = app
         .path()
-        .resolve("models/modnet.onnx", BaseDirectory::Resource)
+        .resolve("models", BaseDirectory::Resource)
         .map_err(|e| e.to_string())?;
 
-    tauri::async_runtime::spawn_blocking(move || run(&model, &input, output, color))
-        .await
-        .map_err(|e| e.to_string())?
+    tauri::async_runtime::spawn_blocking(move || {
+        run(&models, &input, output, color, mode, tolerance)
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
-/// Alur: buka -> preprocess -> infer -> composite -> simpan.
+/// Alur: buka -> buat matte -> composite -> simpan.
 fn run(
-    model: &Path,
+    models: &Path,
     input: &str,
     output: String,
     color: Option<[u8; 3]>,
+    mode: Mode,
+    tolerance: u8,
 ) -> Result<String, String> {
     let original = open(input).map_err(|e| format!("Gagal membuka gambar: {e}"))?;
-    let (width, height) = original.dimensions();
-
-    let (w, h) = preprocess::input_size(width, height);
-    let tensor = preprocess::to_tensor(&original, w, h);
-    let matte = infer::infer(model, tensor, w, h)?;
-
-    // Matte dari model (0.0 - 1.0) dikembalikan ke ukuran gambar asli.
-    let matte = matte.iter().map(|v| (v * 255.0).round() as u8).collect();
-    let matte = GrayImage::from_raw(w, h, matte).ok_or("Ukuran matte tidak sesuai")?;
-    let matte = imageops::resize(&matte, width, height, imageops::FilterType::Triangle);
+    let matte = matte::create(models, &original, mode, tolerance)?;
 
     let mut result = DynamicImage::ImageRgba8(composite::composite(&original, &matte, color));
     // JPEG tidak mendukung alpha; dengan latar berwarna alpha memang tidak perlu.

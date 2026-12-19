@@ -7,6 +7,8 @@ pub fn composite(original: &RgbImage, matte: &GrayImage, color: Option<[u8; 3]>)
         let m = matte.get_pixel(x, y)[0];
 
         match color {
+            // Titik latar penuh: warna aslinya ikut dibuang, tidak hanya disembunyikan.
+            None if m == 0 => image::Rgba([0, 0, 0, 0]),
             None => image::Rgba([pixel[0], pixel[1], pixel[2], m]),
             Some(bg) => {
                 // Campur sesuai takaran matte supaya tepinya halus.

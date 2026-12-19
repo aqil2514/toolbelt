@@ -2,13 +2,22 @@ import { revealItemInDir } from "@tauri-apps/plugin-opener";
 import { FileField } from "@/components/file-field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BackgroundSelect } from "./background-select";
-import { useRemoveBackground } from "./logics";
+import { OptionSelect } from "./option-select";
+import {
+  BACKGROUNDS,
+  MODES,
+  TOLERANCES,
+  useRemoveBackground,
+} from "./logics";
 
 export default function RemoveBackground() {
   const {
     input,
     pickInput,
+    mode,
+    setMode,
+    tolerance,
+    setTolerance,
     background,
     setBackground,
     process,
@@ -25,12 +34,30 @@ export default function RemoveBackground() {
 
       <CardContent className="flex flex-col gap-4">
         <FileField
-          label="Pilih foto"
+          label="Pilih gambar"
           value={input}
           onPick={pickInput}
           disabled={busy}
         />
-        <BackgroundSelect
+        <OptionSelect
+          label="Jenis"
+          options={MODES}
+          value={mode}
+          onChange={setMode}
+          disabled={busy}
+        />
+        {mode === "solid" && (
+          <OptionSelect
+            label="Toleransi"
+            options={TOLERANCES}
+            value={tolerance}
+            onChange={setTolerance}
+            disabled={busy}
+          />
+        )}
+        <OptionSelect
+          label="Latar"
+          options={BACKGROUNDS}
           value={background}
           onChange={setBackground}
           disabled={busy}

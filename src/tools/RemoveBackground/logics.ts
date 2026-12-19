@@ -12,8 +12,22 @@ export const BACKGROUNDS: { value: string; label: string; color: Rgb | null }[] 
     { value: "transparent", label: "Transparan", color: null },
   ];
 
+export const MODES = [
+  { value: "portrait", label: "Foto orang" },
+  { value: "general", label: "Objek umum" },
+  { value: "solid", label: "Latar polos" },
+];
+
+export const TOLERANCES = [
+  { value: "10", label: "Rendah" },
+  { value: "25", label: "Sedang" },
+  { value: "45", label: "Tinggi" },
+];
+
 export function useRemoveBackground() {
   const [input, setInput] = useState("");
+  const [mode, setMode] = useState(MODES[0].value);
+  const [tolerance, setTolerance] = useState(TOLERANCES[1].value);
   const [background, setBackground] = useState(BACKGROUNDS[0].value);
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
@@ -52,7 +66,13 @@ export function useRemoveBackground() {
     setBusy(true);
     try {
       setResult(
-        await invoke<string>("remove_background", { input, output, color }),
+        await invoke<string>("remove_background", {
+          input,
+          output,
+          color,
+          mode,
+          tolerance: Number(tolerance),
+        }),
       );
     } catch (e) {
       setError(String(e));
@@ -64,6 +84,10 @@ export function useRemoveBackground() {
   return {
     input,
     pickInput,
+    mode,
+    setMode,
+    tolerance,
+    setTolerance,
     background,
     setBackground,
     process,
