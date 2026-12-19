@@ -6,6 +6,12 @@ use std::{
 
 use tauri::ipc::Channel;
 
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
 use crate::tools::upscaler::parse_progress::parse_progress;
 
 pub async fn run_upscale(
@@ -16,11 +22,14 @@ pub async fn run_upscale(
     on_progress: Channel<f32>,
 ) -> Result<String, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let mut child = Command::new(exe)
-            .args(args)
-            .stderr(Stdio::piped())
-            .spawn()
-            .map_err(|e| e.to_string())?;
+        let mut command = Command::new(exe);
+        command.args(args).stderr(Stdio::piped());
+
+        // cegah jendela konsol muncul di build rilis
+        #[cfg(windows)]
+        command.creation_flags(CREATE_NO_WINDOW);
+
+        let mut child = command.spawn().map_err(|e| e.to_string())?;
 
         let mut log = String::new();
         let stderr = BufReader::new(child.stderr.take().expect("stderr sudah di-pipe"));
