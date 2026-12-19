@@ -1,4 +1,4 @@
-﻿LangString addOrReinstall ${LANG_INDONESIAN} "Tambah/pasang ulang komponen"
+LangString addOrReinstall ${LANG_INDONESIAN} "Tambah/pasang ulang komponen"
 LangString alreadyInstalled ${LANG_INDONESIAN} "Sudah Terpasang"
 LangString alreadyInstalledLong ${LANG_INDONESIAN} "${PRODUCTNAME} ${VERSION} sudah terpasang. Pilih tindakan yang diinginkan, lalu klik Lanjut."
 LangString appRunning ${LANG_INDONESIAN} "{{product_name}} sedang berjalan! Tutup dulu, lalu coba lagi."
