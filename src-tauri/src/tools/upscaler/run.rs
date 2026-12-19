@@ -77,7 +77,7 @@ mod tests {
         let model = "realesr-animevideov3";
         let channel = tauri::ipc::Channel::new(|_| Ok(()));
 
-        let args = build_args(&input, &output, model).unwrap();
+        let args = build_args(&input, &output, model, 4).unwrap();
 
         let result = tauri::async_runtime::block_on(run_upscale(
             exe,

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
@@ -12,10 +12,12 @@ type Props = {
   value: string;
   onChange: (path: string) => void;
   disabled?: boolean;
+  /** Menggantikan preview bila ada, mis. skeleton atau hasil proses. */
+  children?: ReactNode;
 };
 
 /** Memilih gambar lewat dialog, seret-lepas, atau Ctrl+V, lengkap dengan preview. */
-export function ImageField({ value, onChange, disabled }: Props) {
+export function ImageField({ value, onChange, disabled, children }: Props) {
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
 
@@ -89,17 +91,18 @@ export function ImageField({ value, onChange, disabled }: Props) {
     <div className="flex flex-col gap-2">
       <div
         className={cn(
-          "flex min-h-40 flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-4 text-center transition-colors",
+          "flex min-h-40 flex-col lg:min-h-[60vh] items-center justify-center gap-3 rounded-lg border-2 border-dashed p-4 text-center transition-colors",
           dragging && "border-primary bg-muted",
         )}
       >
-        {value && (
-          <img
-            src={convertFileSrc(value)}
-            alt="Gambar terpilih"
-            className="max-h-48 max-w-full rounded-md"
-          />
-        )}
+        {children ||
+          (value && (
+            <img
+              src={convertFileSrc(value)}
+              alt="Gambar terpilih"
+              className="max-h-[60vh] max-w-full rounded-md"
+            />
+          ))}
         <span className="text-sm break-all text-muted-foreground">
           {value
             ? value.split(/[\\/]/).pop()

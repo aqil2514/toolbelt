@@ -4,12 +4,42 @@ const MODELS: [&str; 3] = [
     "realesr-animevideov3",
 ];
 
-pub fn build_args(input: &str, output: &str, model: &str) -> Result<Vec<String>, String> {
+// Hanya model ini yang punya file bobot untuk 2x dan 3x.
+const SCALABLE_MODEL: &str = "realesr-animevideov3";
+
+pub fn build_args(
+    input: &str,
+    output: &str,
+    model: &str,
+    scale: u8,
+) -> Result<Vec<String>, String> {
     if !MODELS.contains(&model) {
         return Err(format!("Model tidak dikenal: {model}"));
     }
+    let supported = scale == 4 || (model == SCALABLE_MODEL && (scale == 2 || scale == 3));
+    if !supported {
+        return Err(format!("Model {model} tidak mendukung skala {scale}x"));
+    }
 
-    Ok(["-i", input, "-o", output, "-n", model]
+    let scale = scale.to_string();
+    Ok(["-i", input, "-o", output, "-n", model, "-s", &scale]
         .map(String::from)
         .to_vec())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn passes_the_scale() {
+        let args = build_args("a.png", "b.png", SCALABLE_MODEL, 2).unwrap();
+        assert_eq!(args[args.len() - 2..], ["-s", "2"]);
+    }
+
+    #[test]
+    fn rejects_unsupported_scale() {
+        assert!(build_args("a.png", "b.png", "realesrgan-x4plus", 2).is_err());
+        assert!(build_args("a.png", "b.png", SCALABLE_MODEL, 5).is_err());
+    }
 }

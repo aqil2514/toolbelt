@@ -1,12 +1,14 @@
+import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { useOutletContext } from "react-router-dom";
+import { CompareSlider } from "@/components/compare-slider";
 import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
-import { ResultPreview } from "@/components/result-preview";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ToolState } from "@/components/layout";
-import { useOutletContext } from "react-router-dom";
-import { ModelSelect } from "./model-select";
-import { invoke } from "@tauri-apps/api/core";
+import { SaveResult } from "@/components/save-result";
+import { ToolPage } from "@/components/tool-page";
+import { Button } from "@/components/ui/button";
+import { IconOptions } from "@/components/icon-options";
+import { MODELS, SCALABLE_MODEL, SCALES } from "./logics";
 
 export default function Upscaler() {
   const {
@@ -16,48 +18,73 @@ export default function Upscaler() {
     progress,
     result,
     setModel,
+    scale,
+    setScale,
     upscale,
     input,
     model,
   } = useOutletContext<ToolState>().upscaler;
 
   return (
-    <Card className="mx-auto w-full max-w-xl">
-      <CardHeader>
-        <CardTitle className="text-xl">Upscaler</CardTitle>
-      </CardHeader>
+    <ToolPage
+      title="Upscaler"
+      image={
+        <ImageField value={input} onChange={selectInput} disabled={busy}>
+          {busy ? (
+            <ImageSkeleton progress={progress} />
+          ) : (
+            result && (
+              <CompareSlider
+                key={result.path}
+                before={convertFileSrc(input)}
+                after={convertFileSrc(result.path)}
+              />
+            )
+          )}
+        </ImageField>
+      }
+    >
+      <IconOptions
+        label="Model"
+        options={MODELS}
+        value={model}
+        onChange={setModel}
+        disabled={busy}
+      />
+      {model === SCALABLE_MODEL && (
+        <IconOptions
+          label="Skala"
+          options={SCALES}
+          value={scale}
+          onChange={setScale}
+          disabled={busy}
+        />
+      )}
 
-      <CardContent className="flex flex-col gap-4">
-        <ImageField value={input} onChange={selectInput} disabled={busy} />
-        <ModelSelect value={model} onChange={setModel} disabled={busy} />
-
-        <Button onClick={upscale} disabled={busy || !input}>
-          {busy ? "Memproses..." : "Upscale"}
+      <Button onClick={upscale} disabled={busy || !input}>
+        {busy ? "Memproses..." : "Upscale"}
+      </Button>
+      {busy && (
+        <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
+          Batal
         </Button>
-        {busy && (
-          <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
-            Batal
-          </Button>
-        )}
+      )}
 
-        {busy && <ImageSkeleton progress={progress} />}
+      {result && (
+        <SaveResult
+          key={result.path}
+          input={input}
+          result={result.path}
+          suffix={`-${result.scale}x`}
+          extensions={["png", "jpg", "webp"]}
+        />
+      )}
 
-        {result && (
-          <ResultPreview
-            key={result}
-            input={input}
-            result={result}
-            suffix="-4x"
-            extensions={["png", "jpg", "webp"]}
-          />
-        )}
-
-        {error && (
-          <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
-            {error}
-          </pre>
-        )}
-      </CardContent>
-    </Card>
+      {error && (
+        <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
+          {error}
+        </pre>
+      )}
+    </ToolPage>
   );
 }

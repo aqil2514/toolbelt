@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
-import { CompareSlider } from "@/components/compare-slider";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -14,8 +13,8 @@ type Props = {
   extensions: string[];
 };
 
-/** Pratinjau hasil. File baru disimpan setelah tombol Simpan ditekan. */
-export function ResultPreview({ input, result, suffix, extensions }: Props) {
+/** Tombol simpan. File hasil baru ditulis ke tujuan setelah ditekan. */
+export function SaveResult({ input, result, suffix, extensions }: Props) {
   const [saved, setSaved] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -49,11 +48,6 @@ export function ResultPreview({ input, result, suffix, extensions }: Props) {
 
   return (
     <div className="flex flex-col gap-3">
-      <CompareSlider
-        before={convertFileSrc(input)}
-        after={convertFileSrc(result)}
-      />
-
       <Button onClick={saveResult} disabled={saving}>
         {saving ? "Menyimpan..." : "Simpan gambar"}
       </Button>

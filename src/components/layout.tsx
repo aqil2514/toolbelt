@@ -7,6 +7,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { ToolSidebar } from "@/components/tool-sidebar";
+import { cn } from "@/lib/utils";
 import { TOOLS } from "@/tools/list";
 import { useRemoveBackground } from "@/tools/RemoveBackground/logics";
 import { useUpscale } from "@/tools/Upscaler/logics";
@@ -28,30 +30,39 @@ export function Layout() {
   const tool = TOOLS.find((t) => t.path === pathname);
 
   return (
-    <main className="min-h-screen p-6">
-      <Breadcrumb className="mx-auto mb-4 w-full max-w-xl">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            {tool ? (
-              <BreadcrumbLink asChild>
-                <Link to="/">Beranda</Link>
-              </BreadcrumbLink>
-            ) : (
-              <BreadcrumbPage>Beranda</BreadcrumbPage>
-            )}
-          </BreadcrumbItem>
-          {tool && (
-            <>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{tool.label}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </>
+    <div className="flex min-h-screen">
+      <main className="min-w-0 flex-1 p-6">
+        <Breadcrumb
+          className={cn(
+            "mx-auto mb-4 w-full max-w-xl",
+            // Sejajar dengan kartu tool yang melebar di jendela besar.
+            tool && "lg:max-w-6xl",
           )}
-        </BreadcrumbList>
-      </Breadcrumb>
+        >
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              {tool ? (
+                <BreadcrumbLink asChild>
+                  <Link to="/">Beranda</Link>
+                </BreadcrumbLink>
+              ) : (
+                <BreadcrumbPage>Beranda</BreadcrumbPage>
+              )}
+            </BreadcrumbItem>
+            {tool && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage>{tool.label}</BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            )}
+          </BreadcrumbList>
+        </Breadcrumb>
 
-      <Outlet context={state} />
-    </main>
+        <Outlet context={state} />
+      </main>
+      {tool && <ToolSidebar />}
+    </div>
   );
 }

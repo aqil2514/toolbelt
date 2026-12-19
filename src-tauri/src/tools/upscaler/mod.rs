@@ -31,11 +31,12 @@ pub async fn upscale(
     app: AppHandle,
     input: String,
     model: String,
+    scale: u8,
     on_progress: Channel<f32>,
     running: State<'_, Running>,
 ) -> Result<String, String> {
     let output = output::temp_output(&app, &input)?.display().to_string();
-    let args = build_args(&input, &output, &model)?;
+    let args = build_args(&input, &output, &model, scale)?;
 
     let exe = bundled_exe()?;
     let slot = running.0.clone();
