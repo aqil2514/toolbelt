@@ -17,18 +17,18 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - [Node.js](https://nodejs.org/) 20.19+ atau 22.12+
 - [Rust](https://rustup.rs/) 1.85+
 - [Prasyarat Tauri](https://tauri.app/start/prerequisites/) sesuai sistem operasi
-- `realesrgan-ncnn-vulkan` dan GPU yang mendukung Vulkan
+- GPU yang mendukung Vulkan
+- Windows 64-bit dan PowerShell 7 (`pwsh`)
 
-Real-ESRGAN **tidak disertakan** di repo ini. Unduh versi `ncnn-vulkan` dari [halaman rilis](https://github.com/xinntao/Real-ESRGAN/releases), lalu ekstrak. Biarkan folder `models` berada di samping file `.exe`.
+File Real-ESRGAN **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 
 ```powershell
 npm install
+npm run setup
 npm run tauri dev
 ```
-
-Di aplikasi, klik **Lokasi Real-ESRGAN** dan pilih `realesrgan-ncnn-vulkan.exe`. Lokasinya disimpan, jadi cukup dipilih sekali.
 
 Untuk membuat installer:
 

@@ -9,3 +9,7 @@
 
 # Hasil test upscale
 /tests/realesrgan-output.*
+
+# Diunduh lewat `npm run setup`
+/binaries/
+/models/

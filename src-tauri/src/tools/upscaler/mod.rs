@@ -15,9 +15,16 @@ use run::run_upscale;
 #[derive(Default)]
 pub struct Running(Arc<Mutex<Option<Child>>>);
 
+// Tauri menaruh sidecar di folder yang sama dengan aplikasi, baik saat dev
+// maupun setelah diinstall. Folder models juga ada di sana.
+fn bundled_exe() -> Result<String, String> {
+    let app = std::env::current_exe().map_err(|e| e.to_string())?;
+    let exe = app.with_file_name("realesrgan-ncnn-vulkan.exe");
+    Ok(exe.to_string_lossy().into_owned())
+}
+
 #[tauri::command]
 pub async fn upscale(
-    exe: String,
     input: String,
     output: String,
     model: String,
@@ -26,6 +33,7 @@ pub async fn upscale(
 ) -> Result<String, String> {
     let args = build_args(&input, &output, &model)?;
 
+    let exe = bundled_exe()?;
     let slot = running.0.clone();
 
     run_upscale(exe, args, output, slot, on_progress).await

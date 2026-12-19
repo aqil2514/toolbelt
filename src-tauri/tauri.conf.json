@@ -31,6 +31,12 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
+    "externalBin": ["binaries/realesrgan-ncnn-vulkan"],
+    "resources": {
+      "binaries/vcomp140.dll": "vcomp140.dll",
+      "models/": "models/",
+      "licenses/": "licenses/"
+    },
     "windows": {
       "nsis": {
         "installMode": "currentUser",

@@ -8,26 +8,13 @@ export const MODELS = [
   { value: "realesr-animevideov3", label: "Anime (paling cepat)" },
 ];
 
-const EXE_KEY = "realesrgan-exe";
-
 export function useUpscale() {
-  const [exe, setExe] = useState(() => localStorage.getItem(EXE_KEY) ?? "");
   const [input, setInput] = useState("");
   const [model, setModel] = useState(MODELS[0].value);
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
-
-  async function pickExe() {
-    const path = await open({
-      filters: [{ name: "Program", extensions: ["exe"] }],
-    });
-    if (path) {
-      setExe(path);
-      localStorage.setItem(EXE_KEY, path);
-    }
-  }
 
   async function pickInput() {
     const path = await open({
@@ -48,11 +35,6 @@ export function useUpscale() {
     const onProgress = new Channel<number>();
     onProgress.onmessage = setProgress;
 
-    onProgress.onmessage = (percent) => {
-      console.log("progress:", percent);
-      setProgress(percent);
-    };
-
     const output = await save({
       defaultPath: input.replace(/\.[^.\\/]+$/, "") + "-4x.png",
       filters: [{ name: "Gambar", extensions: ["png", "jpg", "webp"] }],
@@ -67,7 +49,6 @@ export function useUpscale() {
     try {
       setResult(
         await invoke<string>("upscale", {
-          exe,
           input,
           output,
           model,
@@ -87,10 +68,8 @@ export function useUpscale() {
     error,
     busy,
     progress,
-    pickExe,
     pickInput,
     upscale,
-    exe,
     input,
     model,
   };

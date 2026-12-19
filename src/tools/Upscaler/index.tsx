@@ -11,13 +11,11 @@ export default function Upscaler() {
   const {
     busy,
     error,
-    pickExe,
     pickInput,
     progress,
     result,
     setModel,
     upscale,
-    exe,
     input,
     model,
   } = useUpscale();
@@ -30,12 +28,6 @@ export default function Upscaler() {
 
       <CardContent className="flex flex-col gap-4">
         <FileField
-          label="Lokasi Real-ESRGAN"
-          value={exe}
-          onPick={pickExe}
-          disabled={busy}
-        />
-        <FileField
           label="Pilih gambar"
           value={input}
           onPick={pickInput}
@@ -45,7 +37,7 @@ export default function Upscaler() {
 
         {busy && <ProgressBar value={progress} />}
 
-        <Button onClick={upscale} disabled={busy || !exe || !input}>
+        <Button onClick={upscale} disabled={busy || !input}>
           {busy ? "Memproses..." : "Upscale"}
         </Button>
         {busy && (
