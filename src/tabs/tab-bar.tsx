@@ -43,7 +43,7 @@ export function TabBar() {
     // dipasang di bilah dan di ruang kosongnya untuk menggeser jendela.
     <header
       data-tauri-drag-region
-      className="flex h-11 shrink-0 items-end bg-muted select-none"
+      className="flex h-11 shrink-0 items-end bg-bar select-none"
     >
       <div role="tablist" className="flex min-w-0 items-end gap-1 pl-2">
         {tabs.map((tab) => {
@@ -56,9 +56,9 @@ export function TabBar() {
               // Klik tombol tengah menutup tab.
               onAuxClick={(e) => e.button === 1 && close(tab.id)}
               className={cn(
-                "flex h-9 w-56 min-w-0 items-center rounded-t-lg pr-1 text-sm",
+                "flex h-9 w-56 min-w-0 items-center rounded-t-md pr-1 text-sm",
                 active
-                  ? "bg-background"
+                  ? "bg-background font-semibold"
                   : "text-muted-foreground hover:bg-background/60",
               )}
             >

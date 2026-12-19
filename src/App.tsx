@@ -23,20 +23,20 @@ const PAGES: Record<string, ComponentType> = {
 function Panels() {
   const { tabs, activeId } = useTabs();
 
-  return tabs.map(({ id, path }) => {
+  return tabs.map(({ id, path, file }) => {
     const Page = PAGES[path];
     const active = id === activeId;
     return (
       // Semua tab tetap terpasang supaya isi dan prosesnya tidak hilang.
-      <TabContext.Provider key={id} value={{ id, active }}>
+      <TabContext.Provider key={id} value={{ id, active, file }}>
         <div
           role="tabpanel"
           className={cn("min-h-0 flex-1", active ? "flex" : "hidden")}
         >
+          <ToolSidebar current={path} />
           <main className="min-w-0 flex-1 overflow-y-auto p-6">
             <Page />
           </main>
-          {path !== HOME && <ToolSidebar current={path} />}
         </div>
       </TabContext.Provider>
     );

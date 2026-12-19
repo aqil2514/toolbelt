@@ -23,8 +23,10 @@ export default function PasFoto() {
   return (
     <ToolPage
       title="Pas Foto"
+      description="Susun 2×3, 3×4, dan 4×6 cm di kertas siap cetak."
+      note="Foto tidak diunggah ke internet."
       main={
-        <div className="flex flex-col gap-3">
+        <>
           {input && (
             <ToggleGroup
               type="single"
@@ -40,7 +42,11 @@ export default function PasFoto() {
             </ToggleGroup>
           )}
 
-          <ImageField value={input} onChange={state.selectInput} disabled={busy}>
+          <ImageField
+            value={input}
+            onChange={state.selectInput}
+            disabled={busy}
+          >
             {input &&
               (view === "sheet" && sheet ? (
                 <div className="flex w-full flex-col items-center gap-3">
@@ -85,7 +91,7 @@ export default function PasFoto() {
                 />
               ))}
           </ImageField>
-        </div>
+        </>
       }
     >
       <ColorField

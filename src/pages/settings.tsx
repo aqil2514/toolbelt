@@ -3,14 +3,8 @@ import { invoke } from "@tauri-apps/api/core";
 import { confirm, open } from "@tauri-apps/plugin-dialog";
 import { FolderOpenIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { refreshModels, type ModelId } from "@/components/use-model";
+import { megabytes } from "@/lib/files";
 import { useTab } from "@/tabs/context";
 
 const NAMES: Record<ModelId, string> = {
@@ -26,8 +20,6 @@ type Info = {
   is_default: boolean;
   models: { id: ModelId; size: number | null }[];
 };
-
-const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;
 
 export default function Settings() {
   const [info, setInfo] = useState<Info | null>(null);
@@ -79,16 +71,16 @@ export default function Settings() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-xl">
-      <CardHeader>
-        <CardTitle className="text-xl">Pengaturan</CardTitle>
-        <CardDescription>
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      <header>
+        <h1 className="text-xl font-bold tracking-tight">Pengaturan</h1>
+        <p className="text-sm text-muted-foreground">
           Model AI disimpan di folder ini. Saat lokasinya diganti, model yang
           sudah diunduh ikut dipindahkan.
-        </CardDescription>
-      </CardHeader>
+        </p>
+      </header>
 
-      <CardContent className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 rounded-lg border bg-card p-4">
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium">Lokasi model</span>
           <p className="rounded-lg bg-muted p-3 text-sm break-all">
@@ -150,7 +142,7 @@ export default function Settings() {
             {error}
           </pre>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

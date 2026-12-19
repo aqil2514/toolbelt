@@ -4,7 +4,14 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { ImageIcon } from "lucide-react";
 import type { Swatch } from "@/components/color-field";
 import { useModel } from "@/components/use-model";
-import { cropImage, cropRect, renderSheets, type Crop, type Size } from "./image";
+import { useTab } from "@/tabs/context";
+import {
+  cropImage,
+  cropRect,
+  renderSheets,
+  type Crop,
+  type Size,
+} from "./image";
 import { arrange, SIZES, type Counts, type PaperId } from "./layout";
 
 export const ORIGINAL = "original";
@@ -24,7 +31,7 @@ const toRgb = (hex: string) =>
   [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
 
 export function usePasFoto() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(useTab().file ?? "");
   const [imageSize, setImageSize] = useState<Size | null>(null);
   const [crop, setCrop] = useState(INITIAL_CROP);
   const [background, setBackground] = useState(ORIGINAL);

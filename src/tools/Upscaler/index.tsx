@@ -2,6 +2,7 @@ import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { CompareSlider } from "@/components/compare-slider";
 import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
+import { SparklesIcon } from "lucide-react";
 import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
 import { SaveResult } from "@/components/save-result";
@@ -30,8 +31,16 @@ export default function Upscaler() {
   return (
     <ToolPage
       title="Upscaler"
+      description="Perbesar gambar tanpa pecah."
+      note="Gambar tidak diunggah ke internet."
       main={
-        <ImageField value={input} onChange={selectInput} disabled={busy}>
+        <ImageField
+          value={input}
+          onChange={selectInput}
+          disabled={busy}
+          output={result ? convertFileSrc(result.path) : undefined}
+          seconds={result?.seconds}
+        >
           {busy ? (
             <ImageSkeleton progress={progress} />
           ) : (
@@ -40,6 +49,7 @@ export default function Upscaler() {
                 key={result.path}
                 before={convertFileSrc(input)}
                 after={convertFileSrc(result.path)}
+                afterLabel={`Hasil ${result.scale}x`}
               />
             )
           )}
@@ -53,26 +63,16 @@ export default function Upscaler() {
         onChange={setModel}
         disabled={busy}
       />
-      {model === SCALABLE_MODEL && (
-        <IconOptions
-          label="Skala"
-          options={SCALES}
-          value={scale}
-          onChange={setScale}
-          disabled={busy}
-        />
-      )}
+      <IconOptions
+        label="Skala"
+        options={SCALES}
+        // Model selain Anime cepat hanya bisa 4x.
+        value={model === SCALABLE_MODEL ? scale : "4"}
+        onChange={setScale}
+        disabled={busy || model !== SCALABLE_MODEL}
+      />
 
       <ModelDownload model={weights} name="Model upscale (±45 MB)" />
-      <Button onClick={upscale} disabled={busy || !input || !weights.ready}>
-        {busy ? "Memproses..." : "Upscale"}
-      </Button>
-      {busy && (
-        <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
-          Batal
-        </Button>
-      )}
-
       {result && (
         <SaveResult
           key={result.path}
@@ -81,6 +81,19 @@ export default function Upscaler() {
           suffix={`-${result.scale}x`}
           extensions={["png", "jpg", "webp"]}
         />
+      )}
+      <Button
+        variant={result ? "outline" : "default"}
+        onClick={upscale}
+        disabled={busy || !input || !weights.ready}
+      >
+        <SparklesIcon />
+        {busy ? "Memproses..." : result ? "Proses ulang" : "Upscale"}
+      </Button>
+      {busy && (
+        <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
+          Batal
+        </Button>
       )}
 
       {error && (

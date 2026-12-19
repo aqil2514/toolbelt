@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Channel, invoke } from "@tauri-apps/api/core";
 import { useModel } from "@/components/use-model";
+import { useTab } from "@/tabs/context";
 import {
   CameraIcon,
   PaletteIcon,
@@ -26,13 +27,15 @@ export const SCALES = [
 export const SCALABLE_MODEL = "realesr-animevideov3";
 
 export function useUpscale() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(useTab().file ?? "");
   const [model, setModel] = useState(MODELS[0].value);
   const [scale, setScale] = useState("4");
   const weights = useModel("realesrgan");
-  const [result, setResult] = useState<{ path: string; scale: number } | null>(
-    null,
-  );
+  const [result, setResult] = useState<{
+    path: string;
+    scale: number;
+    seconds: number;
+  } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -54,6 +57,7 @@ export function useUpscale() {
     const factor = model === SCALABLE_MODEL ? Number(scale) : 4;
 
     setBusy(true);
+    const start = Date.now();
     try {
       const path = await invoke<string>("upscale", {
         input,
@@ -61,7 +65,7 @@ export function useUpscale() {
         scale: factor,
         onProgress,
       });
-      setResult({ path, scale: factor });
+      setResult({ path, scale: factor, seconds: (Date.now() - start) / 1000 });
     } catch (e) {
       setError(String(e));
     } finally {

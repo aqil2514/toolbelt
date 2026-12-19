@@ -36,12 +36,14 @@ export default function Transcribe() {
   return (
     <ToolPage
       title="Transkrip"
+      description="Ubah rekaman menjadi teks atau subtitle."
+      note="Rekaman tidak diunggah ke internet."
       main={
-        <div className="flex flex-col gap-4">
+        <>
           <AudioField value={input} onChange={selectInput} disabled={busy} />
 
           {busy && (
-            <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
+            <div className="flex flex-col gap-2 rounded-lg border bg-card p-4">
               <span className="text-sm font-medium" role="status">
                 {status === "preparing" && "Menyiapkan audio..."}
                 {status === "transcribing" && "Mentranskripsi..."}
@@ -56,10 +58,10 @@ export default function Transcribe() {
               onChange={(e) => editText(e.target.value)}
               aria-label="Hasil transkrip"
               placeholder="Tidak ada ucapan yang terdeteksi."
-              className="min-h-72 w-full resize-y rounded-lg border bg-transparent p-3 text-sm leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:min-h-[50vh]"
+              className="min-h-60 w-full flex-1 resize-none rounded-lg border bg-card p-3 text-sm leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
             />
           )}
-        </div>
+        </>
       }
     >
       <IconOptions

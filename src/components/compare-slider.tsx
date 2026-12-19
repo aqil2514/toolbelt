@@ -3,10 +3,12 @@ import { useState } from "react";
 type Props = {
   before: string;
   after: string;
+  /** Keterangan di sisi hasil, mis. "Hasil 4x". */
+  afterLabel?: string;
 };
 
 /** Menumpuk dua gambar; kiri garis = sebelum, kanan garis = sesudah. */
-export function CompareSlider({ before, after }: Props) {
+export function CompareSlider({ before, after, afterLabel = "Hasil" }: Props) {
   const [position, setPosition] = useState(50);
 
   return (
@@ -20,7 +22,7 @@ export function CompareSlider({ before, after }: Props) {
         src={after}
         alt="Sesudah"
         draggable={false}
-        className="relative block max-h-[60vh] max-w-full"
+        className="relative block max-h-[calc(100vh-17rem)] max-w-full"
         style={{ clipPath: `inset(0 0 0 ${position}%)` }}
       />
       <img
@@ -30,6 +32,13 @@ export function CompareSlider({ before, after }: Props) {
         className="absolute inset-0 size-full"
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
       />
+
+      <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/65 px-2.5 py-1 text-xs text-white">
+        Asli
+      </span>
+      <span className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-black/65 px-2.5 py-1 text-xs text-white">
+        {afterLabel}
+      </span>
 
       <input
         type="range"

@@ -2,21 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
+import { AudioLinesIcon } from "lucide-react";
+import { DropZone } from "@/components/drop-zone";
 import { Button } from "@/components/ui/button";
+import { AUDIO_EXTENSIONS, nameOf } from "@/lib/files";
 import { cn } from "@/lib/utils";
 import { useTab } from "@/tabs/context";
-
-const EXTENSIONS = [
-  "mp3",
-  "wav",
-  "m4a",
-  "mp4",
-  "ogg",
-  "opus",
-  "flac",
-  "aac",
-  "webm",
-];
 
 type Props = {
   /** Path rekaman terpilih, atau "" bila belum ada. */
@@ -49,7 +40,7 @@ export function AudioField({ value, onChange, disabled }: Props) {
 
   async function pick() {
     const path = await open({
-      filters: [{ name: "Audio atau video", extensions: EXTENSIONS }],
+      filters: [{ name: "Audio atau video", extensions: AUDIO_EXTENSIONS }],
     });
     if (path) await select(path);
   }
@@ -73,24 +64,38 @@ export function AudioField({ value, onChange, disabled }: Props) {
   }, []);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className={cn("flex flex-col gap-2", !value && "flex-1")}>
       <div
         className={cn(
-          "flex min-h-32 flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-4 text-center transition-colors",
-          dragging && "border-primary bg-muted",
+          "flex flex-col rounded-lg border bg-card transition-colors",
+          !value && "flex-1",
+          value && dragging && "border-primary bg-soft",
         )}
       >
-        {value && (
-          <audio controls src={convertFileSrc(value)} className="w-full" />
+        {!value ? (
+          <DropZone
+            icon={AudioLinesIcon}
+            title="Seret rekaman ke sini"
+            hint="Audio atau video: MP3, M4A, WAV, MP4, dan lainnya."
+            dragging={dragging}
+          >
+            <Button onClick={pick} disabled={disabled} className="h-9 px-5">
+              Pilih rekaman
+            </Button>
+          </DropZone>
+        ) : (
+          <div className="flex flex-col gap-2 p-3">
+            <audio controls src={convertFileSrc(value)} className="w-full" />
+            <div className="flex items-center gap-3 px-1 text-sm">
+              <span className="min-w-0 flex-1 font-semibold break-all">
+                {nameOf(value)}
+              </span>
+              <Button variant="ghost" onClick={pick} disabled={disabled}>
+                Ganti rekaman
+              </Button>
+            </div>
+          </div>
         )}
-        <span className="text-sm break-all text-muted-foreground">
-          {value
-            ? value.split(/[\\/]/).pop()
-            : "Seret rekaman audio atau video ke sini"}
-        </span>
-        <Button variant="outline" onClick={pick} disabled={disabled}>
-          {value ? "Ganti rekaman" : "Pilih rekaman"}
-        </Button>
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
     </div>

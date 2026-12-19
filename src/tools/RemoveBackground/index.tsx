@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ColorField } from "@/components/color-field";
 import { IconOptions } from "@/components/icon-options";
 import { MODES, SWATCHES, TOLERANCES, useRemoveBackground } from "./logics";
+import { SparklesIcon } from "lucide-react";
 import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
 
@@ -38,8 +39,16 @@ export default function RemoveBackground() {
   return (
     <ToolPage
       title="Hapus Latar"
+      description="Buang latar foto atau ganti dengan warna lain."
+      note="Gambar tidak diunggah ke internet."
       main={
-        <ImageField value={input} onChange={selectInput} disabled={busy}>
+        <ImageField
+          value={input}
+          onChange={selectInput}
+          disabled={busy}
+          output={result ? convertFileSrc(result.path) : undefined}
+          seconds={result?.seconds}
+        >
           {busy ? (
             <ImageSkeleton />
           ) : (
@@ -78,19 +87,8 @@ export default function RemoveBackground() {
       />
 
       {weights && (
-        <ModelDownload
-          key={mode}
-          model={weights}
-          name={MODEL_NAMES[mode]}
-        />
+        <ModelDownload key={mode} model={weights} name={MODEL_NAMES[mode]} />
       )}
-      <Button
-        onClick={process}
-        disabled={busy || !input || (weights !== null && !weights.ready)}
-      >
-        {busy ? "Memproses..." : "Proses"}
-      </Button>
-
       {result && (
         <SaveResult
           key={result.path}
@@ -101,6 +99,15 @@ export default function RemoveBackground() {
           extensions={result.color ? ["png", "jpg", "webp"] : ["png", "webp"]}
         />
       )}
+
+      <Button
+        variant={result ? "outline" : "default"}
+        onClick={process}
+        disabled={busy || !input || (weights !== null && !weights.ready)}
+      >
+        <SparklesIcon />
+        {busy ? "Memproses..." : result ? "Proses ulang" : "Proses"}
+      </Button>
 
       {error && (
         <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">

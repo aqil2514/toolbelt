@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useModel } from "@/components/use-model";
+import { useTab } from "@/tabs/context";
 import { TRANSPARENT } from "@/components/color-field";
 import {
   PackageIcon,
@@ -46,7 +47,7 @@ function suffixOf(background: string) {
 }
 
 export function useRemoveBackground() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(useTab().file ?? "");
   const [mode, setMode] = useState(MODES[0].value);
   const [tolerance, setTolerance] = useState(TOLERANCES[1].value);
   const [background, setBackground] = useState(SWATCHES[0].value);
@@ -54,6 +55,7 @@ export function useRemoveBackground() {
     path: string;
     suffix: string;
     color: Rgb | null;
+    seconds: number;
   } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -77,6 +79,7 @@ export function useRemoveBackground() {
     const color = background === TRANSPARENT ? null : toRgb(background);
 
     setBusy(true);
+    const start = Date.now();
     try {
       const path = await invoke<string>("remove_background", {
         input,
@@ -84,7 +87,12 @@ export function useRemoveBackground() {
         mode,
         tolerance: Number(tolerance),
       });
-      setResult({ path, suffix: suffixOf(background), color });
+      setResult({
+        path,
+        suffix: suffixOf(background),
+        color,
+        seconds: (Date.now() - start) / 1000,
+      });
     } catch (e) {
       setError(String(e));
     } finally {

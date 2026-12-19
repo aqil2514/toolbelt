@@ -4,6 +4,7 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { GlobeIcon, LanguagesIcon, SparklesIcon } from "lucide-react";
 import { toWav } from "./audio";
 import { useModel } from "@/components/use-model";
+import { useTab } from "@/tabs/context";
 
 export const LANGUAGES = [
   { value: "id", label: "Indonesia", icon: LanguagesIcon },
@@ -14,7 +15,7 @@ export const LANGUAGES = [
 type Status = "idle" | "preparing" | "transcribing";
 
 export function useTranscribe() {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(useTab().file ?? "");
   const [language, setLanguage] = useState(LANGUAGES[0].value);
   const model = useModel("whisper");
   const [status, setStatus] = useState<Status>("idle");

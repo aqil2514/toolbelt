@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { DownloadIcon } from "lucide-react";
 import { invoke } from "@tauri-apps/api/core";
 import { save } from "@tauri-apps/plugin-dialog";
 import { revealItemInDir } from "@tauri-apps/plugin-opener";
@@ -49,7 +50,8 @@ export function SaveResult({ input, result, suffix, extensions }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <Button onClick={saveResult} disabled={saving}>
-        {saving ? "Menyimpan..." : "Simpan gambar"}
+        <DownloadIcon />
+        {saving ? "Menyimpan..." : "Simpan hasil"}
       </Button>
 
       {saved && (

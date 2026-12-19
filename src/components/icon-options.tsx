@@ -20,10 +20,12 @@ export function IconOptions({
 }: Props) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm font-medium">{label}</span>
+      <span className="text-xs font-semibold text-muted-foreground">
+        {label}
+      </span>
       <ToggleGroup
         type="single"
-        variant="outline"
+        spacing={1}
         aria-label={label}
         value={value}
         // Klik ulang pada pilihan aktif mengirim "", jadi diabaikan.
@@ -31,7 +33,7 @@ export function IconOptions({
         disabled={disabled}
         // Empat pilihan disusun 2x2 supaya namanya tidak berdesakan.
         className={cn(
-          "grid w-full",
+          "grid w-full rounded-lg bg-muted p-1",
           options.length === 4 ? "grid-cols-2" : "grid-cols-3",
         )}
       >
@@ -39,9 +41,9 @@ export function IconOptions({
           <ToggleGroupItem
             key={value}
             value={value}
-            className="h-auto flex-col gap-1.5 py-3 data-[state=on]:border-primary"
+            className="h-auto flex-col gap-1 rounded-md py-2 text-xs text-muted-foreground hover:bg-card/60 data-[state=on]:bg-card data-[state=on]:font-semibold data-[state=on]:text-primary data-[state=on]:shadow-sm"
           >
-            <Icon className="size-6" />
+            <Icon className="size-5" />
             {label}
           </ToggleGroupItem>
         ))}
