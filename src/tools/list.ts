@@ -1,4 +1,4 @@
-import { EraserIcon, ImageUpscaleIcon } from "lucide-react";
+import { AudioLinesIcon, EraserIcon, ImageUpscaleIcon } from "lucide-react";
 
 /** Daftar tool untuk halaman beranda, breadcrumb, dan sidebar. */
 export const TOOLS = [
@@ -13,5 +13,11 @@ export const TOOLS = [
     label: "Hapus Latar",
     icon: EraserIcon,
     description: "Hapus atau ganti warna latar foto.",
+  },
+  {
+    path: "/transcribe",
+    label: "Transkrip",
+    icon: AudioLinesIcon,
+    description: "Ubah rekaman suara menjadi teks dengan Whisper.",
   },
 ];

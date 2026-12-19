@@ -1,62 +1,16 @@
-use std::{
-    io::{BufRead, BufReader},
-    process::{Child, Command, Stdio},
-    sync::{Arc, Mutex},
-};
-
 use tauri::ipc::Channel;
 
-#[cfg(windows)]
-use std::os::windows::process::CommandExt;
-
-#[cfg(windows)]
-const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-
-use crate::tools::upscaler::parse_progress::parse_progress;
+use crate::tools::{process, upscaler::parse_progress::parse_progress};
 
 pub async fn run_upscale(
     exe: String,
     args: Vec<String>,
     output: String,
-    slot: Arc<Mutex<Option<Child>>>,
+    slot: process::Slot,
     on_progress: Channel<f32>,
 ) -> Result<String, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let mut command = Command::new(exe);
-        command.args(args).stderr(Stdio::piped());
-
-        // cegah jendela konsol muncul di build rilis
-        #[cfg(windows)]
-        command.creation_flags(CREATE_NO_WINDOW);
-
-        let mut child = command.spawn().map_err(|e| e.to_string())?;
-
-        let mut log = String::new();
-        let stderr = BufReader::new(child.stderr.take().expect("stderr sudah di-pipe"));
-        *slot.lock().unwrap() = Some(child);
-
-        for bytes in stderr.split(b'\n') {
-            let bytes = bytes.map_err(|e| e.to_string())?;
-            let line = String::from_utf8_lossy(&bytes);
-            match parse_progress(&line) {
-                Some(percent) => {
-                    let _ = on_progress.send(percent);
-                }
-                None => log.push_str(&line),
-            }
-        }
-
-        let Some(mut child) = slot.lock().unwrap().take() else {
-            return Err("Dibatalkan".to_string());
-        };
-
-        let status = child.wait().map_err(|e| e.to_string())?;
-
-        if status.success() {
-            Ok(output)
-        } else {
-            Err(log)
-        }
+        process::run(exe, args, slot, parse_progress, on_progress).map(|()| output)
     })
     .await
     .map_err(|e| e.to_string())?

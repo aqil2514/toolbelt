@@ -12,10 +12,12 @@ import { cn } from "@/lib/utils";
 import { TOOLS } from "@/tools/list";
 import { useRemoveBackground } from "@/tools/RemoveBackground/logics";
 import { useUpscale } from "@/tools/Upscaler/logics";
+import { useTranscribe } from "@/tools/Transcribe/logics";
 
 export type ToolState = {
   upscaler: ReturnType<typeof useUpscale>;
   removeBackground: ReturnType<typeof useRemoveBackground>;
+  transcriber: ReturnType<typeof useTranscribe>;
 };
 
 export function Layout() {
@@ -24,6 +26,7 @@ export function Layout() {
   const state: ToolState = {
     upscaler: useUpscale(),
     removeBackground: useRemoveBackground(),
+    transcriber: useTranscribe(),
   };
 
   const { pathname } = useLocation();

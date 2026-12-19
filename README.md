@@ -12,6 +12,10 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - Progress bar dan tombol batal
 - Format masukan: JPG, PNG, WebP
 
+### Transkrip
+
+Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Model (±490 MB) diunduh dari dalam aplikasi saat pertama dipakai.
+
 ## Kebutuhan
 
 - [Node.js](https://nodejs.org/) 20.19+ atau 22.12+
@@ -20,7 +24,7 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - GPU yang mendukung Vulkan
 - Windows 64-bit dan PowerShell 7 (`pwsh`)
 
-File Real-ESRGAN dan model hapus latar **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
+File Real-ESRGAN, whisper.cpp, dan model hapus latar **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`. Installer yang dihasilkan sudah menyertakannya. Lisensinya ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 

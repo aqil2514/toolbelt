@@ -1,4 +1,4 @@
-//! Gambar masukan: dari pilih file, seret-lepas, atau tempel dari clipboard.
+//! File masukan. Gambar: dari pilih file, seret-lepas, atau tempel dari clipboard.
 
 use image::ImageFormat;
 use std::path::{Path, PathBuf};
@@ -9,6 +9,9 @@ use tauri::{
 };
 
 const EXTENSIONS: [&str; 4] = ["jpg", "jpeg", "png", "webp"];
+const MEDIA_EXTENSIONS: [&str; 9] = [
+    "mp3", "wav", "m4a", "mp4", "ogg", "opus", "flac", "aac", "webm",
+];
 
 fn folder(app: &AppHandle) -> Result<PathBuf, String> {
     let cache = app.path().app_cache_dir().map_err(|e| e.to_string())?;
@@ -26,17 +29,32 @@ pub fn clear(app: &AppHandle) {
 /// Mengizinkan tampilan membaca gambar ini untuk preview.
 #[tauri::command]
 pub fn allow_preview(app: AppHandle, path: String) -> Result<(), String> {
-    let extension = Path::new(&path)
+    allow(&app, &path, &EXTENSIONS, "Hanya JPG, PNG, atau WEBP.")
+}
+
+/// Sama seperti `allow_preview`, untuk rekaman audio atau video.
+#[tauri::command]
+pub fn allow_media(app: AppHandle, path: String) -> Result<(), String> {
+    allow(
+        &app,
+        &path,
+        &MEDIA_EXTENSIONS,
+        "Format rekaman tidak didukung.",
+    )
+}
+
+fn allow(app: &AppHandle, path: &str, allowed: &[&str], message: &str) -> Result<(), String> {
+    let extension = Path::new(path)
         .extension()
         .and_then(|e| e.to_str())
         .unwrap_or_default()
         .to_ascii_lowercase();
-    if !EXTENSIONS.contains(&extension.as_str()) {
-        return Err("Hanya JPG, PNG, atau WEBP.".into());
+    if !allowed.contains(&extension.as_str()) {
+        return Err(message.into());
     }
 
     app.asset_protocol_scope()
-        .allow_file(&path)
+        .allow_file(path)
         .map_err(|e| e.to_string())
 }
 

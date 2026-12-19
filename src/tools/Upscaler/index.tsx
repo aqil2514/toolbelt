@@ -28,7 +28,7 @@ export default function Upscaler() {
   return (
     <ToolPage
       title="Upscaler"
-      image={
+      main={
         <ImageField value={input} onChange={selectInput} disabled={busy}>
           {busy ? (
             <ImageSkeleton progress={progress} />

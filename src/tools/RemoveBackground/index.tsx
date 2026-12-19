@@ -30,7 +30,7 @@ export default function RemoveBackground() {
   return (
     <ToolPage
       title="Hapus Latar"
-      image={
+      main={
         <ImageField value={input} onChange={selectInput} disabled={busy}>
           {busy ? (
             <ImageSkeleton />

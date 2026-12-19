@@ -8,16 +8,26 @@ pub fn run() {
         .setup(|app| {
             tools::input::clear(app.handle());
             tools::output::clear(app.handle());
+            tools::transcribe::clear(app.handle());
             Ok(())
         })
         .manage(tools::upscaler::Running::default())
+        .manage(tools::transcribe::Transcriber::default())
         .invoke_handler(tauri::generate_handler![
             tools::input::allow_preview,
+            tools::input::allow_media,
             tools::input::save_pasted,
             tools::output::save_result,
             tools::upscaler::upscale,
             tools::upscaler::cancel_upscale,
-            tools::remove_background::remove_background
+            tools::remove_background::remove_background,
+            tools::transcribe::model_ready,
+            tools::transcribe::download_model,
+            tools::transcribe::cancel_download,
+            tools::transcribe::save_audio,
+            tools::transcribe::transcribe,
+            tools::transcribe::cancel_transcribe,
+            tools::transcribe::save_text
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
