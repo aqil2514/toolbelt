@@ -1,4 +1,4 @@
-import { FileField } from "@/components/file-field";
+import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
 import { ResultPreview } from "@/components/result-preview";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import {
 export default function RemoveBackground() {
   const {
     input,
-    pickInput,
+    selectInput,
     mode,
     setMode,
     tolerance,
@@ -34,12 +34,7 @@ export default function RemoveBackground() {
       </CardHeader>
 
       <CardContent className="flex flex-col gap-4">
-        <FileField
-          label="Pilih gambar"
-          value={input}
-          onPick={pickInput}
-          disabled={busy}
-        />
+        <ImageField value={input} onChange={selectInput} disabled={busy} />
         <OptionSelect
           label="Jenis"
           options={MODES}

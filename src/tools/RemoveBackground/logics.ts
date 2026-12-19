@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { open } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 
 export type Rgb = [number, number, number];
@@ -37,15 +36,10 @@ export function useRemoveBackground() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function pickInput() {
-    const path = await open({
-      filters: [{ name: "Gambar", extensions: ["jpg", "jpeg", "png", "webp"] }],
-    });
-    if (path) {
-      setInput(path);
-      setResult(null);
-      setError("");
-    }
+  function selectInput(path: string) {
+    setInput(path);
+    setResult(null);
+    setError("");
   }
 
   async function process() {
@@ -72,7 +66,7 @@ export function useRemoveBackground() {
 
   return {
     input,
-    pickInput,
+    selectInput,
     mode,
     setMode,
     tolerance,

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { open } from "@tauri-apps/plugin-dialog";
 import { Channel, invoke } from "@tauri-apps/api/core";
 
 export const MODELS = [
@@ -16,15 +15,10 @@ export function useUpscale() {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  async function pickInput() {
-    const path = await open({
-      filters: [{ name: "Gambar", extensions: ["jpg", "jpeg", "png", "webp"] }],
-    });
-    if (path) {
-      setInput(path);
-      setResult("");
-      setError("");
-    }
+  function selectInput(path: string) {
+    setInput(path);
+    setResult("");
+    setError("");
   }
 
   async function upscale() {
@@ -57,7 +51,7 @@ export function useUpscale() {
     error,
     busy,
     progress,
-    pickInput,
+    selectInput,
     upscale,
     input,
     model,

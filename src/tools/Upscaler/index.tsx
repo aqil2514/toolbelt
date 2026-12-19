@@ -1,4 +1,4 @@
-import { FileField } from "@/components/file-field";
+import { ImageField } from "@/components/image-field";
 import { ImageSkeleton } from "@/components/image-skeleton";
 import { ResultPreview } from "@/components/result-preview";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ export default function Upscaler() {
   const {
     busy,
     error,
-    pickInput,
+    selectInput,
     progress,
     result,
     setModel,
@@ -27,12 +27,7 @@ export default function Upscaler() {
       </CardHeader>
 
       <CardContent className="flex flex-col gap-4">
-        <FileField
-          label="Pilih gambar"
-          value={input}
-          onPick={pickInput}
-          disabled={busy}
-        />
+        <ImageField value={input} onChange={selectInput} disabled={busy} />
         <ModelSelect value={model} onChange={setModel} disabled={busy} />
 
         <Button onClick={upscale} disabled={busy || !input}>

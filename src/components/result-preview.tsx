@@ -22,8 +22,12 @@ export function ResultPreview({ input, result, suffix, extensions }: Props) {
 
   async function saveResult() {
     setError("");
+    // Gambar tempelan ada di folder cache; cukup sarankan nama filenya.
+    const pasted = /[\\/]pasted[\\/]tempel-\d+\.\w+$/.test(input);
+    const source = pasted ? input.split(/[\\/]/).pop()! : input;
+
     const destination = await save({
-      defaultPath: input.replace(/\.[^.\\/]+$/, "") + `${suffix}.png`,
+      defaultPath: source.replace(/\.[^.\\/]+$/, "") + `${suffix}.png`,
       filters: [{ name: "Gambar", extensions }],
     });
     if (!destination) return;
