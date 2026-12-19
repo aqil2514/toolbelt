@@ -63,8 +63,8 @@ mod tests {
     fn test_input() {
         let exe = std::env::var("REALESRGAN_EXE").expect("REALESRGAN_EXE belum diisi");
         let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/tests");
-        let input = format!("{dir}/realesrgan-input.jpeg");
-        let output = format!("{dir}/realesrgan-output.jpeg");
+        let input = format!("{dir}/realesrgan-input.jpg");
+        let output = format!("{dir}/realesrgan-output.jpg");
         let model = "realesr-animevideov3";
         let channel = tauri::ipc::Channel::new(|_| Ok(()));
 
