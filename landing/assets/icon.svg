@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="#1f2937"/>
+
+  <!-- kunci pas -->
+  <path fill="#e5e7eb" d="M250 162a130 130 0 0 0 0 239v179h100V401a130 130 0 0 0 0-239v108l-50 34-50-34V162z"/>
+
+  <!-- obeng -->
+  <rect x="699" y="160" width="50" height="190" rx="16" fill="#e5e7eb"/>
+  <rect x="664" y="320" width="120" height="260" rx="44" fill="#38bdf8"/>
+
+  <!-- sabuk -->
+  <rect x="32" y="540" width="960" height="180" fill="#f59e0b"/>
+  <!-- gesper -->
+  <rect x="392" y="500" width="240" height="260" rx="44" fill="#fef3c7"/>
+  <rect x="448" y="556" width="128" height="148" rx="20" fill="#1f2937"/>
+  <rect x="488" y="606" width="180" height="48" rx="24" fill="#fef3c7"/>
+
+  <!-- kantong -->
+  <path fill="#d97706" d="M182 720h236v110a50 50 0 0 1-50 50H232a50 50 0 0 1-50-50z"/>
+  <path fill="#d97706" d="M606 720h236v110a50 50 0 0 1-50 50H656a50 50 0 0 1-50-50z"/>
+</svg>
