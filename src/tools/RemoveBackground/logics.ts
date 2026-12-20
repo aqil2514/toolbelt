@@ -35,13 +35,13 @@ export const TOLERANCES = [
   { value: "45", label: "Tinggi", icon: SignalHighIcon },
 ];
 
-function toRgb(hex: string): Rgb {
+export function toRgb(hex: string): Rgb {
   const channel = (start: number) => parseInt(hex.slice(start, start + 2), 16);
   return [channel(1), channel(3), channel(5)];
 }
 
 /** Akhiran nama file, mis. "merah", "transparan", atau "1a2b3c". */
-function suffixOf(background: string) {
+export function suffixOf(background: string) {
   const swatch = SWATCHES.find((s) => s.value === background);
   return swatch ? swatch.label.toLowerCase() : background.slice(1);
 }

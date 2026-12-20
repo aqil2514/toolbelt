@@ -7,7 +7,22 @@ import { convertFileSrc } from "@tauri-apps/api/core";
 import { Button } from "@/components/ui/button";
 import { ColorField } from "@/components/color-field";
 import { IconOptions } from "@/components/icon-options";
-import { MODES, SWATCHES, TOLERANCES, useRemoveBackground } from "./logics";
+import { useState } from "react";
+import {
+  ModeSwitch,
+  QueueControls,
+  QueueList,
+  useQueue,
+} from "@/components/queue";
+import { TRANSPARENT } from "@/components/color-field";
+import {
+  MODES,
+  SWATCHES,
+  TOLERANCES,
+  suffixOf,
+  toRgb,
+  useRemoveBackground,
+} from "./logics";
 import { SparklesIcon } from "lucide-react";
 import { useTabTask } from "@/tabs/context";
 import { ModelDownload } from "@/components/model-download";
@@ -35,6 +50,10 @@ export default function RemoveBackground() {
     error,
   } = useRemoveBackground();
   useTabTask(busy);
+  const [view, setView] = useState<"satu" | "banyak">("satu");
+  const queue = useQueue("hapus-latar");
+  // Pengaturan antrean terkunci selama antrean berjalan.
+  const locked = busy || (view === "banyak" && queue.running);
 
   return (
     <ToolPage
@@ -42,25 +61,32 @@ export default function RemoveBackground() {
       description="Buang latar foto atau ganti dengan warna lain."
       note="Gambar tidak diunggah ke internet."
       main={
-        <ImageField
-          value={input}
-          onChange={selectInput}
-          disabled={busy}
-          output={result ? convertFileSrc(result.path) : undefined}
-          seconds={result?.seconds}
-        >
-          {busy ? (
-            <ImageSkeleton />
+        <>
+          <ModeSwitch value={view} onChange={setView} />
+          {view === "banyak" ? (
+            <QueueList queue={queue} />
           ) : (
-            result && (
-              <CompareSlider
-                key={result.path}
-                before={convertFileSrc(input)}
-                after={convertFileSrc(result.path)}
-              />
-            )
+            <ImageField
+              value={input}
+              onChange={selectInput}
+              disabled={busy}
+              output={result ? convertFileSrc(result.path) : undefined}
+              seconds={result?.seconds}
+            >
+              {busy ? (
+                <ImageSkeleton />
+              ) : (
+                result && (
+                  <CompareSlider
+                    key={result.path}
+                    before={convertFileSrc(input)}
+                    after={convertFileSrc(result.path)}
+                  />
+                )
+              )}
+            </ImageField>
           )}
-        </ImageField>
+        </>
       }
     >
       <IconOptions
@@ -68,7 +94,7 @@ export default function RemoveBackground() {
         options={MODES}
         value={mode}
         onChange={setMode}
-        disabled={busy}
+        disabled={locked}
       />
       {mode === "solid" && (
         <IconOptions
@@ -76,43 +102,61 @@ export default function RemoveBackground() {
           options={TOLERANCES}
           value={tolerance}
           onChange={setTolerance}
-          disabled={busy}
+          disabled={locked}
         />
       )}
       <ColorField
         swatches={SWATCHES}
         value={background}
         onChange={setBackground}
-        disabled={busy}
+        disabled={locked}
       />
 
       {weights && (
         <ModelDownload key={mode} model={weights} name={MODEL_NAMES[mode]} />
       )}
-      {result && (
-        <SaveResult
-          key={result.path}
-          input={input}
-          result={result.path}
-          suffix={`-${result.suffix}`}
-          // JPEG tidak mendukung latar transparan.
-          extensions={result.color ? ["png", "jpg", "webp"] : ["png", "webp"]}
+      {view === "banyak" ? (
+        <QueueControls
+          queue={queue}
+          settings={{
+            warna: background === TRANSPARENT ? null : toRgb(background),
+            mode,
+            toleransi: Number(tolerance),
+          }}
+          defaultSuffix={`_${suffixOf(background)}`}
+          extension="png"
+          ready={weights === null || weights.ready === true}
         />
-      )}
+      ) : (
+        <>
+          {result && (
+            <SaveResult
+              key={result.path}
+              input={input}
+              result={result.path}
+              suffix={`-${result.suffix}`}
+              // JPEG tidak mendukung latar transparan.
+              extensions={
+                result.color ? ["png", "jpg", "webp"] : ["png", "webp"]
+              }
+            />
+          )}
 
-      <Button
-        variant={result ? "outline" : "default"}
-        onClick={process}
-        disabled={busy || !input || (weights !== null && !weights.ready)}
-      >
-        <SparklesIcon />
-        {busy ? "Memproses..." : result ? "Proses ulang" : "Proses"}
-      </Button>
+          <Button
+            variant={result ? "outline" : "default"}
+            onClick={process}
+            disabled={busy || !input || (weights !== null && !weights.ready)}
+          >
+            <SparklesIcon />
+            {busy ? "Memproses..." : result ? "Proses ulang" : "Proses"}
+          </Button>
 
-      {error && (
-        <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
-          {error}
-        </pre>
+          {error && (
+            <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
+              {error}
+            </pre>
+          )}
+        </>
       )}
     </ToolPage>
   );

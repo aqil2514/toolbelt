@@ -14,6 +14,7 @@ pub fn run() {
         .manage(tools::upscaler::Running::default())
         .manage(tools::transcribe::Transcriber::default())
         .manage(tools::models::Downloads::default())
+        .manage(tools::queue::Queues::default())
         .invoke_handler(tauri::generate_handler![
             tools::input::allow_preview,
             tools::input::allow_media,
@@ -33,7 +34,16 @@ pub fn run() {
             tools::transcribe::save_audio,
             tools::transcribe::transcribe,
             tools::transcribe::cancel_transcribe,
-            tools::transcribe::save_text
+            tools::transcribe::save_text,
+            tools::queue::queue_watch,
+            tools::queue::queue_expand,
+            tools::queue::queue_add,
+            tools::queue::queue_add_audio,
+            tools::queue::queue_remove,
+            tools::queue::queue_clear,
+            tools::queue::queue_start,
+            tools::queue::queue_cancel,
+            tools::queue::queue_stop
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

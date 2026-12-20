@@ -2,15 +2,15 @@ use tauri::{AppHandle, State, ipc::Channel};
 
 use super::{models, output, process};
 
-mod build_args;
-mod parse_progress;
+pub(crate) mod build_args;
+pub(crate) mod parse_progress;
 mod run;
 
 use build_args::build_args;
 use run::run_upscale;
 
 #[derive(Default)]
-pub struct Running(process::Slot);
+pub struct Running(pub(crate) process::Slot);
 
 /// Hasilnya PNG sementara; path-nya dikembalikan untuk pratinjau.
 #[tauri::command]

@@ -9,6 +9,13 @@ import { SaveResult } from "@/components/save-result";
 import { ToolPage } from "@/components/tool-page";
 import { Button } from "@/components/ui/button";
 import { IconOptions } from "@/components/icon-options";
+import { useState } from "react";
+import {
+  ModeSwitch,
+  QueueControls,
+  QueueList,
+  useQueue,
+} from "@/components/queue";
 import { MODELS, SCALABLE_MODEL, SCALES, useUpscale } from "./logics";
 
 export default function Upscaler() {
@@ -27,6 +34,11 @@ export default function Upscaler() {
     model,
   } = useUpscale();
   useTabTask(busy, () => invoke("cancel_upscale"));
+  const [mode, setMode] = useState<"satu" | "banyak">("satu");
+  const queue = useQueue("upscaler");
+  const factor = model === SCALABLE_MODEL ? Number(scale) : 4;
+  // Pengaturan antrean terkunci selama antrean berjalan.
+  const locked = busy || (mode === "banyak" && queue.running);
 
   return (
     <ToolPage
@@ -34,26 +46,33 @@ export default function Upscaler() {
       description="Perbesar gambar tanpa pecah."
       note="Gambar tidak diunggah ke internet."
       main={
-        <ImageField
-          value={input}
-          onChange={selectInput}
-          disabled={busy}
-          output={result ? convertFileSrc(result.path) : undefined}
-          seconds={result?.seconds}
-        >
-          {busy ? (
-            <ImageSkeleton progress={progress} />
+        <>
+          <ModeSwitch value={mode} onChange={setMode} />
+          {mode === "banyak" ? (
+            <QueueList queue={queue} />
           ) : (
-            result && (
-              <CompareSlider
-                key={result.path}
-                before={convertFileSrc(input)}
-                after={convertFileSrc(result.path)}
-                afterLabel={`Hasil ${result.scale}x`}
-              />
-            )
+            <ImageField
+              value={input}
+              onChange={selectInput}
+              disabled={busy}
+              output={result ? convertFileSrc(result.path) : undefined}
+              seconds={result?.seconds}
+            >
+              {busy ? (
+                <ImageSkeleton progress={progress} />
+              ) : (
+                result && (
+                  <CompareSlider
+                    key={result.path}
+                    before={convertFileSrc(input)}
+                    after={convertFileSrc(result.path)}
+                    afterLabel={`Hasil ${result.scale}x`}
+                  />
+                )
+              )}
+            </ImageField>
           )}
-        </ImageField>
+        </>
       }
     >
       <IconOptions
@@ -61,7 +80,7 @@ export default function Upscaler() {
         options={MODELS}
         value={model}
         onChange={setModel}
-        disabled={busy}
+        disabled={locked}
       />
       <IconOptions
         label="Skala"
@@ -69,37 +88,49 @@ export default function Upscaler() {
         // Model selain Anime cepat hanya bisa 4x.
         value={model === SCALABLE_MODEL ? scale : "4"}
         onChange={setScale}
-        disabled={busy || model !== SCALABLE_MODEL}
+        disabled={locked || model !== SCALABLE_MODEL}
       />
 
       <ModelDownload model={weights} name="Model upscale (±45 MB)" />
-      {result && (
-        <SaveResult
-          key={result.path}
-          input={input}
-          result={result.path}
-          suffix={`-${result.scale}x`}
-          extensions={["png", "jpg", "webp"]}
+      {mode === "banyak" ? (
+        <QueueControls
+          queue={queue}
+          settings={{ model, skala: factor }}
+          defaultSuffix={`_${factor}x`}
+          extension="png"
+          ready={weights.ready === true}
         />
-      )}
-      <Button
-        variant={result ? "outline" : "default"}
-        onClick={upscale}
-        disabled={busy || !input || !weights.ready}
-      >
-        <SparklesIcon />
-        {busy ? "Memproses..." : result ? "Proses ulang" : "Upscale"}
-      </Button>
-      {busy && (
-        <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
-          Batal
-        </Button>
-      )}
+      ) : (
+        <>
+          {result && (
+            <SaveResult
+              key={result.path}
+              input={input}
+              result={result.path}
+              suffix={`-${result.scale}x`}
+              extensions={["png", "jpg", "webp"]}
+            />
+          )}
+          <Button
+            variant={result ? "outline" : "default"}
+            onClick={upscale}
+            disabled={busy || !input || !weights.ready}
+          >
+            <SparklesIcon />
+            {busy ? "Memproses..." : result ? "Proses ulang" : "Upscale"}
+          </Button>
+          {busy && (
+            <Button variant="outline" onClick={() => invoke("cancel_upscale")}>
+              Batal
+            </Button>
+          )}
 
-      {error && (
-        <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
-          {error}
-        </pre>
+          {error && (
+            <pre className="rounded-lg bg-destructive/10 p-3 text-sm whitespace-pre-wrap text-destructive">
+              {error}
+            </pre>
+          )}
+        </>
       )}
     </ToolPage>
   );
