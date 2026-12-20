@@ -38,7 +38,7 @@ export const TOOLS: {
     path: "/pas-foto",
     label: "Pas Foto",
     icon: IdCardIcon,
-    description: "Susun 2×3, 3×4, 4×6 di 4R atau A4",
+    description: "Susun 2×3, 3×4, 4×6, atau ukuran bebas",
     accepts: "image",
     // Hanya perlu model bila latarnya diganti.
     models: ["modnet"],

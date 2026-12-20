@@ -8,13 +8,27 @@ type Props = {
   onSize: (size: Size) => void;
   crop: Crop;
   onChange: (crop: Crop) => void;
+  /** Lebar ÷ tinggi bingkai. */
+  ratio: number;
+  /** Rasio ukuran paling ramping yang dipakai, untuk garis batas potong. */
+  narrowest: number;
 };
 
 /** Bingkainya diam; fotonya yang digeser dan diperbesar. */
-export function Cropper({ path, size, onSize, crop, onChange }: Props) {
+export function Cropper({
+  path,
+  size,
+  onSize,
+  crop,
+  onChange,
+  ratio,
+  narrowest,
+}: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
-  const rect = size && cropRect(size, crop);
+  const rect = size && cropRect(size, crop, ratio);
+  // Jarak garis batas dari tepi kiri dan kanan bingkai, dalam persen.
+  const guideInset = ((1 - narrowest / ratio) / 2) * 100;
 
   /** Menggeser foto sejauh dx, dy (piksel gambar asli). */
   function move(dx: number, dy: number) {
@@ -70,7 +84,13 @@ export function Cropper({ path, size, onSize, crop, onChange }: Props) {
           role="group"
           aria-label="Bingkai potong. Geser dengan tombol panah."
           onKeyDown={onKeyDown}
-          className="relative aspect-3/4 h-4/5 outline-none"
+          // Bingkai mendatar dibatasi lebarnya supaya tidak keluar area.
+          className={
+            ratio > 1
+              ? "relative w-4/5 max-w-[calc(55vh*0.8)] outline-none"
+              : "relative h-4/5 outline-none"
+          }
+          style={{ aspectRatio: ratio }}
         >
           <img
             src={convertFileSrc(path)}
@@ -95,8 +115,13 @@ export function Cropper({ path, size, onSize, crop, onChange }: Props) {
           />
           {/* Bayangan besar menggelapkan bagian yang akan terbuang. */}
           <div className="pointer-events-none absolute inset-0 border-2 border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.55)]">
-            {/* Batas potongan untuk 2×3 dan 4×6 */}
-            <div className="absolute inset-y-0 right-[5.5%] left-[5.5%] border-x border-dashed border-white/60" />
+            {/* Batas potongan untuk ukuran yang lebih ramping dari bingkai */}
+            {guideInset > 0.5 && (
+              <div
+                className="absolute inset-y-0 border-x border-dashed border-white/60"
+                style={{ left: `${guideInset}%`, right: `${guideInset}%` }}
+              />
+            )}
             {/* Panduan posisi kepala */}
             <div className="absolute top-[10%] left-1/2 h-[55%] w-[55%] -translate-x-1/2 rounded-[50%] border border-dashed border-white/80" />
           </div>
