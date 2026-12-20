@@ -8,11 +8,22 @@ import { useTab } from "@/tabs/context";
 import {
   cropImage,
   cropRect,
+  frameRatio,
   renderSheets,
   type Crop,
   type Size,
 } from "./image";
-import { arrange, SIZES, type Counts, type PaperId } from "./layout";
+import {
+  arrange,
+  checkCustom,
+  CUSTOM,
+  perSheet,
+  PRESETS,
+  type Counts,
+  type PaperId,
+  type PhotoSize,
+  type SizeId,
+} from "./layout";
 
 export const ORIGINAL = "original";
 
@@ -40,7 +51,11 @@ export function usePasFoto() {
     "2x3": 4,
     "3x4": 4,
     "4x6": 2,
+    [CUSTOM]: 0,
   });
+  // Teks apa adanya supaya "3," bisa diketik tanpa langsung berubah.
+  const [customWidth, setCustomWidth] = useState("3,5");
+  const [customHeight, setCustomHeight] = useState("4,5");
   const [paper, setPaper] = useState<PaperId>("4R");
   const [sheets, setSheets] = useState<SheetFile[]>([]);
   const [view, setView] = useState("crop");
@@ -55,15 +70,25 @@ export function usePasFoto() {
   const upscaleModel = useModel("realesrgan");
   const portraitModel = useModel("modnet");
 
+  const custom = checkCustom(customWidth, customHeight, paper);
+  const customUsed = counts[CUSTOM] > 0;
+  // Ukuran bebas yang belum valid tidak ikut dihitung sampai diperbaiki.
+  const sizes: PhotoSize[] = [
+    ...PRESETS,
+    ...(custom.size ? [custom.size] : []),
+  ];
+  const used = sizes.filter((s) => counts[s.id] > 0);
+  const ratio = frameRatio(used);
+  const customPerSheet = custom.size ? perSheet(paper, custom.size) : 0;
+
   // Buram jika potongan lebih kecil dari ukuran cetak terbesar yang dipakai.
-  const neededHeight = Math.max(
-    0,
-    ...SIZES.filter((s) => counts[s.id] > 0).map((s) => s.height),
-  );
+  const neededHeight = Math.max(0, ...used.map((s) => s.height));
   const tooSmall =
-    imageSize !== null && cropRect(imageSize, crop).height < neededHeight - 1;
+    imageSize !== null &&
+    cropRect(imageSize, crop, ratio).height < neededHeight - 1;
   const willEnhance = enhance && tooSmall;
-  const total = SIZES.reduce((sum, s) => sum + counts[s.id], 0);
+  const total = used.reduce((sum, s) => sum + counts[s.id], 0);
+  const customInvalid = customUsed && custom.error !== null;
   const modelsReady =
     (!willEnhance || upscaleModel.ready === true) &&
     (background === ORIGINAL || portraitModel.ready === true);
@@ -90,7 +115,12 @@ export function usePasFoto() {
     setCrop(INITIAL_CROP);
   }
 
-  function setCount(id: keyof Counts, value: number) {
+  function changeCustom(side: "width" | "height", text: string) {
+    reset();
+    (side === "width" ? setCustomWidth : setCustomHeight)(text);
+  }
+
+  function setCount(id: SizeId, value: number) {
     reset();
     setCounts((current) => ({
       ...current,
@@ -107,7 +137,7 @@ export function usePasFoto() {
       setStatus("Memotong foto...");
       let photo = await invoke<string>(
         "save_pasted",
-        await cropImage(input, crop),
+        await cropImage(input, crop, ratio, neededHeight),
       );
       // Potongannya dibaca lagi oleh tampilan saat lembar disusun.
       await invoke("allow_preview", { path: photo });
@@ -145,7 +175,10 @@ export function usePasFoto() {
       }
 
       setStatus("Menyusun lembar...");
-      const layout = arrange(paper, counts);
+      const layout = arrange(
+        paper,
+        used.map((size) => ({ size, count: counts[size.id] })),
+      );
       const images = await renderSheets(photo, layout);
       const files: SheetFile[] = [];
       for (const [i, bytes] of images.entries()) {
@@ -207,6 +240,14 @@ export function usePasFoto() {
     setEnhance: changing(setEnhance),
     counts,
     setCount,
+    customWidth,
+    customHeight,
+    changeCustom,
+    customError: custom.error,
+    customInvalid,
+    customPerSheet,
+    ratio,
+    used,
     paper,
     setPaper: changing(setPaper),
     total,

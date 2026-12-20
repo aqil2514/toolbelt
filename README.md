@@ -14,7 +14,7 @@ Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 
 ### Pas Foto
 
-Memotong foto, mengganti warna latar, lalu menyusun ukuran 2×3, 3×4, dan 4×6 cm di kertas 4R atau A4 sebagai JPG 300 DPI. Cetak pada skala 100%.
+Memotong foto, mengganti warna latar, lalu menyusun ukuran 2×3, 3×4, 4×6 cm, atau ukuran bebas (lebar dan tinggi diketik sendiri, 1–20 cm) di kertas 4R atau A4 sebagai JPG 300 DPI. Cetak pada skala 100%.
 
 ### Transkrip
 

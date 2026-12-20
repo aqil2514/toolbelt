@@ -1,11 +1,20 @@
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { DPI, type Sheet } from "./layout";
 
-/** Bingkai potong memakai rasio 3×4, ukuran yang paling lebar. */
-export const FRAME_RATIO = 3 / 4;
+/**
+ * Rasio bingkai potong: lebar ÷ tinggi ukuran yang paling lebar di antara
+ * yang dipakai (3×4 bila belum ada). Ukuran yang lebih ramping diambil dari
+ * bagian tengah potongan.
+ */
+export function frameRatio(sizes: { width: number; height: number }[]) {
+  return sizes.length === 0
+    ? 3 / 4
+    : Math.max(...sizes.map((s) => s.width / s.height));
+}
 
-/** Hasil potongan dibatasi 2x kebutuhan 4×6; lebih dari itu tidak terlihat. */
-const MAX_CROP_HEIGHT = 1418;
+/** Potongan dibatasi 2x tinggi cetak terbesar; lebih dari itu tak terlihat. */
+const MAX_CROP_SCALE = 2;
+const MIN_MAX_CROP_HEIGHT = 1418;
 
 export type Crop = {
   /** 1 = potongan terbesar yang muat. */
@@ -18,10 +27,9 @@ export type Crop = {
 export type Size = { width: number; height: number };
 
 /** Kotak potongan dalam piksel gambar asli, selalu di dalam gambar. */
-export function cropRect(image: Size, crop: Crop) {
-  const width =
-    Math.min(image.width, image.height * FRAME_RATIO) / crop.zoom;
-  const height = width / FRAME_RATIO;
+export function cropRect(image: Size, crop: Crop, ratio: number) {
+  const width = Math.min(image.width, image.height * ratio) / crop.zoom;
+  const height = width / ratio;
   const clamp = (value: number, max: number) =>
     Math.min(Math.max(value, 0), max);
   return {
@@ -56,12 +64,18 @@ async function toBytes(canvas: HTMLCanvasElement, type: string) {
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-/** Memotong foto menjadi PNG. */
-export async function cropImage(path: string, crop: Crop) {
+/** Memotong foto menjadi PNG; `printHeight` = tinggi cetak terbesar (px). */
+export async function cropImage(
+  path: string,
+  crop: Crop,
+  ratio: number,
+  printHeight: number,
+) {
   const bitmap = await loadBitmap(path);
-  const rect = cropRect(bitmap, crop);
-  const height = Math.round(Math.min(rect.height, MAX_CROP_HEIGHT));
-  const width = Math.round(height * FRAME_RATIO);
+  const rect = cropRect(bitmap, crop, ratio);
+  const limit = Math.max(MIN_MAX_CROP_HEIGHT, printHeight * MAX_CROP_SCALE);
+  const height = Math.round(Math.min(rect.height, limit));
+  const width = Math.round(height * ratio);
 
   const { canvas, context } = canvasOf(width, height);
   // Latar putih untuk foto yang punya bagian transparan.
@@ -104,7 +118,7 @@ export async function renderSheets(photo: string, sheets: Sheet[]) {
     context.lineWidth = 2;
 
     for (const item of sheet.items) {
-      // Ukuran yang lebih ramping (2×3, 4×6) diambil dari bagian tengah.
+      // Ukuran yang lebih ramping dari bingkai diambil dari bagian tengah.
       const ratio = item.width / item.height;
       const width = Math.min(bitmap.width, bitmap.height * ratio);
       const height = width / ratio;

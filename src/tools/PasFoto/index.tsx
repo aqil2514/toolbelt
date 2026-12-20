@@ -11,7 +11,14 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Cropper } from "./cropper";
-import { PAPERS, SIZES, type PaperId } from "./layout";
+import {
+  CUSTOM,
+  CUSTOM_MAX_CM,
+  CUSTOM_MIN_CM,
+  PAPERS,
+  PRESETS,
+  type PaperId,
+} from "./layout";
 import { BACKGROUNDS, ORIGINAL, usePasFoto } from "./logics";
 
 export default function PasFoto() {
@@ -23,7 +30,7 @@ export default function PasFoto() {
   return (
     <ToolPage
       title="Pas Foto"
-      description="Susun 2×3, 3×4, dan 4×6 cm di kertas siap cetak."
+      description="Susun 2×3, 3×4, 4×6 cm, atau ukuran bebas di kertas siap cetak."
       note="Foto tidak diunggah ke internet."
       main={
         <>
@@ -86,6 +93,11 @@ export default function PasFoto() {
                   size={state.imageSize}
                   onSize={state.setImageSize}
                   crop={state.crop}
+                  ratio={state.ratio}
+                  narrowest={Math.min(
+                    state.ratio,
+                    ...state.used.map((s) => s.width / s.height),
+                  )}
                   // Saat diproses, potongan tidak boleh berubah.
                   onChange={busy ? () => {} : state.setCrop}
                 />
@@ -137,30 +149,54 @@ export default function PasFoto() {
 
       <fieldset className="flex flex-col gap-2" disabled={busy}>
         <legend className="mb-2 text-sm font-medium">Jumlah</legend>
-        {SIZES.map(({ id, label }) => (
+        {PRESETS.map(({ id, label }) => (
           <div key={id} className="flex items-center gap-2">
             <span className="flex-1 text-sm">{label} cm</span>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label={`Kurangi ${label}`}
-              onClick={() => state.setCount(id, state.counts[id] - 1)}
-            >
-              −
-            </Button>
-            <span className="w-8 text-center text-sm tabular-nums">
-              {state.counts[id]}
-            </span>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label={`Tambah ${label}`}
-              onClick={() => state.setCount(id, state.counts[id] + 1)}
-            >
-              +
-            </Button>
+            <Counter
+              label={label}
+              value={state.counts[id]}
+              onChange={(value) => state.setCount(id, value)}
+            />
           </div>
         ))}
+
+        <div className="flex items-center gap-2">
+          <span className="flex flex-1 items-center gap-1 text-sm">
+            <CmInput
+              label="Lebar ukuran bebas (cm)"
+              value={state.customWidth}
+              onChange={(text) => state.changeCustom("width", text)}
+            />
+            ×
+            <CmInput
+              label="Tinggi ukuran bebas (cm)"
+              value={state.customHeight}
+              onChange={(text) => state.changeCustom("height", text)}
+            />
+            cm
+          </span>
+          <Counter
+            label="ukuran bebas"
+            value={state.counts[CUSTOM]}
+            onChange={(value) => state.setCount(CUSTOM, value)}
+          />
+        </div>
+        {state.customError ? (
+          <p
+            className={
+              state.customInvalid
+                ? "text-sm text-destructive"
+                : "text-xs text-muted-foreground"
+            }
+          >
+            {state.customError}
+          </p>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Ukuran bebas {CUSTOM_MIN_CM}–{CUSTOM_MAX_CM} cm, muat{" "}
+            {state.customPerSheet} per lembar {state.paper}.
+          </p>
+        )}
       </fieldset>
 
       <div className="flex items-center justify-between gap-3">
@@ -184,7 +220,11 @@ export default function PasFoto() {
       <Button
         onClick={state.build}
         disabled={
-          busy || !state.imageSize || state.total === 0 || !state.modelsReady
+          busy ||
+          !state.imageSize ||
+          state.total === 0 ||
+          state.customInvalid ||
+          !state.modelsReady
         }
       >
         {busy ? state.status : "Buat lembar"}
@@ -227,5 +267,60 @@ export default function PasFoto() {
         </pre>
       )}
     </ToolPage>
+  );
+}
+
+function Counter({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <>
+      <Button
+        variant="outline"
+        size="icon"
+        aria-label={`Kurangi ${label}`}
+        onClick={() => onChange(value - 1)}
+      >
+        −
+      </Button>
+      <span className="w-8 text-center text-sm tabular-nums">{value}</span>
+      <Button
+        variant="outline"
+        size="icon"
+        aria-label={`Tambah ${label}`}
+        onClick={() => onChange(value + 1)}
+      >
+        +
+      </Button>
+    </>
+  );
+}
+
+/** Kotak angka cm; koma dan titik sama-sama diterima. */
+function CmInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (text: string) => void;
+}) {
+  return (
+    <input
+      type="text"
+      inputMode="decimal"
+      aria-label={label}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      onFocus={(e) => e.target.select()}
+      className="h-9 w-14 rounded-md border bg-background px-2 text-center text-sm tabular-nums outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+    />
   );
 }
