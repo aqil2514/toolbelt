@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { ToolSidebar } from "./components/tool-sidebar";
+import { UpdateNotice } from "./components/update-notice";
 import Home from "./pages/home";
 import Settings from "./pages/settings";
 import { HOME, TabContext, TabsProvider, useTabs } from "./tabs/context";
@@ -51,6 +52,7 @@ function App() {
       <div className="flex h-screen flex-col">
         <TabBar />
         <Panels />
+        <UpdateNotice />
       </div>
     </TabsProvider>
   );

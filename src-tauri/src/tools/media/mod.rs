@@ -35,6 +35,13 @@ pub struct Media {
     cancel_install: AtomicBool,
 }
 
+impl Media {
+    /// Sedang mengunduh media atau memasang pengunduh.
+    pub fn busy(&self) -> bool {
+        self.running.load(Ordering::Relaxed) || self.installing.load(Ordering::Relaxed)
+    }
+}
+
 fn tools_folder(app: &AppHandle) -> Result<PathBuf, String> {
     let data = app.path().app_data_dir().map_err(|e| e.to_string())?;
     Ok(data.join("pengunduh"))

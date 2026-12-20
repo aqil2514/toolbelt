@@ -4,6 +4,7 @@ import { confirm, open } from "@tauri-apps/plugin-dialog";
 import { FolderOpenIcon, Trash2Icon } from "lucide-react";
 import { DownloaderSettings } from "@/components/downloader-setup";
 import { Button } from "@/components/ui/button";
+import { UpdateSettings } from "@/components/update-settings";
 import { useDownloader } from "@/components/use-downloader";
 import { refreshModels, type ModelId } from "@/components/use-model";
 import { megabytes } from "@/lib/files";
@@ -157,6 +158,8 @@ export default function Settings() {
         </header>
         <DownloaderSettings tools={downloader} />
       </section>
+
+      <UpdateSettings />
     </div>
   );
 }

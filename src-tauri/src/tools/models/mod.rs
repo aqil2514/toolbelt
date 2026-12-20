@@ -22,6 +22,13 @@ pub use settings::folder;
 #[derive(Default)]
 pub struct Downloads(Mutex<HashMap<&'static str, Arc<AtomicBool>>>);
 
+impl Downloads {
+    /// Ada model yang sedang diunduh.
+    pub fn busy(&self) -> bool {
+        !self.0.lock().unwrap().is_empty()
+    }
+}
+
 /// Path file atau folder model, baik sudah diunduh maupun belum.
 pub fn path(app: &AppHandle, model: &catalog::Model) -> Result<PathBuf, String> {
     Ok(folder(app)?.join(model.name()))

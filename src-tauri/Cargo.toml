@@ -1,6 +1,6 @@
 [package]
 name = "toolbelt"
-version = "0.2.0"
+version = "0.3.0"
 description = "Kumpulan alat bantu desktop"
 authors = ["Muhamad Aqil Maulana"]
 edition = "2024"
@@ -28,6 +28,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 sha2 = "0.10"
 zip = { version = "2", default-features = false, features = ["deflate"] }
+tauri-plugin-updater = "2"
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration

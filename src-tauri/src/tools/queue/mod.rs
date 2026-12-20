@@ -65,6 +65,13 @@ struct Entry {
 #[derive(Default)]
 pub struct Queues(Mutex<HashMap<Tool, Entry>>);
 
+impl Queues {
+    /// Ada antrean yang sedang dikerjakan.
+    pub fn busy(&self) -> bool {
+        self.0.lock().unwrap().values().any(|entry| entry.running)
+    }
+}
+
 #[derive(Deserialize)]
 struct UpscaleSettings {
     model: String,

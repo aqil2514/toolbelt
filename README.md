@@ -7,7 +7,8 @@ Aplikasi desktop berisi kumpulan alat bantu, dibuat dengan Tauri, React, dan Typ
 - **Beranda** menampilkan daftar alat beserta status modelnya. Seret gambar ke sana untuk memilih alat, atau seret rekaman untuk langsung ke Transkrip.
 - **Tab** di bilah judul, seperti File Explorer. Alat yang sama bisa dibuka lebih dari sekali (Ctrl+T, Ctrl+W, Ctrl+Tab).
 - **Pengaturan** untuk mengganti lokasi model dan menghapus model yang tidak dipakai.
-- Semua diproses di komputer sendiri; berkas tidak diunggah. Internet hanya dipakai untuk mengunduh model, serta untuk Unduh Media.
+- **Pembaruan otomatis**: ada pemberitahuan saat versi baru terbit, dan baru diunduh setelah Anda menekan Perbarui.
+- Semua diproses di komputer sendiri; berkas tidak diunggah. Internet hanya dipakai untuk mengunduh model, mengecek pembaruan, serta untuk Unduh Media.
 
 ### Upscaler gambar
 
@@ -94,11 +95,25 @@ GitHub Actions menjalankan build frontend dan test Rust (tanpa `test_input`) di 
 Untuk membuat installer, samakan `version` di `src-tauri/tauri.conf.json` dengan nama tag, lalu push tag-nya:
 
 ```powershell
-git tag v0.2.0
-git push origin v0.2.0
+git tag v0.3.0
+git push origin v0.3.0
 ```
 
 Hasilnya berupa draf di halaman Releases, yang diterbitkan manual setelah dicoba.
+
+### Kunci pembaruan
+
+Installer rilis ditandatangani supaya aplikasi hanya memasang pembaruan yang asli. Buat kuncinya sekali saja:
+
+```powershell
+npm run tauri signer generate -- -w "$HOME\.tauri\toolbelt.key"
+```
+
+- Isi file `toolbelt.key.pub` ditaruh di `plugins.updater.pubkey` pada `src-tauri/tauri.conf.json`.
+- Isi file `toolbelt.key` dan kata sandinya disimpan sebagai secret `TAURI_SIGNING_PRIVATE_KEY` dan `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` di GitHub.
+- Simpan cadangannya. Kalau kunci hilang, aplikasi yang sudah terpasang tidak bisa diperbarui lagi.
+
+Pembaruan baru terdeteksi setelah draf rilisnya diterbitkan.
 
 ## Struktur
 

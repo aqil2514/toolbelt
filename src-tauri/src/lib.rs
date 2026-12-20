@@ -5,6 +5,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             tools::input::clear(app.handle());
             tools::output::clear(app.handle());
@@ -18,6 +19,7 @@ pub fn run() {
         .manage(tools::media::Media::default())
         .manage(tools::queue::Queues::default())
         .invoke_handler(tauri::generate_handler![
+            tools::busy::app_busy,
             tools::input::allow_preview,
             tools::input::allow_media,
             tools::input::save_pasted,
