@@ -4,6 +4,7 @@ import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
 import { FileUpIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DOWNLOADER_SIZE, useDownloader } from "@/components/use-downloader";
 import type { ModelId } from "@/components/use-model";
 import {
   AUDIO_EXTENSIONS,
@@ -28,6 +29,8 @@ const DOWNLOAD: Record<ModelId, number> = {
 type Installed = { id: ModelId; size: number | null }[];
 
 const GROUPS = [
+  // Pintu masuk dari internet; hasilnya bisa diteruskan ke alat lain.
+  { title: "Tautan", accepts: "link", formats: "http  https" },
   { title: "Gambar", accepts: "image", formats: "jpg  png  webp" },
   { title: "Suara", accepts: "audio", formats: "mp3  m4a  wav  mp4 …" },
 ];
@@ -49,6 +52,7 @@ export default function Home() {
   const [image, setImage] = useState("");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const downloader = useDownloader();
 
   useEffect(() => {
     // Model bisa bertambah dari tab lain.
@@ -185,7 +189,15 @@ export default function Home() {
           </thead>
           <tbody>
             {TOOLS.filter((t) => t.accepts === group.accepts).map((tool) => {
-              const status = installed && statusOf(tool.models, installed);
+              const status =
+                tool.accepts === "link"
+                  ? downloader.checked && {
+                      ready: downloader.ready,
+                      text: downloader.ready
+                        ? "Siap"
+                        : `Unduh ${megabytes(DOWNLOADER_SIZE.ytDlp + DOWNLOADER_SIZE.ffmpeg)}`,
+                    }
+                  : installed && statusOf(tool.models, installed);
               return (
                 <tr
                   key={tool.path}
@@ -201,6 +213,14 @@ export default function Home() {
                       <tool.icon className="size-5 shrink-0" />
                       {tool.label}
                     </button>
+                    {tool.composable && (
+                      <span
+                        title="Bisa dipakai sebagai langkah lanjutan di Unduh Media"
+                        className="mt-1 ml-8 inline-block rounded-full bg-soft px-2 py-0.5 text-[11px] font-medium text-primary"
+                      >
+                        bisa dirangkai
+                      </span>
+                    )}
                   </td>
                   <td className="py-4 pr-3 text-muted-foreground">
                     {tool.description}

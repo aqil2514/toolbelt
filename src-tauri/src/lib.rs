@@ -9,11 +9,13 @@ pub fn run() {
             tools::input::clear(app.handle());
             tools::output::clear(app.handle());
             tools::transcribe::clear(app.handle());
+            tools::media::clear(app.handle());
             Ok(())
         })
         .manage(tools::upscaler::Running::default())
         .manage(tools::transcribe::Transcriber::default())
         .manage(tools::models::Downloads::default())
+        .manage(tools::media::Media::default())
         .manage(tools::queue::Queues::default())
         .invoke_handler(tauri::generate_handler![
             tools::input::allow_preview,
@@ -43,7 +45,13 @@ pub fn run() {
             tools::queue::queue_clear,
             tools::queue::queue_start,
             tools::queue::queue_cancel,
-            tools::queue::queue_stop
+            tools::queue::queue_stop,
+            tools::media::media_status,
+            tools::media::media_install,
+            tools::media::media_cancel_install,
+            tools::media::media_info,
+            tools::media::media_run,
+            tools::media::media_cancel
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,0 +1,20 @@
+FFmpeg
+https://ffmpeg.org/
+
+Toolbelt tidak menyertakan FFmpeg di installernya. Saat pengguna memasangnya,
+Toolbelt mengunduh build LGPL "shared" untuk Windows 64-bit dari
+https://github.com/BtbN/FFmpeg-Builds (rilis "latest"), memeriksa SHA-256-nya
+dengan checksums.sha256 dari rilis yang sama, lalu menyimpan isi folder bin/
+(ffmpeg.exe, ffprobe.exe, dan DLL-nya; tanpa ffplay.exe). FFmpeg dijalankan
+sebagai program terpisah dan tidak di-link ke Toolbelt.
+
+FFmpeg dilisensikan di bawah GNU Lesser General Public License (LGPL)
+versi 2.1 atau lebih baru; build ini dikonfigurasi dengan --enable-version3,
+sehingga berlaku LGPL versi 3. Teks lengkapnya ada di LICENSE.txt di dalam
+arsip build tersebut dan di https://www.gnu.org/licenses/lgpl-3.0.html.
+
+Kode sumber FFmpeg: https://git.ffmpeg.org/ffmpeg.git
+Skrip build dan daftar pustaka yang disertakan:
+https://github.com/BtbN/FFmpeg-Builds
+
+FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.

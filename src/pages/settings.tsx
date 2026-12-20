@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { confirm, open } from "@tauri-apps/plugin-dialog";
 import { FolderOpenIcon, Trash2Icon } from "lucide-react";
+import { DownloaderSettings } from "@/components/downloader-setup";
 import { Button } from "@/components/ui/button";
+import { useDownloader } from "@/components/use-downloader";
 import { refreshModels, type ModelId } from "@/components/use-model";
 import { megabytes } from "@/lib/files";
 import { useTab } from "@/tabs/context";
@@ -25,6 +27,7 @@ export default function Settings() {
   const [info, setInfo] = useState<Info | null>(null);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const downloader = useDownloader();
 
   const load = () => invoke<Info>("models_info").then(setInfo);
 
@@ -143,6 +146,17 @@ export default function Settings() {
           </pre>
         )}
       </div>
+
+      <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
+        <header>
+          <h2 className="text-sm font-medium">Pengunduh (Unduh Media)</h2>
+          <p className="text-xs text-muted-foreground">
+            yt-dlp dan ffmpeg diunduh dari rilis resminya di GitHub dan dicek
+            checksum-nya. Disimpan di folder data aplikasi, terpisah dari model.
+          </p>
+        </header>
+        <DownloaderSettings tools={downloader} />
+      </section>
     </div>
   );
 }

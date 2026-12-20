@@ -6,7 +6,7 @@
 //! Antrean disimpan sebagai JSON di folder data aplikasi, jadi bisa
 //! dilanjutkan setelah aplikasi dibuka lagi.
 
-mod store;
+pub(crate) mod store;
 
 use std::{
     collections::HashMap,
@@ -139,7 +139,7 @@ fn broadcast(entry: &mut Entry) {
         .retain(|watcher| watcher.send(event.clone()).is_ok());
 }
 
-fn slot(app: &AppHandle, tool: Tool) -> process::Slot {
+pub(crate) fn slot(app: &AppHandle, tool: Tool) -> process::Slot {
     match tool {
         Tool::Upscaler => app.state::<upscaler::Running>().0.clone(),
         Tool::Transkrip => app.state::<transcribe::Transcriber>().process.clone(),
@@ -149,7 +149,7 @@ fn slot(app: &AppHandle, tool: Tool) -> process::Slot {
 }
 
 /// Memeriksa pengaturan sebelum antrean dimulai.
-fn check_settings(tool: Tool, settings: &Value) -> Result<(), String> {
+pub(crate) fn check_settings(tool: Tool, settings: &Value) -> Result<(), String> {
     let invalid = |e: serde_json::Error| format!("Pengaturan tidak sah: {e}");
     match tool {
         Tool::Upscaler => {
@@ -534,7 +534,7 @@ fn remove_files(paths: &[PathBuf]) {
 }
 
 /// Pesan error program bisa panjang; yang ditampilkan baris terakhir yang berisi.
-fn short_message(message: &str) -> String {
+pub(crate) fn short_message(message: &str) -> String {
     let line = message
         .lines()
         .rev()
@@ -545,8 +545,9 @@ fn short_message(message: &str) -> String {
 }
 
 /// Mengerjakan satu berkas. Path hasil yang ditulis dikembalikan, yang utama lebih dulu.
+/// Dipakai juga oleh Unduh Media untuk langkah lanjutan.
 #[allow(clippy::too_many_arguments)]
-fn process_item(
+pub(crate) fn process_item(
     app: &AppHandle,
     tool: Tool,
     item: &store::Item,
