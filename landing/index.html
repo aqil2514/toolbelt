@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toolbelt: alat harian di satu jendela</title>
+  <meta name="description" content="Aplikasi desktop Windows untuk memperbesar gambar, menghapus latar, menyusun pas foto, dan mengubah rekaman jadi teks. Semua diproses di komputer sendiri.">
+  <meta property="og:title" content="Toolbelt: alat harian di satu jendela">
+  <meta property="og:description" content="Upscaler, Hapus Latar, Pas Foto, dan Transkrip dalam satu aplikasi desktop. Tanpa unggah ke internet.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Saat rilis baru: ganti v0.1.0, Toolbelt_0.1.0_x64-setup.exe, dan ukuran 10,6 MB di file ini. -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#"><img src="assets/icon.svg" alt="">Toolbelt</a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#alat">Alat</a><a href="#cara-pakai">Cara pakai</a><a href="#privasi">Privasi</a><a href="#unduh">Unduh</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://github.com/aqil2514/toolbelt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#unduh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Unduh</a>
+      </div>
+      <details class="nav-menu">
+        <summary aria-label="Buka menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></summary>
+        <div class="panel">
+          <a href="#alat">Alat</a><a href="#cara-pakai">Cara pakai</a><a href="#privasi">Privasi</a><a href="#unduh">Unduh</a><a href="https://github.com/aqil2514/toolbelt">GitHub</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="badge"><b>Baru</b>Rilis v0.1.0 untuk Windows 64-bit</span>
+      <h1>Alat harian di satu jendela, jalan di komputer sendiri.</h1>
+      <p class="lead">Perbesar gambar, hapus latar, susun pas foto, dan ubah rekaman jadi teks. Tanpa unggah ke internet.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/aqil2514/toolbelt/releases/download/v0.1.0/Toolbelt_0.1.0_x64-setup.exe"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Unduh untuk Windows</a>
+        <a class="btn btn-outline" href="https://github.com/aqil2514/toolbelt"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>Lihat kode di GitHub</a>
+      </div>
+      <p class="fine num">Installer 10,6 MB · model diunduh saat pertama dipakai</p>
+      <div class="hero-stage">
+      <div class="window" role="img" aria-label="Tampilan Beranda Toolbelt: kotak seret berkas dan daftar alat">
+        <div class="titlebar">
+          <div class="tabs">
+            <div class="tab active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>Beranda</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></div>
+            <div class="tab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5" /><path d="M17 21h2a2 2 0 0 0 2-2" /><path d="M21 12v3" /><path d="m21 3-5 5" /><path d="M3 7V5a2 2 0 0 1 2-2" /><path d="m5 21 4.144-4.144a1.21 1.21 0 0 1 1.712 0L13 19" /><path d="M9 3h3" /><rect x="3" y="11" width="10" height="10" rx="1" /></svg><span>Upscaler</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></div>
+            <div class="tab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg><span>Transkrip</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></div>
+          </div>
+          <div class="tab-add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></div>
+          <div class="controls"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /></svg></span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg></span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></span></div>
+        </div>
+        <div class="screen">
+          <h3>Toolbelt</h3>
+          <div class="dropzone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg><span class="text"><b>Seret berkas ke sini</b>, lalu pilih mau diapakan.</span><span class="pick">Pilih berkas</span></div>
+          <table class="app-table"><thead><tr><th>Gambar</th><th>Kegunaan</th><th class="formats">Menerima</th><th>Model</th></tr></thead><tbody><tr><td class="tool"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5" /><path d="M17 21h2a2 2 0 0 0 2-2" /><path d="M21 12v3" /><path d="m21 3-5 5" /><path d="M3 7V5a2 2 0 0 1 2-2" /><path d="m5 21 4.144-4.144a1.21 1.21 0 0 1 1.712 0L13 19" /><path d="M9 3h3" /><rect x="3" y="11" width="10" height="10" rx="1" /></svg>Upscaler</div></td><td>Perbesar gambar sampai 4x</td><td class="formats mono">jpg  png  webp</td><td class="model num"><span class="status"><span class="dot"></span>Siap</span></td></tr><tr><td class="tool"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /><path d="m5.082 11.09 8.828 8.828" /></svg>Hapus Latar</div></td><td>Buang atau ganti warna latar</td><td class="formats mono">jpg  png  webp</td><td class="model num"><span class="status"><span class="dot empty"></span>1 dari 3 siap</span></td></tr><tr><td class="tool"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></svg>Pas Foto</div></td><td>Susun 2×3, 3×4, 4×6 di 4R atau A4</td><td class="formats mono">jpg  png  webp</td><td class="model num"><span class="status"><span class="dot"></span>Siap</span></td></tr></tbody></table>
+          <table class="app-table"><thead><tr><th>Suara</th><th>Kegunaan</th><th class="formats">Menerima</th><th>Model</th></tr></thead><tbody><tr><td class="tool"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg>Transkrip</div></td><td>Rekaman menjadi teks atau subtitle</td><td class="formats mono">mp3  m4a  wav  mp4 …</td><td class="model num"><span class="status"><span class="dot empty"></span>Unduh 487,6 MB</span></td></tr></tbody></table>
+          <div class="screen-foot num"><span>Semua diproses di komputer ini.</span><span>Model tersimpan: 251,6 MB</span></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="alat" class="section wrap">
+      <div class="eyebrow">EMPAT ALAT</div>
+      <div class="split-head">
+        <h2>Yang sering dicari, sudah ada di sini.</h2>
+        <p>Tiap alat buka di tab sendiri, seperti File Explorer. Kerjakan beberapa berkas sekaligus tanpa jendela berserakan.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <div class="ill">
+          <div class="compare" data-compare>
+            <img src="assets/contoh-tajam.webp" alt="Contoh gambar setelah diperbesar">
+            <img class="before" src="assets/contoh-buram.webp" alt="Contoh gambar asli yang buram">
+            <div class="divider"></div><div class="handle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5" /><path d="m15 7 5 5-5 5" /></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan sebelum dan sesudah">
+          </div>
+          </div>
+          <div class="body"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5" /><path d="M17 21h2a2 2 0 0 0 2-2" /><path d="M21 12v3" /><path d="m21 3-5 5" /><path d="M3 7V5a2 2 0 0 1 2-2" /><path d="m5 21 4.144-4.144a1.21 1.21 0 0 1 1.712 0L13 19" /><path d="M9 3h3" /><rect x="3" y="11" width="10" height="10" rx="1" /></svg>Upscaler</h3><p>Perbesar gambar tanpa pecah. Pilih model Foto, Ilustrasi, atau Anime cepat, skala 2x sampai 4x.</p></div>
+        </article>
+        <article class="tool-card">
+          <div class="ill">
+          <div class="swap">
+            <img src="assets/potret-ruangan.webp" alt="Contoh foto asli dengan latar">
+            <img src="assets/potret-merah.webp" alt="Latar diganti merah">
+            <img src="assets/potret-biru.webp" alt="Latar diganti biru">
+            <img src="assets/potret-transparan.webp" alt="Latar dibuat transparan">
+          </div>
+          </div>
+          <div class="body"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /><path d="m5.082 11.09 8.828 8.828" /></svg>Hapus Latar</h3><p>Buang latar foto atau ganti dengan merah, biru, putih, transparan, atau warna sendiri. Ada mode foto orang, objek umum, anime, dan latar polos.</p></div>
+        </article>
+        <article class="tool-card">
+          <div class="ill">
+          <div class="sheet-wrap"><div class="sheet" role="img" aria-label="Contoh lembar pas foto"><img class="p34" src="assets/potret-merah.webp" alt=""><img class="p34" src="assets/potret-merah.webp" alt=""><img class="p34" src="assets/potret-merah.webp" alt=""><img class="p34" src="assets/potret-merah.webp" alt=""><img class="p34" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""><img class="p23" src="assets/potret-merah.webp" alt=""></div></div>
+          </div>
+          <div class="body"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0" /><path d="M16 10h2" /><path d="M16 14h2" /><circle cx="9" cy="12" r="3" /><rect x="2" y="5" width="20" height="14" rx="2" /></svg>Pas Foto</h3><p>Potong foto, ganti warna latar, lalu susun ukuran 2×3, 3×4, dan 4×6 cm di kertas 4R atau A4, siap cetak 300 DPI.</p></div>
+        </article>
+        <article class="tool-card">
+          <div class="ill">
+          <div class="transcript"><div class="wave" aria-hidden="true"><i style="height:12%"></i><i style="height:73%"></i><i style="height:57%"></i><i style="height:44%"></i><i style="height:75%"></i><i style="height:58%"></i><i style="height:42%"></i><i style="height:69%"></i><i style="height:43%"></i><i style="height:58%"></i><i style="height:83%"></i><i style="height:30%"></i><i style="height:60%"></i><i style="height:54%"></i><i style="height:42%"></i><i style="height:78%"></i><i style="height:73%"></i><i style="height:25%"></i><i style="height:61%"></i><i style="height:40%"></i><i style="height:56%"></i><i style="height:90%"></i><i style="height:47%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:37%"></i><i style="height:77%"></i><i style="height:85%"></i><i style="height:16%"></i><i style="height:51%"></i><i style="height:34%"></i><i style="height:50%"></i><i style="height:94%"></i><i style="height:63%"></i><i style="height:31%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:73%"></i><i style="height:94%"></i><i style="height:33%"></i><i style="height:39%"></i><i style="height:27%"></i><i style="height:43%"></i><i style="height:94%"></i><i style="height:77%"></i><i style="height:16%"></i></div><div class="srt mono"><div><span class="idx">1</span><br><span class="tc">00:00:01,200 --&gt; …</span><br>Halo semuanya, selamat datang kembali.</div><div><span class="idx">2</span><br><span class="tc">00:00:04,050 --&gt; …</span><br>Hari ini kita bahas cara mencatat</div><div><span class="idx">3</span><br><span class="tc">00:00:06,800 --&gt; …</span><br>keuangan warung dengan sederhana.</div></div></div>
+          </div>
+          <div class="body"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></svg>Transkrip</h3><p>Ubah rekaman audio atau video jadi teks. Bahasa Indonesia, Inggris, atau otomatis. Simpan sebagai .txt atau .srt.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cara-pakai" class="section wrap">
+      <h2>Seret, pilih, simpan.</h2>
+      <div class="steps"><div class="step"><div class="step-head"><span class="mono">01</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M12 12v6" /><path d="m15 15-3-3-3 3" /></svg>Seret berkas</div><p>Gambar atau rekaman ke jendela Beranda.</p></div><div class="step"><div class="step-head"><span class="mono">02</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6" /><path d="m5.1 8-2.9-.8" /><path d="m6 12-1.9 2" /><path d="M7.2 2.2 8 5.1" /><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></svg>Pilih alat</div><p>Rekaman langsung ke Transkrip, gambar tinggal pilih.</p></div><div class="step"><div class="step-head"><span class="mono">03</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>Simpan hasil</div><p>PNG, JPG, WebP, atau .txt dan .srt.</p></div></div>
+    </section>
+
+    <section id="privasi" class="section wrap privacy">
+      <div class="copy">
+        <div class="icon-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></div>
+        <h2>Semua diproses di komputer ini.</h2>
+        <p>Foto keluarga, pas foto, atau rekaman rapat tidak pernah meninggalkan laptopmu. Internet hanya dipakai sekali, untuk mengunduh model yang dibutuhkan.</p>
+        <div class="offline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /><path d="M5 12.859a10 10 0 0 1 5.17-2.69" /><path d="M19 12.859a10 10 0 0 0-2.007-1.523" /><path d="M2 8.82a15 15 0 0 1 4.177-2.643" /><path d="M22 8.82a15 15 0 0 0-11.288-3.764" /><path d="m2 2 20 20" /></svg>Bisa dipakai offline setelah model terunduh</div>
+      </div>
+      <div class="models">
+        <table>
+          <thead><tr><th>Model</th><th>Ukuran unduhan</th></tr></thead>
+          <tbody><tr><td>Upscale</td><td class="num">±45 MB</td></tr><tr><td>Foto orang</td><td class="num">±26 MB</td></tr><tr><td>Objek umum</td><td class="num">±180 MB</td></tr><tr><td>Anime</td><td class="num">±180 MB</td></tr><tr><td>Transkrip</td><td class="num">±490 MB</td></tr></tbody>
+        </table>
+        <p>Hanya diunduh saat alatnya pertama dipakai. Lokasi penyimpanan bisa diganti di Pengaturan.</p>
+      </div>
+    </section>
+
+    <section id="unduh" class="wrap">
+      <div class="download">
+        <div>
+          <h2>Coba Toolbelt sekarang.</h2>
+          <p class="sub">Gratis diunduh dari halaman Releases di GitHub.</p>
+          <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Windows 64-bit</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Upscaler butuh GPU yang mendukung Vulkan</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Transkrip jalan di CPU</li></ul>
+        </div>
+        <div class="get">
+          <a class="btn btn-primary btn-lg" href="https://github.com/aqil2514/toolbelt/releases/download/v0.1.0/Toolbelt_0.1.0_x64-setup.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Unduh v0.1.0 untuk Windows</a>
+          <p class="file mono num">Toolbelt_0.1.0_x64-setup.exe · 10,6 MB</p>
+          <a class="all" href="https://github.com/aqil2514/toolbelt/releases">Semua rilis</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p class="credits">Dibangun di atas karya terbuka: <a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a> · <a href="https://github.com/ZHKKKe/MODNet">MODNet</a> · <a href="https://github.com/xuebinqin/DIS">ISNet</a> · <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a>. Lisensinya ikut di dalam aplikasi.</p>
+    <div class="footer-bar">
+      <a class="brand" href="#"><img src="assets/icon.svg" alt="">Toolbelt</a>
+      <span>Dibuat oleh Aqil · Tauri, React, Rust</span>
+    </div>
+  </footer>
+
+  <script>
+    // Penggeser sebelum/sesudah pada kartu Upscaler.
+    document.querySelectorAll("[data-compare]").forEach(function (el) {
+      var input = el.querySelector("input");
+      input.addEventListener("input", function () {
+        el.style.setProperty("--pos", input.value + "%");
+      });
+    });
+  </script>
+</body>
+</html>
