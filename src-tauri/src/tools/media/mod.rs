@@ -7,7 +7,7 @@
 mod info;
 mod install;
 mod pipeline;
-mod proses;
+mod runner;
 mod ytdlp;
 
 use std::{
@@ -89,10 +89,10 @@ pub async fn media_status(app: AppHandle) -> Result<ToolsStatus, String> {
         });
     };
     let version = tauri::async_runtime::spawn_blocking(move || {
-        let mut command = proses::command(&exe);
+        let mut command = runner::command(&exe);
         command.arg("--version");
         let mut version = String::new();
-        proses::run(command, &Default::default(), |line| {
+        runner::run(command, &Default::default(), |line| {
             if version.is_empty() {
                 version = line.trim().to_string();
             }
@@ -154,11 +154,11 @@ pub async fn media_info(
     let exe = yt_dlp_exe(&app)?;
     let args = ytdlp::info_args(&url, browser)?;
     tauri::async_runtime::spawn_blocking(move || {
-        let mut command = proses::command(&exe);
+        let mut command = runner::command(&exe);
         command.args(args);
         let mut json = String::new();
         // Slot sendiri: pemeriksaan link boleh berjalan bersamaan dengan unduhan.
-        proses::run(command, &Default::default(), |line| json.push_str(line))
+        runner::run(command, &Default::default(), |line| json.push_str(line))
             .map_err(|log| ytdlp::error_message(&log))?;
         let value: serde_json::Value = serde_json::from_str(&json)
             .map_err(|_| "Jawaban yt-dlp tidak bisa dibaca.".to_string())?;

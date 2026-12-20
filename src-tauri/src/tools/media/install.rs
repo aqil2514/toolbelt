@@ -18,7 +18,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use tauri::ipc::Channel;
 
-use super::proses::CANCELLED;
+use super::runner::CANCELLED;
 
 const YT_DLP: &str = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/";
 const FFMPEG: &str = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/";

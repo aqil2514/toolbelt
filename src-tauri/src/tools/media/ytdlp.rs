@@ -321,7 +321,7 @@ mod tests {
     #[test]
     #[ignore]
     fn runs_real_yt_dlp() {
-        use crate::tools::media::proses;
+        use crate::tools::media::runner;
         let exe = std::env::var("YT_DLP_EXE").expect("YT_DLP_EXE belum diisi");
         let ffmpeg = std::env::var("FFMPEG_DIR").expect("FFMPEG_DIR belum diisi");
         let url = std::env::var("MEDIA_URL").expect("MEDIA_URL belum diisi");
@@ -330,10 +330,10 @@ mod tests {
             let _ = std::fs::remove_dir_all(&folder);
             let args =
                 download_args(&url, &download(mode), &ffmpeg, &folder.to_string_lossy()).unwrap();
-            let mut command = proses::command(std::path::Path::new(&exe));
+            let mut command = runner::command(std::path::Path::new(&exe));
             command.args(args);
             let mut progress = Vec::new();
-            proses::run(command, &Default::default(), |line| {
+            runner::run(command, &Default::default(), |line| {
                 progress.extend(parse_progress(line))
             })
             .unwrap();

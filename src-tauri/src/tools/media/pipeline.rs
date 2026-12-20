@@ -21,7 +21,7 @@ use tauri::{
 
 use super::{
     Media,
-    proses::{self, CANCELLED},
+    runner::{self, CANCELLED},
     ytdlp::{self, Download},
 };
 use crate::tools::queue::{self, Tool, store};
@@ -338,10 +338,10 @@ fn download(context: &Context, link: &Link) -> Result<Vec<PathBuf>, String> {
         &folder.display().to_string(),
     )?;
 
-    let mut command = proses::command(&super::yt_dlp_exe(context.app)?);
+    let mut command = runner::command(&super::yt_dlp_exe(context.app)?);
     command.args(args);
     let id = link.id.clone();
-    proses::run(command, &context.media.slot, |line| {
+    runner::run(command, &context.media.slot, |line| {
         if let Some(percent) = ytdlp::parse_progress(line) {
             let _ = context.events.send(Event::Progress {
                 link: id.clone(),
@@ -367,13 +367,13 @@ fn download(context: &Context, link: &Link) -> Result<Vec<PathBuf>, String> {
 /// Mengubah rekaman menjadi WAV 16 kHz mono untuk whisper.
 fn to_wav(context: &Context, input: &Path) -> Result<PathBuf, String> {
     let wav = context.work.join(format!("audio-{}.wav", unique_name()));
-    let mut command = proses::command(&super::ffmpeg_folder(context.app)?.join("ffmpeg.exe"));
+    let mut command = runner::command(&super::ffmpeg_folder(context.app)?.join("ffmpeg.exe"));
     command
         .args(["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i"])
         .arg(input)
         .args(["-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le"])
         .arg(&wav);
-    proses::run(command, &context.media.slot, |_| {}).map_err(|log| {
+    runner::run(command, &context.media.slot, |_| {}).map_err(|log| {
         if log == CANCELLED {
             log
         } else {
