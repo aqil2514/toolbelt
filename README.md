@@ -4,13 +4,22 @@ Aplikasi desktop berisi kumpulan alat bantu, dibuat dengan Tauri, React, dan Typ
 
 ## Fitur
 
+- **Beranda** menampilkan daftar alat beserta status modelnya. Seret gambar ke sana untuk memilih alat, atau seret rekaman untuk langsung ke Transkrip.
+- **Tab** di bilah judul, seperti File Explorer. Alat yang sama bisa dibuka lebih dari sekali (Ctrl+T, Ctrl+W, Ctrl+Tab).
+- **Pengaturan** untuk mengganti lokasi model dan menghapus model yang tidak dipakai.
+- Semua diproses di komputer sendiri; berkas tidak diunggah. Internet hanya dipakai untuk mengunduh model, serta untuk Unduh Media.
+
 ### Upscaler gambar
 
-Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN). Hapus latar (ganti warna atau transparan) untuk foto orang memakai [MODNet](https://github.com/ZHKKKe/MODNet), objek umum memakai [ISNet](https://github.com/xuebinqin/DIS), karakter anime memakai ISNet-anime, atau latar polos berdasarkan warna.
+Memperbesar gambar memakai [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN).
 
-- Pilihan model untuk foto, ilustrasi, dan anime
-- Progress bar dan tombol batal
-- Format masukan: JPG, PNG, WebP
+- Model untuk foto dan ilustrasi (4x), serta anime cepat (2x, 3x, 4x)
+- Perbandingan sebelum dan sesudah, progress bar, dan tombol batal
+- Masukan JPG, PNG, atau WebP: pilih berkas, seret, atau tempel dengan Ctrl+V
+
+### Hapus Latar
+
+Menghapus latar atau menggantinya dengan warna lain. Foto orang memakai [MODNet](https://github.com/ZHKKKe/MODNet), objek umum memakai [ISNet](https://github.com/xuebinqin/DIS), karakter anime memakai ISNet-anime, dan latar polos dihitung dari warnanya tanpa model.
 
 ### Pas Foto
 
@@ -42,14 +51,12 @@ Antreannya dipegang di sisi Rust (`src-tauri/src/tools/queue/`), jadi tetap berj
 - [Node.js](https://nodejs.org/) 20.19+ atau 22.12+
 - [Rust](https://rustup.rs/) 1.85+
 - [Prasyarat Tauri](https://tauri.app/start/prerequisites/) sesuai sistem operasi
-- GPU yang mendukung Vulkan
+- GPU yang mendukung Vulkan (untuk Upscaler)
 - Windows 64-bit dan PowerShell 7 (`pwsh`)
 
 Program Real-ESRGAN dan whisper.cpp **tidak disimpan** di repo ini. Unduh sekali dengan `npm run setup`; installer yang dihasilkan sudah menyertakannya.
 
-Lokasi penyimpanannya bisa diganti di halaman Pengaturan.
-
-**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Lisensinya, juga untuk yt-dlp dan FFmpeg, ada di `src-tauri/licenses/`.
+**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Bawaannya disimpan di `%LOCALAPPDATA%\com.sadik.toolbelt\models`, dan lokasinya bisa diganti di halaman Pengaturan. Lisensinya, juga untuk yt-dlp dan FFmpeg, ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 
@@ -87,8 +94,8 @@ GitHub Actions menjalankan build frontend dan test Rust (tanpa `test_input`) di 
 Untuk membuat installer, samakan `version` di `src-tauri/tauri.conf.json` dengan nama tag, lalu push tag-nya:
 
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 Hasilnya berupa draf di halaman Releases, yang diterbitkan manual setelah dicoba.
@@ -99,10 +106,16 @@ Hasilnya berupa draf di halaman Releases, yang diterbitkan manual setelah dicoba
 src/
   components/        komponen yang dipakai lintas alat
   components/ui/     komponen shadcn/ui
+  pages/             Beranda dan Pengaturan
+  tabs/              tab dan tombol jendela di bilah judul
   tools/             satu folder per alat (tampilan dan logika)
+  lib/               fungsi bantu
 src-tauri/
   src/tools/         command Rust per alat
   tests/             gambar untuk testing
+landing/             halaman promosi statis
+scripts/             pengunduh Real-ESRGAN dan whisper.cpp
+.github/workflows/   CI dan rilis
 ```
 
 ## Teknologi
