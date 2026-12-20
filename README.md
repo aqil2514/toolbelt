@@ -20,6 +20,17 @@ Memotong foto, mengganti warna latar, lalu menyusun ukuran 2×3, 3×4, 4×6 cm, 
 
 Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Modelnya berukuran ±490 MB.
 
+### Unduh Media
+
+Mengambil gambar, video, atau suara dari link (Pinterest, TikTok, Instagram, dan situs lain yang didukung [yt-dlp](https://github.com/yt-dlp/yt-dlp)), lalu bila dipilih langsung meneruskannya ke alat lain dalam satu proses: unduh, langkah yang dicentang berurutan, lalu hasil akhir disimpan ke folder tujuan.
+
+- Tempel satu atau beberapa link; tiap link diperiksa dulu (judul, jenis, kualitas).
+- Langkah yang ditawarkan mengikuti jenis berkasnya: gambar ke Upscaler dan Hapus Latar, video atau suara ke Transkrip. Daftarnya diambil dari penanda `composable` di `src/tools/list.ts`; Pas Foto tidak bisa dirangkai karena perlu dipotong manual.
+- Tab per langkah menampilkan pratinjau hasil tiap tahap (geser-banding untuk gambar, isi transkrip untuk rekaman).
+- Pilihan video atau suara saja, kualitas maksimal, dan cookie dari browser (hanya bila dipilih).
+
+yt-dlp (±24 MB) dan ffmpeg build LGPL (±81 MB) **tidak ikut installer**. Keduanya diunduh saat pertama dipakai dari rilis resminya di GitHub, dicek SHA-256-nya, lalu disimpan di `%APPDATA%\com.sadik.toolbelt\pengunduh`. Situs sering berubah, jadi ada tombol **Perbarui yt-dlp** di Pengaturan. Pakai untuk konten sendiri atau yang memang boleh diunduh; konten yang dilindungi DRM tidak didukung.
+
 ### Banyak berkas
 
 Upscaler, Hapus Latar, dan Transkrip punya pilihan **Banyak berkas**: seret beberapa berkas atau satu folder, pilih pengaturan sekali, lalu semua dikerjakan satu per satu. Hasilnya langsung ditulis ke folder tujuan dengan nama asli ditambah akhiran (misalnya `foto_4x.png`); berkas yang gagal tidak menghentikan antrean.
@@ -38,7 +49,7 @@ Program Real-ESRGAN dan whisper.cpp **tidak disimpan** di repo ini. Unduh sekali
 
 Lokasi penyimpanannya bisa diganti di halaman Pengaturan.
 
-**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Lisensinya ada di `src-tauri/licenses/`.
+**Model tidak ikut di installer.** Aplikasi mengunduhnya saat pertama dibutuhkan ke `%LOCALAPPDATA%\com.sadik.toolbelt\models`: upscale ±45 MB, foto orang ±26 MB, objek umum ±180 MB, anime ±180 MB, transkrip ±490 MB. Lisensinya, juga untuk yt-dlp dan FFmpeg, ada di `src-tauri/licenses/`.
 
 ## Menjalankan
 

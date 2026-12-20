@@ -7,6 +7,7 @@ import { TabBar } from "./tabs/tab-bar";
 import PasFoto from "./tools/PasFoto";
 import RemoveBackground from "./tools/RemoveBackground";
 import Transcribe from "./tools/Transcribe";
+import UnduhMedia from "./tools/UnduhMedia";
 import Upscaler from "./tools/Upscaler";
 import { cn } from "./lib/utils";
 import "./App.css";
@@ -17,6 +18,7 @@ const PAGES: Record<string, ComponentType> = {
   "/remove-background": RemoveBackground,
   "/transcribe": Transcribe,
   "/pas-foto": PasFoto,
+  "/unduh-media": UnduhMedia,
   "/settings": Settings,
 };
 
