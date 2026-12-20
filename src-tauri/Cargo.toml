@@ -1,6 +1,6 @@
 [package]
 name = "toolbelt"
-version = "0.3.0"
+version = "0.3.1"
 description = "Kumpulan alat bantu desktop"
 authors = ["Muhamad Aqil Maulana"]
 edition = "2024"

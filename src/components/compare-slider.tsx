@@ -1,18 +1,40 @@
 import { useState } from "react";
+import { useImageSize } from "@/components/use-image-size";
+import { cn } from "@/lib/utils";
 
 type Props = {
   before: string;
   after: string;
   /** Keterangan di sisi hasil, mis. "Hasil 4x". */
   afterLabel?: string;
+  /**
+   * Muat di sisa ruang induknya (induk harus flex kolom yang tingginya
+   * terbatas). Tanpa ini, tingginya dibatasi oleh tinggi jendela.
+   */
+  fill?: boolean;
 };
 
 /** Menumpuk dua gambar; kiri garis = sebelum, kanan garis = sesudah. */
-export function CompareSlider({ before, after, afterLabel = "Hasil" }: Props) {
+export function CompareSlider({
+  before,
+  after,
+  afterLabel = "Hasil",
+  fill,
+}: Props) {
   const [position, setPosition] = useState(50);
+  const size = useImageSize(after);
 
-  return (
-    <div className="relative mx-auto w-fit max-w-full overflow-hidden rounded-lg select-none">
+  // Lebar dihitung dari rasio gambar, supaya kotaknya selalu pas dengan gambar
+  // dan kedua gambar bertumpuk persis, sebesar apa pun ruangnya.
+  const maxHeight = fill ? "100cqh" : "(100vh - 17rem)";
+  const box = size && (
+    <div
+      className="relative mx-auto shrink-0 overflow-hidden rounded-lg select-none"
+      style={{
+        aspectRatio: `${size.width} / ${size.height}`,
+        width: `min(${fill ? "100cqw" : "100%"}, ${size.width}px, calc(${maxHeight} * ${size.width / size.height}))`,
+      }}
+    >
       {/* Kotak-kotak di belakang supaya bagian transparan terlihat. */}
       <div
         className="absolute inset-y-0 right-0 bg-[repeating-conic-gradient(#d4d4d4_0_25%,#fff_0_50%)] bg-size-[16px_16px]"
@@ -22,7 +44,7 @@ export function CompareSlider({ before, after, afterLabel = "Hasil" }: Props) {
         src={after}
         alt="Sesudah"
         draggable={false}
-        className="relative block max-h-[calc(100vh-17rem)] max-w-full"
+        className="absolute inset-0 size-full"
         style={{ clipPath: `inset(0 0 0 ${position}%)` }}
       />
       <img
@@ -57,6 +79,17 @@ export function CompareSlider({ before, after, afterLabel = "Hasil" }: Props) {
           ‹›
         </span>
       </div>
+    </div>
+  );
+
+  return (
+    <div
+      className={cn(
+        "flex w-full items-center justify-center",
+        fill && "min-h-48 flex-1 [container-type:size]",
+      )}
+    >
+      {box}
     </div>
   );
 }

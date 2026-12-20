@@ -421,6 +421,7 @@ function StepPreview({ item, step, state }: { item: LinkItem; step: number; stat
             before={convertFileSrc(before)}
             after={convertFileSrc(after)}
             afterLabel={tool!.label}
+            fill
           />
         );
       return (
