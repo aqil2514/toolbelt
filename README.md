@@ -20,6 +20,12 @@ Memotong foto, mengganti warna latar, lalu menyusun ukuran 2×3, 3×4, 4×6 cm, 
 
 Mengubah rekaman audio atau video menjadi teks memakai [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (model small, berjalan di CPU). Hasilnya bisa disalin atau disimpan sebagai `.txt` dan `.srt`. Modelnya berukuran ±490 MB.
 
+### Banyak berkas
+
+Upscaler, Hapus Latar, dan Transkrip punya pilihan **Banyak berkas**: seret beberapa berkas atau satu folder, pilih pengaturan sekali, lalu semua dikerjakan satu per satu. Hasilnya langsung ditulis ke folder tujuan dengan nama asli ditambah akhiran (misalnya `foto_4x.png`); berkas yang gagal tidak menghentikan antrean.
+
+Antreannya dipegang di sisi Rust (`src-tauri/src/tools/queue/`), jadi tetap berjalan walau tab ditutup, dan disimpan di `%APPDATA%\com.sadik.toolbelt\antrean\<alat>.json`. Saat aplikasi dibuka lagi, berkas yang tadinya sedang diproses kembali menunggu dan antrean bisa dilanjutkan. Untuk Transkrip, rekaman diubah ke WAV saat ditambahkan dan disimpan di folder `antrean\audio` sampai selesai.
+
 ## Kebutuhan
 
 - [Node.js](https://nodejs.org/) 20.19+ atau 22.12+

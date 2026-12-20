@@ -6,7 +6,7 @@ mod solid;
 
 use super::{models, output};
 use image::{DynamicImage, ImageDecoder, ImageReader, RgbImage};
-use matte::Mode;
+pub(crate) use matte::Mode;
 use std::path::Path;
 use tauri::AppHandle;
 
@@ -32,8 +32,8 @@ pub async fn remove_background(
     .map_err(|e| e.to_string())?
 }
 
-/// Alur: buka -> buat matte -> composite -> simpan.
-fn run(
+/// Alur: buka -> buat matte -> composite -> simpan. Dipakai juga oleh antrean.
+pub(crate) fn run(
     models: &Path,
     input: &str,
     output: String,

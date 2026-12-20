@@ -13,11 +13,11 @@ use tauri::{
 
 use super::{models, process};
 
-mod whisper;
+pub(crate) mod whisper;
 
 #[derive(Default)]
 pub struct Transcriber {
-    process: process::Slot,
+    pub(crate) process: process::Slot,
 }
 
 #[derive(Serialize)]
