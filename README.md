@@ -105,8 +105,8 @@ GitHub Actions menjalankan build frontend dan test Rust (tanpa `test_input`) di 
 Untuk membuat installer, samakan `version` di `src-tauri/tauri.conf.json` dengan nama tag, lalu push tag-nya:
 
 ```powershell
-git tag v0.3.1
-git push origin v0.3.1
+git tag v0.3.2
+git push origin v0.3.2
 ```
 
 Hasilnya berupa draf di halaman Releases, yang diterbitkan manual setelah dicoba.
