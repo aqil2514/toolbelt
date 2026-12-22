@@ -13,8 +13,11 @@ import { confirm } from "@tauri-apps/plugin-dialog";
 
 export const HOME = "/";
 
-/** `file` = berkas yang dipilih di beranda, langsung dibuka oleh tool-nya. */
-export type Tab = { id: number; path: string; file?: string };
+/**
+ * `file` = berkas yang dipilih di beranda, langsung dibuka oleh tool-nya.
+ * `mode` = fungsi yang dipilih di sana, untuk tool yang punya beberapa.
+ */
+export type Tab = { id: number; path: string; file?: string; mode?: string };
 
 type Cancel = () => unknown;
 
@@ -28,7 +31,7 @@ type Tabs = {
   add: () => void;
   close: (id: number) => Promise<void>;
   /** Mengganti isi satu tab, dipakai beranda. */
-  navigate: (id: number, path: string, file?: string) => void;
+  navigate: (id: number, path: string, file?: string, mode?: string) => void;
   /** Pindah ke tab yang berisi `path`, atau buka tab baru. */
   focusOrOpen: (path: string) => void;
   /** Berpindah ke tab sebelah; 1 = kanan, -1 = kiri. */
@@ -69,10 +72,12 @@ export function TabsProvider({ children }: { children: ReactNode }) {
     return {
       activate: (id: number) => setState((s) => ({ ...s, activeId: id })),
       add: () => open(HOME),
-      navigate: (id: number, path: string, file?: string) =>
+      navigate: (id: number, path: string, file?: string, mode?: string) =>
         setState((s) => ({
           ...s,
-          tabs: s.tabs.map((t) => (t.id === id ? { id, path, file } : t)),
+          tabs: s.tabs.map((t) =>
+            t.id === id ? { id, path, file, mode } : t,
+          ),
         })),
       focusOrOpen: (path: string) => {
         const id = nextId.current++;
@@ -133,6 +138,7 @@ export const TabContext = createContext<{
   id: number;
   active: boolean;
   file?: string;
+  mode?: string;
 }>({ id: 0, active: true });
 
 export const useTab = () => useContext(TabContext);

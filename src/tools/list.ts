@@ -2,6 +2,7 @@ import {
   AudioLinesIcon,
   DownloadIcon,
   EraserIcon,
+  FileTextIcon,
   IdCardIcon,
   ImageUpscaleIcon,
   SettingsIcon,
@@ -16,10 +17,10 @@ export type Tool = {
   label: string;
   icon: typeof SettingsIcon;
   description: string;
-  /** Jenis masukan: berkas gambar, rekaman (audio atau video), atau link. */
-  accepts: "image" | "audio" | "link";
+  /** Jenis masukan: berkas gambar, rekaman (audio atau video), link, atau PDF. */
+  accepts: "image" | "audio" | "link" | "pdf";
   /** Jenis hasil. */
-  produces: "image" | "text" | "sheet" | "media";
+  produces: "image" | "text" | "sheet" | "media" | "pdf";
   /**
    * Bisa jadi langkah di atas proses lain (mis. setelah Unduh Media): jalan
    * tanpa masukan manual, menerima satu berkas plus pengaturan, dan
@@ -83,6 +84,16 @@ export const TOOLS: Tool[] = [
     produces: "media",
     composable: null,
     // yt-dlp dan ffmpeg dipasang terpisah, lihat use-downloader.
+    models: [],
+  },
+  {
+    path: "/pdf",
+    label: "PDF",
+    icon: FileTextIcon,
+    description: "Gabung, pisah, dan buat PDF dari gambar",
+    accepts: "pdf",
+    produces: "pdf",
+    composable: null,
     models: [],
   },
 ];

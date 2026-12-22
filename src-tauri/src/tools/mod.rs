@@ -3,6 +3,7 @@ pub mod input;
 pub mod media;
 pub mod models;
 pub mod output;
+pub mod pdf;
 pub mod process;
 pub mod queue;
 pub mod remove_background;

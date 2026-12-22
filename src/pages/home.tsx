@@ -2,7 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open } from "@tauri-apps/plugin-dialog";
-import { FileUpIcon, XIcon } from "lucide-react";
+import {
+  CombineIcon,
+  FileTextIcon,
+  FileUpIcon,
+  ScissorsIcon,
+  XIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DOWNLOADER_SIZE, useDownloader } from "@/components/use-downloader";
 import type { ModelId } from "@/components/use-model";
@@ -33,6 +39,7 @@ const GROUPS = [
   { title: "Tautan", accepts: "link", formats: "http  https" },
   { title: "Gambar", accepts: "image", formats: "jpg  png  webp" },
   { title: "Suara", accepts: "audio", formats: "mp3  m4a  wav  mp4 …" },
+  { title: "Dokumen", accepts: "pdf", formats: "pdf  jpg  png  webp" },
 ];
 
 function statusOf(models: ModelId[], installed: Installed) {
@@ -49,7 +56,8 @@ export default function Home() {
   const { id, active } = useTab();
   const { navigate } = useTabs();
   const [installed, setInstalled] = useState<Installed | null>(null);
-  const [image, setImage] = useState("");
+  /** Gambar atau PDF yang menunggu pilihan tool. */
+  const [file, setFile] = useState("");
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
   const downloader = useDownloader();
@@ -62,20 +70,22 @@ export default function Home() {
         .catch((e) => setError(String(e)));
   }, [active]);
 
-  /** Gambar menunggu pilihan tool; rekaman langsung ke Transkrip. */
+  /** Gambar dan PDF menunggu pilihan; rekaman langsung ke Transkrip. */
   async function take(path: string) {
     setError("");
-    setImage("");
+    setFile("");
     const extension = extensionOf(path);
     try {
       if (IMAGE_EXTENSIONS.includes(extension)) {
         await invoke("allow_preview", { path });
-        setImage(path);
+        setFile(path);
+      } else if (extension === "pdf") {
+        setFile(path);
       } else if (AUDIO_EXTENSIONS.includes(extension)) {
         await invoke("allow_media", { path });
         navigate(id, "/transcribe", path);
       } else {
-        setError("Berkas ini tidak didukung. Pilih gambar atau rekaman.");
+        setError("Berkas ini tidak didukung. Pilih gambar, rekaman, atau PDF.");
       }
     } catch (e) {
       setError(String(e));
@@ -86,8 +96,8 @@ export default function Home() {
     const path = await open({
       filters: [
         {
-          name: "Gambar atau rekaman",
-          extensions: [...IMAGE_EXTENSIONS, ...AUDIO_EXTENSIONS],
+          name: "Gambar, rekaman, atau PDF",
+          extensions: [...IMAGE_EXTENSIONS, ...AUDIO_EXTENSIONS, "pdf"],
         },
       ],
     });
@@ -129,26 +139,54 @@ export default function Home() {
           )}
         >
           <FileUpIcon className="size-5 shrink-0 text-muted-foreground" />
-          {image ? (
+          {file ? (
             <>
               <span className="min-w-0 flex-1 font-semibold break-all">
-                {nameOf(image)}
+                {nameOf(file)}
               </span>
-              {TOOLS.filter((t) => t.accepts === "image").map((tool) => (
-                <Button
-                  key={tool.path}
-                  variant="outline"
-                  onClick={() => navigate(id, tool.path, image)}
-                >
-                  <tool.icon />
-                  {tool.label}
-                </Button>
-              ))}
+              {extensionOf(file) === "pdf" ? (
+                <>
+                  <Button
+                    variant="outline"
+                    onClick={() => navigate(id, "/pdf", file, "gabung")}
+                  >
+                    <CombineIcon />
+                    Gabung
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => navigate(id, "/pdf", file, "pisah")}
+                  >
+                    <ScissorsIcon />
+                    Pisah
+                  </Button>
+                </>
+              ) : (
+                <>
+                  {TOOLS.filter((t) => t.accepts === "image").map((tool) => (
+                    <Button
+                      key={tool.path}
+                      variant="outline"
+                      onClick={() => navigate(id, tool.path, file)}
+                    >
+                      <tool.icon />
+                      {tool.label}
+                    </Button>
+                  ))}
+                  <Button
+                    variant="outline"
+                    onClick={() => navigate(id, "/pdf", file)}
+                  >
+                    <FileTextIcon />
+                    Jadikan PDF
+                  </Button>
+                </>
+              )}
               <Button
                 variant="ghost"
                 size="icon"
                 aria-label="Batal"
-                onClick={() => setImage("")}
+                onClick={() => setFile("")}
               >
                 <XIcon />
               </Button>
@@ -197,6 +235,8 @@ export default function Home() {
                         ? "Siap"
                         : `Unduh ${megabytes(DOWNLOADER_SIZE.ytDlp + DOWNLOADER_SIZE.ffmpeg)}`,
                     }
+                  : tool.models.length === 0
+                  ? { ready: true, text: "Siap" }
                   : installed && statusOf(tool.models, installed);
               return (
                 <tr

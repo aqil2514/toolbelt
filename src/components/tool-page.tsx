@@ -6,6 +6,8 @@ type Props = {
   description: string;
   /** Catatan kecil di dasar panel pengaturan. */
   note: string;
+  /** Pilihan di bawah judul, mis. fungsi di alat PDF. */
+  tabs?: ReactNode;
   /** Masukan dan hasil: kolom kiri yang lebar. */
   main: ReactNode;
   /** Pengaturan dan tombol: panel kanan. */
@@ -13,13 +15,21 @@ type Props = {
 };
 
 /** Kerangka halaman tool. Dua kolom, atau satu kolom di jendela yang sempit. */
-export function ToolPage({ title, description, note, main, children }: Props) {
+export function ToolPage({
+  title,
+  description,
+  note,
+  tabs,
+  main,
+  children,
+}: Props) {
   return (
     <div className="flex min-h-full flex-col gap-4">
       <header>
         <h1 className="text-xl font-bold tracking-tight">{title}</h1>
         <p className="text-sm text-muted-foreground">{description}</p>
       </header>
+      {tabs}
 
       <div className="grid flex-1 gap-4 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-5">
         <div className="flex min-w-0 flex-col gap-3">{main}</div>

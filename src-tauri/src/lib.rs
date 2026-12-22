@@ -53,7 +53,12 @@ pub fn run() {
             tools::media::media_cancel_install,
             tools::media::media_info,
             tools::media::media_run,
-            tools::media::media_cancel
+            tools::media::media_cancel,
+            tools::pdf::pdf_expand,
+            tools::pdf::pdf_info,
+            tools::pdf::pdf_merge,
+            tools::pdf::pdf_split,
+            tools::pdf::pdf_from_images
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

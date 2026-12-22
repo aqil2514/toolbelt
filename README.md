@@ -4,7 +4,7 @@ Aplikasi desktop berisi kumpulan alat bantu, dibuat dengan Tauri, React, dan Typ
 
 ## Fitur
 
-- **Beranda** menampilkan daftar alat beserta status modelnya. Seret gambar ke sana untuk memilih alat, atau seret rekaman untuk langsung ke Transkrip.
+- **Beranda** menampilkan daftar alat beserta status modelnya. Seret gambar atau PDF ke sana untuk memilih alat, atau seret rekaman untuk langsung ke Transkrip.
 - **Tab** di bilah judul, seperti File Explorer. Alat yang sama bisa dibuka lebih dari sekali (Ctrl+T, Ctrl+W, Ctrl+Tab).
 - **Pengaturan** untuk mengganti lokasi model dan menghapus model yang tidak dipakai.
 - **Pembaruan otomatis**: ada pemberitahuan saat versi baru terbit, dan baru diunduh setelah Anda menekan Perbarui.
@@ -41,6 +41,16 @@ Mengambil gambar, video, atau suara dari link (Pinterest, TikTok, Instagram, dan
 
 yt-dlp (±24 MB) dan ffmpeg build LGPL (±81 MB) **tidak ikut installer**. Keduanya diunduh saat pertama dipakai dari rilis resminya di GitHub, dicek SHA-256-nya, lalu disimpan di `%APPDATA%\com.sadik.toolbelt\pengunduh`. Situs sering berubah, jadi ada tombol **Perbarui yt-dlp** di Pengaturan. Pakai untuk konten sendiri atau yang memang boleh diunduh; konten yang dilindungi DRM tidak didukung.
 
+### PDF
+
+Tiga fungsi dalam satu alat, semuanya diproses di komputer sendiri. Berkas asal tidak diubah, dan berkas yang sudah ada tidak ditimpa (hasilnya diberi nomor, misalnya `laporan (2).pdf`).
+
+- **Gabung** beberapa PDF dengan urutan yang bisa diatur, dengan pilihan penanda per berkas dan melewati halaman kosong (tanpa isi sama sekali; hasil pindai yang tampak putih tetap ikut).
+- **Pisah**: pilih halaman lewat pratinjau atau tulisan seperti `1-3, 7`, lalu jadikan satu berkas, satu berkas per halaman, atau per sekian halaman.
+- **Gambar ke PDF**: JPG, PNG, atau WebP, satu gambar per halaman, dengan pilihan kertas, arah, margin, dan hemat ukuran.
+
+PDF yang memerlukan kata sandi belum didukung. Penanda bawaan dan isian formulir interaktif dari berkas asal tidak ikut terbawa. PDF diolah dengan [lopdf](https://github.com/J-F-Liu/lopdf) di sisi Rust, dan pratinjaunya memakai [PDF.js](https://github.com/mozilla/pdf.js).
+
 ### Banyak berkas
 
 Upscaler, Hapus Latar, dan Transkrip punya pilihan **Banyak berkas**: seret beberapa berkas atau satu folder, pilih pengaturan sekali, lalu semua dikerjakan satu per satu. Hasilnya langsung ditulis ke folder tujuan dengan nama asli ditambah akhiran (misalnya `foto_4x.png`); berkas yang gagal tidak menghentikan antrean.
@@ -50,7 +60,7 @@ Antreannya dipegang di sisi Rust (`src-tauri/src/tools/queue/`), jadi tetap berj
 ## Kebutuhan
 
 - [Node.js](https://nodejs.org/) 20.19+ atau 22.12+
-- [Rust](https://rustup.rs/) 1.85+
+- [Rust](https://rustup.rs/) 1.88+
 - [Prasyarat Tauri](https://tauri.app/start/prerequisites/) sesuai sistem operasi
 - GPU yang mendukung Vulkan (untuk Upscaler)
 - Windows 64-bit dan PowerShell 7 (`pwsh`)

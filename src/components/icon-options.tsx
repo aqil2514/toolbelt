@@ -4,13 +4,13 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   label: string;
-  options: { value: string; label: string; icon: LucideIcon }[];
+  options: { value: string; label: string; icon?: LucideIcon }[];
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
 };
 
-/** Pilihan tunggal berupa tombol: ikon di atas, nama di bawah. */
+/** Pilihan tunggal berupa tombol: ikon di atas (bila ada), nama di bawah. */
 export function IconOptions({
   label,
   options,
@@ -43,7 +43,7 @@ export function IconOptions({
             value={value}
             className="h-auto flex-col gap-1 rounded-md py-2 text-xs text-muted-foreground hover:bg-card/60 data-[state=on]:bg-card data-[state=on]:font-semibold data-[state=on]:text-primary data-[state=on]:shadow-sm"
           >
-            <Icon className="size-5" />
+            {Icon && <Icon className="size-5" />}
             {label}
           </ToggleGroupItem>
         ))}
