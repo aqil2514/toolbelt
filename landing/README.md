@@ -14,7 +14,7 @@ npx serve landing
 
 ## Saat ada rilis baru
 
-Ganti versi, nama file installer, dan ukurannya di `index.html` (cari `v0.1.0`, `Toolbelt_0.1.0_x64-setup.exe`, dan `10,6 MB`). Tombol unduh menautkan langsung ke file installer di rilis itu.
+Ganti versi, nama file installer, dan ukurannya di `index.html` (cari `v0.3.3`, `Toolbelt_0.3.3_x64-setup.exe`, dan `11,8 MB`). Tombol unduh menautkan langsung ke file installer di rilis itu.
 
 ## Deploy
 
@@ -24,6 +24,7 @@ Di Vercel, buat project dari repo ini dengan Root Directory `landing` dan Framew
 
 - `assets/icon.svg`: salinan `public/icon.svg`.
 - `assets/*.webp`: gambar contoh (ilustrasi, bukan hasil aplikasi sungguhan) untuk kartu alat.
+- `assets/demo-ktp.mp4` dan `.webp`: rekaman cetak KTP yang sudah dipotong dan diberi keterangan, beserta gambar sampulnya.
 - `fonts/`: Geist dan Geist Mono, lisensi SIL Open Font License (`fonts/OFL.txt`).
 - Ikon di `index.html` diambil dari [Lucide](https://lucide.dev) (lisensi ISC), sama seperti di aplikasi.
 - Layar Beranda di bagian atas digambar ulang dengan HTML dan CSS, bukan screenshot.

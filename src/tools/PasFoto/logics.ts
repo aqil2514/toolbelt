@@ -17,9 +17,11 @@ import {
   arrange,
   checkCustom,
   CUSTOM,
+  DPI,
   KTP_CARD,
   KTP_COUNT,
   ktpSheet,
+  MIN_DPI,
   perSheet,
   PRESETS,
   type Counts,
@@ -92,11 +94,11 @@ export function usePasFoto() {
   const ratio = frameRatio(used);
   const customPerSheet = custom.size ? perSheet(paper, custom.size) : 0;
 
-  // Buram jika potongan lebih kecil dari ukuran cetak terbesar yang dipakai.
+  // Buram jika potongan jauh lebih kecil dari ukuran cetak terbesar yang dipakai.
   const neededHeight = Math.max(0, ...used.map((s) => s.height));
   const tooSmall =
     imageSize !== null &&
-    cropRect(imageSize, crop, ratio).height < neededHeight - 1;
+    cropRect(imageSize, crop, ratio).height < neededHeight * (MIN_DPI / DPI);
   const willEnhance = enhance && tooSmall;
   const total = ktp
     ? KTP_COUNT

@@ -558,6 +558,26 @@ svg {
   color: var(--primary);
 }
 
+/* Video demo */
+.demo {
+  max-width: 1140px;
+  margin: 40px auto 0;
+}
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--fg);
+}
+.demo figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: center;
+}
+
 /* Langkah */
 .steps {
   display: flex;
@@ -887,6 +907,9 @@ svg {
   .tool-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+    margin-top: 18px;
+  }
+  .demo {
     margin-top: 18px;
   }
   .tool-card .ill {

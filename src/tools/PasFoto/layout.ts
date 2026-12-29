@@ -2,6 +2,12 @@
 
 export const DPI = 300;
 
+/**
+ * Di bawah ini potongan dianggap akan buram. Sengaja di bawah `DPI`: kartu yang
+ * discan 300 dpi lalu dipotong sedikit ke dalam tepinya masih tajam.
+ */
+export const MIN_DPI = 240;
+
 export const mmToPx = (mm: number) => Math.round((mm / 25.4) * DPI);
 
 export type PhotoSize = {
