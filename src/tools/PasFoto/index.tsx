@@ -15,22 +15,24 @@ import {
   CUSTOM,
   CUSTOM_MAX_CM,
   CUSTOM_MIN_CM,
+  KTP_COUNT,
   PAPERS,
   PRESETS,
   type PaperId,
 } from "./layout";
-import { BACKGROUNDS, ORIGINAL, usePasFoto } from "./logics";
+import { BACKGROUNDS, ORIGINAL, usePasFoto, type Mode } from "./logics";
 
 export default function PasFoto() {
   const state = usePasFoto();
   const { input, busy, sheets, view, page, error, saved } = state;
   const sheet = sheets[page];
+  const ktp = state.mode === "ktp";
   useTabTask(busy, state.cancel);
 
   return (
     <ToolPage
       title="Pas Foto"
-      description="Susun 2×3, 3×4, 4×6 cm, atau ukuran bebas di kertas siap cetak."
+      description="Susun 2×3, 3×4, 4×6 cm, ukuran bebas, atau KTP di kertas siap cetak."
       note="Foto tidak diunggah ke internet."
       main={
         <>
@@ -98,6 +100,7 @@ export default function PasFoto() {
                     state.ratio,
                     ...state.used.map((s) => s.width / s.height),
                   )}
+                  headGuide={!ktp}
                   // Saat diproses, potongan tidak boleh berubah.
                   onChange={busy ? () => {} : state.setCrop}
                 />
@@ -106,17 +109,41 @@ export default function PasFoto() {
         </>
       }
     >
-      <ColorField
-        swatches={BACKGROUNDS}
-        value={state.background}
-        onChange={state.setBackground}
-        disabled={busy}
-      />
-      {state.background !== ORIGINAL && (
-        <ModelDownload
-          model={state.portraitModel}
-          name="Model foto orang (±26 MB)"
-        />
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium">Jenis</span>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          value={state.mode}
+          onValueChange={(next) => next && state.setMode(next as Mode)}
+          disabled={busy}
+          aria-label="Jenis"
+        >
+          <ToggleGroupItem value="pasfoto">Pas foto</ToggleGroupItem>
+          <ToggleGroupItem value="ktp">KTP</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+      {ktp && (
+        <p className="text-sm text-muted-foreground">
+          {KTP_COUNT} KTP ukuran asli (8,56 × 5,4 cm) di A4, susunan di tengah.
+        </p>
+      )}
+
+      {!ktp && (
+        <>
+          <ColorField
+            swatches={BACKGROUNDS}
+            value={state.background}
+            onChange={state.setBackground}
+            disabled={busy}
+          />
+          {state.background !== ORIGINAL && (
+            <ModelDownload
+              model={state.portraitModel}
+              name="Model foto orang (±26 MB)"
+            />
+          )}
+        </>
       )}
 
       <div className="flex flex-col gap-2">
@@ -147,75 +174,79 @@ export default function PasFoto() {
         )}
       </div>
 
-      <fieldset className="flex flex-col gap-2" disabled={busy}>
-        <legend className="mb-2 text-sm font-medium">Jumlah</legend>
-        {PRESETS.map(({ id, label }) => (
-          <div key={id} className="flex items-center gap-2">
-            <span className="flex-1 text-sm">{label} cm</span>
-            <Counter
-              label={label}
-              value={state.counts[id]}
-              onChange={(value) => state.setCount(id, value)}
-            />
+      {!ktp && (
+        <>
+          <fieldset className="flex flex-col gap-2" disabled={busy}>
+            <legend className="mb-2 text-sm font-medium">Jumlah</legend>
+            {PRESETS.map(({ id, label }) => (
+              <div key={id} className="flex items-center gap-2">
+                <span className="flex-1 text-sm">{label} cm</span>
+                <Counter
+                  label={label}
+                  value={state.counts[id]}
+                  onChange={(value) => state.setCount(id, value)}
+                />
+              </div>
+            ))}
+
+            <div className="flex items-center gap-2">
+              <span className="flex flex-1 items-center gap-1 text-sm">
+                <CmInput
+                  label="Lebar ukuran bebas (cm)"
+                  value={state.customWidth}
+                  onChange={(text) => state.changeCustom("width", text)}
+                />
+                ×
+                <CmInput
+                  label="Tinggi ukuran bebas (cm)"
+                  value={state.customHeight}
+                  onChange={(text) => state.changeCustom("height", text)}
+                />
+                cm
+              </span>
+              <Counter
+                label="ukuran bebas"
+                value={state.counts[CUSTOM]}
+                onChange={(value) => state.setCount(CUSTOM, value)}
+              />
+            </div>
+            {state.customError ? (
+              <p
+                className={
+                  state.customInvalid
+                    ? "text-sm text-destructive"
+                    : "text-xs text-muted-foreground"
+                }
+              >
+                {state.customError}
+              </p>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Ukuran bebas {CUSTOM_MIN_CM}–{CUSTOM_MAX_CM} cm, muat{" "}
+                {state.customPerSheet} per lembar {state.paper}.
+              </p>
+            )}
+          </fieldset>
+
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-medium">Kertas</span>
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              value={state.paper}
+              onValueChange={(next) => next && state.setPaper(next as PaperId)}
+              disabled={busy}
+              aria-label="Kertas"
+            >
+              {Object.keys(PAPERS).map((id) => (
+                <ToggleGroupItem key={id} value={id}>
+                  {id}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
           </div>
-        ))}
-
-        <div className="flex items-center gap-2">
-          <span className="flex flex-1 items-center gap-1 text-sm">
-            <CmInput
-              label="Lebar ukuran bebas (cm)"
-              value={state.customWidth}
-              onChange={(text) => state.changeCustom("width", text)}
-            />
-            ×
-            <CmInput
-              label="Tinggi ukuran bebas (cm)"
-              value={state.customHeight}
-              onChange={(text) => state.changeCustom("height", text)}
-            />
-            cm
-          </span>
-          <Counter
-            label="ukuran bebas"
-            value={state.counts[CUSTOM]}
-            onChange={(value) => state.setCount(CUSTOM, value)}
-          />
-        </div>
-        {state.customError ? (
-          <p
-            className={
-              state.customInvalid
-                ? "text-sm text-destructive"
-                : "text-xs text-muted-foreground"
-            }
-          >
-            {state.customError}
-          </p>
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            Ukuran bebas {CUSTOM_MIN_CM}–{CUSTOM_MAX_CM} cm, muat{" "}
-            {state.customPerSheet} per lembar {state.paper}.
-          </p>
-        )}
-      </fieldset>
-
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium">Kertas</span>
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          value={state.paper}
-          onValueChange={(next) => next && state.setPaper(next as PaperId)}
-          disabled={busy}
-          aria-label="Kertas"
-        >
-          {Object.keys(PAPERS).map((id) => (
-            <ToggleGroupItem key={id} value={id}>
-              {id}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-      </div>
+        </>
+      )}
 
       <Button
         onClick={state.build}
@@ -243,8 +274,8 @@ export default function PasFoto() {
       {sheet && (
         <>
           <p className="text-sm text-muted-foreground">
-            {state.paper} · {state.total} foto · {sheets.length} lembar. Cetak
-            pada skala 100% (ukuran sebenarnya).
+            {state.sheetPaper} · {state.total} foto · {sheets.length} lembar.
+            Cetak pada skala 100% (ukuran sebenarnya).
           </p>
           <Button onClick={state.saveSheet}>
             {sheets.length > 1 ? `Simpan lembar ${page + 1}` : "Simpan lembar"}

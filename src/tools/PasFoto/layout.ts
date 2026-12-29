@@ -98,8 +98,36 @@ export function checkCustom(
   return { error: null, size };
 }
 
+/** Kartu ID-1 (KTP): 85,6 × 54 mm. */
+export const KTP_CARD = { width: mmToPx(85.6), height: mmToPx(54) };
+
+const KTP_COLUMNS = 2;
+const KTP_ROWS = 5;
+const KTP_GAP_X = mmToPx(6.5);
+const KTP_GAP_Y = mmToPx(4);
+export const KTP_COUNT = KTP_COLUMNS * KTP_ROWS;
+
+/** Satu lembar A4 tegak berisi 10 KTP, 2 × 5, di tengah halaman. */
+export function ktpSheet(): Sheet {
+  const { width, height } = PAPERS.A4;
+  const stepX = KTP_CARD.width + KTP_GAP_X;
+  const stepY = KTP_CARD.height + KTP_GAP_Y;
+  const left = Math.round((width - (KTP_COLUMNS * stepX - KTP_GAP_X)) / 2);
+  const top = Math.round((height - (KTP_ROWS * stepY - KTP_GAP_Y)) / 2);
+  return {
+    width,
+    height,
+    items: Array.from({ length: KTP_COUNT }, (_, i) => ({
+      size: "ktp" as const,
+      x: left + (i % KTP_COLUMNS) * stepX,
+      y: top + Math.floor(i / KTP_COLUMNS) * stepY,
+      ...KTP_CARD,
+    })),
+  };
+}
+
 export type Placement = {
-  size: SizeId;
+  size: SizeId | "ktp";
   x: number;
   y: number;
   width: number;
