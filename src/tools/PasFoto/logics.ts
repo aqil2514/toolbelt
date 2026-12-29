@@ -17,6 +17,9 @@ import {
   arrange,
   checkCustom,
   CUSTOM,
+  KTP_CARD,
+  KTP_COUNT,
+  ktpSheet,
   perSheet,
   PRESETS,
   type Counts,
@@ -26,6 +29,9 @@ import {
 } from "./layout";
 
 export const ORIGINAL = "original";
+
+/** "ktp" = lembar A4 tetap berisi 10 KTP; pengaturan pas foto tidak diubah. */
+export type Mode = "pasfoto" | "ktp";
 
 export const BACKGROUNDS: Swatch[] = [
   { value: ORIGINAL, label: "Asli", icon: ImageIcon },
@@ -45,6 +51,7 @@ export function usePasFoto() {
   const [input, setInput] = useState(useTab().file ?? "");
   const [imageSize, setImageSize] = useState<Size | null>(null);
   const [crop, setCrop] = useState(INITIAL_CROP);
+  const [mode, setMode] = useState<Mode>("pasfoto");
   const [background, setBackground] = useState(ORIGINAL);
   const [enhance, setEnhance] = useState(false);
   const [counts, setCounts] = useState<Counts>({
@@ -77,7 +84,11 @@ export function usePasFoto() {
     ...PRESETS,
     ...(custom.size ? [custom.size] : []),
   ];
-  const used = sizes.filter((s) => counts[s.id] > 0);
+  const ktp = mode === "ktp";
+  const usedSizes = sizes.filter((s) => counts[s.id] > 0);
+  const used = ktp ? [KTP_CARD] : usedSizes;
+  // KTP tidak diganti latarnya.
+  const fill = ktp ? ORIGINAL : background;
   const ratio = frameRatio(used);
   const customPerSheet = custom.size ? perSheet(paper, custom.size) : 0;
 
@@ -87,11 +98,13 @@ export function usePasFoto() {
     imageSize !== null &&
     cropRect(imageSize, crop, ratio).height < neededHeight - 1;
   const willEnhance = enhance && tooSmall;
-  const total = used.reduce((sum, s) => sum + counts[s.id], 0);
-  const customInvalid = customUsed && custom.error !== null;
+  const total = ktp
+    ? KTP_COUNT
+    : usedSizes.reduce((sum, s) => sum + counts[s.id], 0);
+  const customInvalid = !ktp && customUsed && custom.error !== null;
   const modelsReady =
     (!willEnhance || upscaleModel.ready === true) &&
-    (background === ORIGINAL || portraitModel.ready === true);
+    (fill === ORIGINAL || portraitModel.ready === true);
 
   /** Setiap perubahan pengaturan membuat lembar lama tidak berlaku. */
   function reset() {
@@ -163,11 +176,11 @@ export function usePasFoto() {
         if (stopped()) return;
       }
 
-      if (background !== ORIGINAL) {
+      if (fill !== ORIGINAL) {
         setStatus("Mengganti latar...");
         photo = await invoke<string>("remove_background", {
           input: photo,
-          color: toRgb(background),
+          color: toRgb(fill),
           mode: "portrait",
           tolerance: 0,
         });
@@ -175,10 +188,12 @@ export function usePasFoto() {
       }
 
       setStatus("Menyusun lembar...");
-      const layout = arrange(
-        paper,
-        used.map((size) => ({ size, count: counts[size.id] })),
-      );
+      const layout = ktp
+        ? [ktpSheet()]
+        : arrange(
+            paper,
+            usedSizes.map((size) => ({ size, count: counts[size.id] })),
+          );
       const images = await renderSheets(photo, layout);
       const files: SheetFile[] = [];
       for (const [i, bytes] of images.entries()) {
@@ -212,7 +227,9 @@ export function usePasFoto() {
     const number = sheets.length > 1 ? `-${page + 1}` : "";
     try {
       const destination = await save({
-        defaultPath: `${source}-pasfoto-${paper}${number}.jpg`,
+        defaultPath: ktp
+          ? `${source}-ktp-A4.jpg`
+          : `${source}-pasfoto-${paper}${number}.jpg`,
         filters: [{ name: "JPEG", extensions: ["jpg"] }],
       });
       if (!destination) return;
@@ -234,6 +251,8 @@ export function usePasFoto() {
     setImageSize,
     crop,
     setCrop: changing(setCrop),
+    mode,
+    setMode: changing(setMode),
     background,
     setBackground: changing(setBackground),
     enhance,
@@ -249,6 +268,7 @@ export function usePasFoto() {
     ratio,
     used,
     paper,
+    sheetPaper: ktp ? ("A4" as const) : paper,
     setPaper: changing(setPaper),
     total,
     tooSmall,

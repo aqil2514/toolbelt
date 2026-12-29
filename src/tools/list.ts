@@ -57,7 +57,7 @@ export const TOOLS: Tool[] = [
     path: "/pas-foto",
     label: "Pas Foto",
     icon: IdCardIcon,
-    description: "Susun 2×3, 3×4, 4×6, atau ukuran bebas",
+    description: "Susun 2×3, 3×4, 4×6, ukuran bebas, atau KTP",
     accepts: "image",
     produces: "sheet",
     // Perlu dipotong manual, jadi tidak bisa jadi langkah otomatis.

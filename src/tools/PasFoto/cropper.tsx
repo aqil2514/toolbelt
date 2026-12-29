@@ -12,6 +12,8 @@ type Props = {
   ratio: number;
   /** Rasio ukuran paling ramping yang dipakai, untuk garis batas potong. */
   narrowest: number;
+  /** Oval panduan posisi kepala; tidak dipakai untuk KTP. */
+  headGuide: boolean;
 };
 
 /** Bingkainya diam; fotonya yang digeser dan diperbesar. */
@@ -23,6 +25,7 @@ export function Cropper({
   onChange,
   ratio,
   narrowest,
+  headGuide,
 }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
@@ -123,7 +126,9 @@ export function Cropper({
               />
             )}
             {/* Panduan posisi kepala */}
-            <div className="absolute top-[10%] left-1/2 h-[55%] w-[55%] -translate-x-1/2 rounded-[50%] border border-dashed border-white/80" />
+            {headGuide && (
+              <div className="absolute top-[10%] left-1/2 h-[55%] w-[55%] -translate-x-1/2 rounded-[50%] border border-dashed border-white/80" />
+            )}
           </div>
         </div>
       </div>
